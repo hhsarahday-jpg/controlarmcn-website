@@ -1,0 +1,65 @@
+[
+  {
+    "key": "audi",
+    "slug": "audi-suspension-parts",
+    "brand": "Audi, VW & Porsche",
+    "title": "Audi, VW & Porsche Suspension Parts",
+    "count": 231
+  },
+  {
+    "key": "bmw",
+    "slug": "bmw-suspension-parts",
+    "brand": "BMW",
+    "title": "BMW Suspension Parts",
+    "count": 305
+  },
+  {
+    "key": "chevrolet",
+    "slug": "chevrolet-suspension-parts",
+    "brand": "Chevrolet, Buick, Cadillac & GMC",
+    "title": "Chevrolet & GM Suspension Parts",
+    "count": 114
+  },
+  {
+    "key": "tesla",
+    "slug": "tesla-suspension-parts",
+    "brand": "Tesla",
+    "title": "Tesla Suspension Parts",
+    "count": 31
+  },
+  {
+    "key": "chrysler_dodge_jeep",
+    "slug": "chrysler-dodge-jeep",
+    "brand": "Chrysler, Dodge, Jeep & RAM",
+    "title": "Chrysler, Dodge & Jeep Suspension Parts",
+    "count": 115
+  },
+  {
+    "key": "ford_lincoln",
+    "slug": "ford-lincoln-suspension-parts",
+    "brand": "Ford, Lincoln & Mazda",
+    "title": "Ford & Lincoln Suspension Parts",
+    "count": 102
+  },
+  {
+    "key": "mercedes",
+    "slug": "mercedes-suspension-parts",
+    "brand": "Mercedes-Benz",
+    "title": "Mercedes-Benz Suspension Parts",
+    "count": 384
+  },
+  {
+    "key": "japanese",
+    "slug": "japanese-car-suspension-parts",
+    "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
+    "title": "Japanese Car Suspension Parts",
+    "count": 235
+  },
+  {
+    "key": "hyundai_kia",
+    "slug": "hyundai-and-kia-suspension-parts",
+    "brand": "Hyundai, Kia & Genesis",
+    "title": "Hyundai & Kia Suspension Parts",
+    "count": 72
+  }
+]

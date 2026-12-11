@@ -1,0 +1,1592 @@
+#!/usr/bin/env python3
+"""
+Static site generator for Zhejiang MingTu Auto Parts Co., Ltd. (www.controlarmcn.com)
+Generates all static HTML pages, sitemap.xml, robots.txt, _redirects, and 404.html.
+Run from repo root: python3 scripts/build.py
+"""
+import html
+import json
+import os
+import re
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE_URL = "https://www.controlarmcn.com"
+TODAY = date.today().isoformat()
+
+with open(os.path.join(ROOT, "data", "images.json")) as f:
+    IMG = json.load(f)
+with open(os.path.join(ROOT, "data", "catalog", "summary.json")) as f:
+    CATALOG_SUMMARY = json.load(f)
+with open(os.path.join(ROOT, "data", "articles.json")) as f:
+    ARTICLES = json.load(f)
+
+TOTAL_SKUS = sum(x["count"] for x in CATALOG_SUMMARY)
+
+def img_src(key):
+    return f"/assets/images/{IMG[key]}"
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+BRAND_CARDS_META = {
+    "audi-suspension-parts": {
+        "models": "Audi A4, A6, A8, Q5, Q7, e-tron GT, Porsche Cayenne, VW Passat & Touareg",
+        "photo": "products-1",
+    },
+    "bmw-suspension-parts": {
+        "models": "BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6",
+        "photo": "home-cap-1",
+    },
+    "chevrolet-suspension-parts": {
+        "models": "Cruze, Malibu, Impala, Camaro, Silverado 1500/2500, Tahoe, Traverse, Buick & GMC",
+        "photo": "home-cap-2",
+    },
+    "tesla-suspension-parts": {
+        "models": "Tesla Model 3 (5YJ3), Model Y, Model S, Model X — Heavy-Duty EV Forged Arms",
+        "photo": "products-2",
+    },
+    "chrysler-dodge-jeep": {
+        "models": "Chrysler 300/300C, Dodge Challenger, Charger, Magnum, Jeep Grand Cherokee, RAM 1500",
+        "photo": "home-cap-3",
+    },
+    "ford-lincoln-suspension-parts": {
+        "models": "Ford F-150, Fusion, Mondeo, Focus, Explorer, Mustang, Edge, Lincoln MKZ & Navigator",
+        "photo": "home-cap-4",
+    },
+    "mercedes-suspension-parts": {
+        "models": "Mercedes-Benz C-Class, E-Class, S-Class (W220–W223), GLS, G63 AMG, Vito W447",
+        "photo": "products-4",
+    },
+    "japanese-car-suspension-parts": {
+        "models": "Toyota, Honda, Nissan, Lexus, Infiniti, Subaru — Precision OEM-Fit Arms & Links",
+        "photo": "products-3",
+    },
+    "hyundai-and-kia-suspension-parts": {
+        "models": "Hyundai Sonata, Santa Fe, Tucson, Kia Sorento, Sportage, Genesis GV80/G80",
+        "photo": "home-supplier-1",
+    },
+}
+
+def format_prose_block(raw_text, skip_first_lines=2):
+    """Turn extracted plain-text engineering articles into clean semantic HTML."""
+    if not raw_text:
+        return ""
+    lines = [l.strip() for l in raw_text.splitlines() if l.strip()]
+    # Skip repeated title / Contact Now lines
+    cleaned = []
+    for i, l in enumerate(lines):
+        if i < skip_first_lines and (l.lower() == "contact now" or len(l) < 42):
+            continue
+        cleaned.append(l)
+
+    out = []
+    first_heading_done = False
+    for idx, line in enumerate(cleaned):
+        # Clean stray LaTeX or typos
+        line = line.replace("$6061$-T6", "6061-T6").replace("$7075$", "7075")
+        line = line.replace("Japaness", "Japanese").replace("Cherysler", "Chrysler")
+        # Detect heading: short, no ending period, or starts with numbered section
+        is_heading = (
+            len(line) <= 115
+            and not line.endswith(".")
+            and not line.endswith("?")
+            and not line.startswith("MTK")
+            and (":" in line[:45] and len(line) < 95 or (":" not in line and len(line) < 92))
+        )
+        # Check label: body pattern (e.g. "Microscopic Precision: Our facility...")
+        if ":" in line and len(line.split(":", 1)[0]) <= 42 and len(line) > 95:
+            lead, rest = line.split(":", 1)
+            out.append(f"<p><strong>{esc(lead.strip())}:</strong> {esc(rest.strip())}</p>")
+        elif not first_heading_done and idx == 0:
+            out.append(f"<h2>{esc(line)}</h2>")
+            first_heading_done = True
+        elif is_heading:
+            tag = "h2" if not first_heading_done else "h3"
+            out.append(f"<{tag}>{esc(line)}</{tag}>")
+            first_heading_done = True
+        else:
+            out.append(f"<p>{esc(line)}</p>")
+    return "\n".join(out)
+
+def render_layout(
+    *,
+    title,
+    description,
+    canonical_path,
+    active_nav,
+    body_html,
+    extra_scripts="",
+    json_ld=None,
+):
+    canonical = f"{SITE_URL}{canonical_path}"
+    org_ld = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+        "alternateName": "MT Auto Parts",
+        "url": SITE_URL,
+        "logo": f"{SITE_URL}{img_src('logo')}",
+        "email": "sarah@zjmingtu.com",
+        "telephone": "+86-577-66751198",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "No.655, Dongyi Rd., Nanbing Street, Ruian City",
+            "addressRegion": "Zhejiang",
+            "addressCountry": "CN",
+        },
+        "sameAs": [
+            "https://www.youtube.com/@forgedcontrolarm",
+            "https://www.facebook.com/profile.php?id=61586717186320",
+        ],
+    }
+    ld_scripts = [f'<script type="application/ld+json">{json.dumps(org_ld, ensure_ascii=False)}</script>']
+    if json_ld:
+        ld_scripts.append(f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>')
+
+    brand_dd_links = "\n".join(
+        f'<a href="/products/{b["slug"]}/"><span>{esc(b["brand"])}</span><span class="dd-count">{b["count"]}</span></a>'
+        for b in CATALOG_SUMMARY
+    )
+    mobile_brand_links = "\n".join(
+        f'<a class="mobile-sub" href="/products/{b["slug"]}/">{esc(b["brand"])} ({b["count"]})</a>'
+        for b in CATALOG_SUMMARY
+    )
+
+    def nav_cls(key):
+        return "nav-link active" if active_nav == key else "nav-link"
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}" />
+  <link rel="canonical" href="{esc(canonical)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:url" content="{esc(canonical)}" />
+  <meta property="og:image" content="{SITE_URL}{img_src('hero-home')}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="{img_src('favicon')}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  {''.join(ld_scripts)}
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-cert"><strong>IATF 16949:2016</strong> Certified Forged Aluminum Control Arm Factory</span>
+        <a href="mailto:sarah@zjmingtu.com">sarah@zjmingtu.com</a>
+        <a href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp: +86-15158989754</a>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+8657766751198">Tel: +86-577-66751198</a>
+        <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/" aria-label="Zhejiang MingTu Auto Parts Home">
+        <span class="brand-logo-wrap">
+          <img src="{img_src('logo')}" alt="Zhejiang MingTu Auto Parts MT Logo" width="32" height="32" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Zhejiang MingTu (MT)</span>
+          <span class="brand-sub">Forged Control Arm Manufacturer</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a class="{nav_cls('home')}" href="/about-us/">About Us</a>
+        </div>
+        <div class="nav-item">
+          <a class="{nav_cls('factory')}" href="/visit-mt-factory/">
+            Visit MT Factory
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="/visit-mt-factory/">Factory Overview</a>
+            <a href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a>
+            <a href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="{nav_cls('products')}" href="/products/">
+            Products
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-dropdown wide">
+            <a href="/products/" style="grid-column:1/-1; font-weight:700; color:var(--brand);">All {TOTAL_SKUS:,} Online SKUs (Global Search)</a>
+            {brand_dd_links}
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="{nav_cls('faqs')}" href="/faqs/">FAQs</a>
+        </div>
+        <div class="nav-item">
+          <a class="{nav_cls('news')}" href="/industry-news/">
+            Industry News
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <a href="/industry-news/">All News &amp; Videos</a>
+            <a href="/industry-news/mt-events/">MT Events &amp; Trade Shows</a>
+            <a href="/industry-news/blog/">Engineering Blog</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="quote-btn" data-open-quote aria-label="Open RFQ Quote List">
+          RFQ List <span class="quote-count" data-quote-count>0</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="/contact-us-now/">Contact Us</a>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="/">Home</a>
+      <a href="/about-us/">About Us</a>
+      <a href="/visit-mt-factory/">Visit MT Factory</a>
+      <a class="mobile-sub" href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a>
+      <a class="mobile-sub" href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a>
+      <a href="/products/">Products ({TOTAL_SKUS:,} Searchable SKUs)</a>
+      {mobile_brand_links}
+      <a href="/faqs/">FAQs</a>
+      <a href="/industry-news/">Industry News</a>
+      <a class="mobile-sub" href="/industry-news/mt-events/">MT Events</a>
+      <a class="mobile-sub" href="/industry-news/blog/">Engineering Blog</a>
+      <a href="/contact-us-now/">Contact Us / Request Quote</a>
+    </div>
+  </header>
+
+  <main>
+    {body_html}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+            <span class="brand-logo-wrap">
+              <img src="{img_src('logo')}" alt="MT Logo" width="30" height="30" />
+            </span>
+            <div>
+              <div style="font-family:var(--font-display); font-weight:800; color:#FFF; font-size:15.5px;">Zhejiang MingTu Auto Parts Co., Ltd.</div>
+              <div style="font-size:12.5px; color:rgba(255,255,255,0.6);">IATF 16949:2016 Certified Manufacturer</div>
+            </div>
+          </div>
+          <p style="font-size:14px; color:rgba(255,255,255,0.72); max-width:340px;">
+            Specializing in precision forged aluminum control arms, ball joints, stabilizer links, bushings, and tie rods for global Tier-1 and aftermarket brands since 2015.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Product Lines</div>
+          <ul class="footer-links">
+            <li><a href="/products/">All Suspension &amp; Steering Parts</a></li>
+            <li><a href="/products/audi-suspension-parts/">Audi / VW / Porsche</a></li>
+            <li><a href="/products/bmw-suspension-parts/">BMW Suspension Parts</a></li>
+            <li><a href="/products/mercedes-suspension-parts/">Mercedes-Benz Parts</a></li>
+            <li><a href="/products/tesla-suspension-parts/">Tesla EV Control Arms</a></li>
+            <li><a href="/products/japanese-car-suspension-parts/">Japanese Cars (Toyota/Honda/Nissan)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Company</div>
+          <ul class="footer-links">
+            <li><a href="/about-us/">About MingTu</a></li>
+            <li><a href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a></li>
+            <li><a href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a></li>
+            <li><a href="/faqs/">Technical &amp; Export FAQs</a></li>
+            <li><a href="/industry-news/">Industry News &amp; Events</a></li>
+            <li><a href="/contact-us-now/">Request a Quote (RFQ)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Direct Factory Contact</div>
+          <ul class="footer-links">
+            <li>No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</li>
+            <li><a href="tel:+8657766751198">Tel: +86-577-66751198 / 66751197</a></li>
+            <li><a href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp: +86-15158989754</a></li>
+            <li><a href="mailto:sarah@zjmingtu.com">Email: sarah@zjmingtu.com</a></li>
+            <li style="display:flex; gap:14px; margin-top:6px;">
+              <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">YouTube</a>
+              <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">Facebook</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2025&ndash;2026 Zhejiang MingTu Auto Parts Co., Ltd. All Rights Reserved.</div>
+        <div>Export Terms: FOB Ningbo / Shanghai / Guangzhou &bull; CIF &bull; DDP &bull; EXW</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RFQ Quote Cart Drawer -->
+  <div id="quote-drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="quote-drawer" class="quote-drawer" aria-label="RFQ Quote List">
+    <div class="drawer-header">
+      <div>
+        <h3 style="margin:0; font-size:17px;">Your RFQ Quote List</h3>
+        <div style="font-size:12.5px; color:var(--ink-500);">Factory-direct inquiry to Sarah Song</div>
+      </div>
+      <button type="button" id="quote-drawer-close" class="quote-remove" aria-label="Close drawer">&times;</button>
+    </div>
+    <div id="quote-drawer-items" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <a id="drawer-email-rfq" class="btn btn-primary" href="mailto:sarah@zjmingtu.com">Send RFQ via Email</a>
+      <a id="drawer-wa-rfq" class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">Send RFQ via WhatsApp</a>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <a href="/contact-us-now/" class="btn btn-outline btn-sm" style="flex:1;">Open Full RFQ Form</a>
+        <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/assets/js/main.js"></script>
+  {extra_scripts}
+</body>
+</html>
+"""
+
+def render_brand_cards_grid():
+    cards = []
+    for b in CATALOG_SUMMARY:
+        meta = BRAND_CARDS_META[b["slug"]]
+        cards.append(f"""
+        <a class="brand-card" href="/products/{b['slug']}/">
+          <div>
+            <div class="brand-card-top">
+              <h3 style="margin:0; font-size:17px;">{esc(b['brand'])}</h3>
+              <span class="sku-badge">{b['count']} SKUs</span>
+            </div>
+            <p>{esc(meta['models'])}</p>
+          </div>
+          <span class="brand-card-cta">Browse Catalog &amp; OE Numbers &rarr;</span>
+        </a>
+        """)
+    return '<div class="grid-3">' + "".join(cards) + "</div>"
+
+def render_catalog_widget(src_json, brand_label, is_global=False):
+    brand_filter_html = (
+        '<select id="catalog-brand-filter" class="select" aria-label="Filter by vehicle brand"><option value="">All Vehicle Brands</option></select>'
+        if is_global
+        else ""
+    )
+    brand_th = "<th>Brand</th>" if is_global else ""
+    return f"""
+    <div id="mt-catalog-app" data-src="{esc(src_json)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}">
+      <div class="catalog-toolbar">
+        <div class="catalog-search-group">
+          <input id="catalog-search" type="search" class="input catalog-search-input" placeholder="Search OE Number (e.g. 1044321-00-F), MT No., or vehicle model..." aria-label="Search part catalog" />
+          {brand_filter_html}
+          <select id="catalog-type-filter" class="select" aria-label="Filter by part type">
+            <option value="">All Part Types</option>
+          </select>
+        </div>
+        <div class="catalog-meta">
+          <span id="catalog-count">Loading catalog...</span>
+          <select id="catalog-page-size" class="select" aria-label="Rows per page" style="padding:7px 10px; font-size:13px;">
+            <option value="25" selected>25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+          </select>
+          <button type="button" id="catalog-export-csv" class="btn btn-outline btn-sm">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MT No.</th>
+              <th>OE Reference No.</th>
+              {brand_th}
+              <th>Part Name</th>
+              <th>Position / Description</th>
+              <th>Vehicle Application</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-tbody">
+            <tr><td colspan="{7 if is_global else 6}" style="text-align:center; padding:32px;">Loading suspension parts catalog...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="catalog-pagination">
+        <div id="catalog-page-info" style="font-size:13.5px; color:var(--ink-500);"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="catalog-prev" class="btn btn-outline btn-sm">&larr; Previous</button>
+          <button type="button" id="catalog-next" class="btn btn-outline btn-sm">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+    """
+
+def write_page(rel_path, html_str):
+    full = os.path.join(ROOT, rel_path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(html_str)
+
+# ==========================================================================
+# 1. HOME PAGE (/)
+# ==========================================================================
+def build_home(canonical_path="/"):
+    website_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+        "url": SITE_URL,
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{SITE_URL}/products/?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    body = f"""
+    <section class="hero">
+      <img class="hero-bg" src="{img_src('hero-home')}" alt="Forged aluminum suspension control arms, ball joints, tie rods and stabilizer links manufactured by Zhejiang MingTu" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker">IATF 16949:2016 Certified Factory &bull; Ruian, Zhejiang, China</span>
+        <h1>Precision Forged Aluminum Control Arms Manufacturer</h1>
+        <p class="hero-lead">
+          Supplying Tier-1 OEM and global aftermarket brands with 3,000+ suspension models. 650T&ndash;3,000T forging lines, &plusmn;0.02mm 5-axis CNC machining, and full in-house metallurgical testing.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/products/">Explore {TOTAL_SKUS:,} Searchable SKUs</a>
+          <a class="btn btn-outline-light" href="/visit-mt-factory/">Tour Our Factory</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp Direct</a>
+        </div>
+        <form id="hero-oe-search-form" class="hero-search" role="search">
+          <input id="hero-oe-search-input" type="search" placeholder="Search by OE Number, MT No., or Vehicle (e.g. 1044321-00-F, BMW E46, Audi Q5)..." aria-label="Search OE part number" />
+          <button type="submit" class="btn btn-primary">Search Catalog</button>
+        </form>
+        <div class="hero-search-hint">
+          Popular lookups:
+          <button type="button" data-sample-q="1044321-00-F">1044321-00-F (Tesla)</button>
+          <button type="button" data-sample-q="31126777851">31126777851 (BMW E46)</button>
+          <button type="button" data-sample-q="8E0407505A">8E0407505A (Audi A4)</button>
+          <button type="button" data-sample-q="2023302607">2023302607 (Mercedes)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-strip" aria-label="Key Factory Specifications">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-val">30,000<span> m&sup2;</span></div>
+            <div class="spec-label">Modern Forging &amp; CNC Facility</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">3,000<span>+</span></div>
+            <div class="spec-label">Control Arm, Link &amp; Bushing Models</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">650T&ndash;3,000<span>T</span></div>
+            <div class="spec-label">High-Tonnage Forging Presses</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">&plusmn;0.02<span>mm</span></div>
+            <div class="spec-label">4-Axis &amp; 5-Axis CNC Tolerance</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">1,000<span>h+</span></div>
+            <div class="spec-label">ASTM B117 Salt-Spray Resistance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="section-eyebrow">About Zhejiang MingTu Auto Parts Co., Ltd.</span>
+            <h2>An Engineering Powerhouse Built for Global Suspension Supply</h2>
+            <p>
+              Founded in 2015 in Ruian, Zhejiang, China, <strong>Zhejiang MingTu Auto Parts Co., Ltd. (MT)</strong> specializes exclusively in high-performance forged aluminum control arms, bushings, tie rods, ball joints, and stabilizer links for the global automotive aftermarket and OEM sectors.
+            </p>
+            <p>
+              Our 30,000 m&sup2; facility integrates 650T&ndash;3,000T precision forging presses, over 40 sets of 4-axis and 5-axis CNC machining centers, in-house T6 heat treatment, and a full metallurgical lab operating strictly under <strong>IATF 16949:2016</strong>.
+            </p>
+            <p>
+              We also run a <strong>Closed-Loop Aluminum Recycling</strong> program recovering 100% of our CNC aluminum scrap for a cleaner, more cost-efficient supply chain.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <a class="btn btn-primary" href="/visit-mt-factory/">Visit Our Factory</a>
+              <a class="btn btn-outline" href="/visit-mt-factory/quality-gate/">Inspect Our Quality Gate</a>
+            </div>
+          </div>
+          <div>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/Rp1GB4Ok1mE" title="Zhejiang MingTu Auto Parts Factory Tour" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div style="margin-top:12px; font-size:13px; color:var(--ink-500);">
+              Inside Zhejiang MingTu: Forging lines, 5-axis CNC machining centers, and in-house quality lab.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Global Vehicle Coverage</span>
+            <h2>Browse by Vehicle Platform ({TOTAL_SKUS:,} Listed Online)</h2>
+          </div>
+          <a class="btn btn-outline" href="/products/">View Full Searchable Catalog &rarr;</a>
+        </div>
+        {render_brand_cards_grid()}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Core Manufacturing Capabilities</span>
+          <h2>End-to-End In-House Production Control</h2>
+          <p>From billet spectroscopy and FEA die simulation to T6 heat treatment and 3D CMM verification, every safety-critical step happens inside our own plant.</p>
+        </div>
+        <div class="grid-4">
+          <div class="step-card">
+            <span class="step-num">01 / FORGING</span>
+            <h3>High-Tonnage Forging Lines</h3>
+            <p style="font-size:14.5px;">650T to 3,000T precision presses align aluminum grain flow along the arm contour for vastly higher fatigue strength than cast parts.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02 / TOOLING &amp; FEA</span>
+            <h3>In-House Tooling &amp; Design</h3>
+            <p style="font-size:14.5px;">CAD/CAM and Finite Element Analysis (FEA) simulate metal flow and optimize structural strength before cutting steel dies.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03 / CNC HUB</span>
+            <h3>Precision CNC Machining</h3>
+            <p style="font-size:14.5px;">40+ sets of 4-axis and 5-axis CNC machining centers hold ball joint seats and bushing bores to &plusmn;0.02mm accuracy.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04 / HEAT TREATMENT</span>
+            <h3>In-House T6 Heat Treatment</h3>
+            <p style="font-size:14.5px;">Controlled solution and aging cycles deliver Tensile Strength &ge; 290 MPa and Yield Strength &ge; 240 MPa across 6061-T6, 6082-T6, and 7075 alloys.</p>
+          </div>
+        </div>
+
+        <div class="photo-grid" style="margin-top:32px;">
+          <div class="photo-tile"><img src="{img_src('home-factory-1')}" alt="Forged control arm factory in China" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('home-quality-1')}" alt="Quality control inspection for forged aluminum control arms" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('home-supplier-1')}" alt="Forged control arm supplier production line" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('home-cert-1')}" alt="IATF 16949 certified automotive control arm supplier" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="section-eyebrow">Quality Is Not an Option — It Is Our Foundation</span>
+            <h2>MT Quality Commitment</h2>
+            <p>We source only certified <strong>6061-T6, 6082-T6, and 7075</strong> aluminum alloys with full batch traceability. Every production lot passes four rigorous verification gates:</p>
+            <ul style="padding-left:20px; color:var(--ink-700); line-height:1.85; margin-bottom:24px;">
+              <li><strong>Spectrometer Analysis:</strong> Chemical composition check on incoming alloy ingots.</li>
+              <li><strong>Ultrasonic Flaw Detection:</strong> Internal crack and void screening before forging.</li>
+              <li><strong>Fatigue &amp; Tensile Testing:</strong> Million-cycle load simulation and yield strength verification.</li>
+              <li><strong>3D CMM Inspection:</strong> Hexagon / Zeiss dimensional check against OEM blueprints.</li>
+            </ul>
+            <a class="btn btn-secondary" href="/visit-mt-factory/quality-gate/">Explore Quality Gate &amp; Lab Equipment</a>
+          </div>
+          <div class="grid-2" style="gap:16px;">
+            <div class="card"><div class="card-body"><h3>Direct Factory Access</h3><p style="font-size:14px; margin:0;">No trading company middlemen. Factory-direct pricing and direct engineering communication.</p></div></div>
+            <div class="card"><div class="card-body"><h3>Custom ODM / OEM R&amp;D</h3><p style="font-size:14px; margin:0;">Develop new forged control arms from your samples or 3D drawings in just 30&ndash;45 days.</p></div></div>
+            <div class="card"><div class="card-body"><h3>24-Month Warranty</h3><p style="font-size:14px; margin:0;">24-month or 60,000 km quality warranty against manufacturing defects with PPAP support.</p></div></div>
+            <div class="card"><div class="card-body"><h3>Global Export Logistics</h3><p style="font-size:14px; margin:0;">Experienced with FOB, CIF, DDP, and EXW shipments via Ningbo, Shanghai, and Guangzhou.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <span class="section-eyebrow" style="color:#FF8A54;">Upgrade Your Suspension Supply Chain</span>
+            <h2>Source Direct From Zhejiang MingTu Today</h2>
+            <p>Send us your OE part list, vehicle models, or sample drawings to receive factory-direct FOB pricing and current stock availability within 24 hours.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request a Factory Quote</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Forged Aluminum Control Arms Manufacturer China | Zhejiang MingTu Auto Parts (MT)",
+        description="IATF 16949 certified forged aluminum control arm manufacturer in China. 3,000+ suspension parts for Audi, BMW, Mercedes, Tesla, Ford, Chevrolet, Toyota & more.",
+        canonical_path=canonical_path,
+        active_nav="home",
+        body_html=body,
+        json_ld=website_ld,
+    )
+
+# ==========================================================================
+# 2. MANUFACTURING PROCESS (/visit-mt-factory & /visit-mt-factory/manufacturing-process)
+# ==========================================================================
+def build_manufacturing_page(canonical_path, page_title, crumb_label):
+    steps = [
+        ("01", "Material Selection & Inspection",
+         "We source certified 6061-T6, 6082-T6, and 7075 aluminum alloy ingots with full mill traceability.",
+         "Every incoming batch undergoes Spectrometer Analysis to verify exact chemical composition before production begins.",
+         "proc-1"),
+        ("02", "Custom Tooling & Die Design",
+         "Our engineering team uses CAD/CAM and Finite Element Analysis (FEA) to engineer custom forging dies.",
+         "Metal-flow simulation eliminates cold shuts, stress risers, and weak zones before the first die is machined.",
+         "proc-2"),
+        ("03", "Precision Heating & Forging",
+         "Aluminum billets are heated to a tightly controlled plastic state (400°C–480°C) and formed on 650T–3,000T presses.",
+         "Continuous forged grain flow follows the exact geometry of the control arm, delivering far superior fatigue strength over cast or stamped parts.",
+         "proc-3"),
+        ("04", "In-House T6 Heat Treatment",
+         "Forged blanks undergo solution heat treatment and artificial aging (T6) inside our controlled furnaces.",
+         "Stabilizes molecular grain structure to achieve Tensile Strength ≥ 290 MPa and Yield Strength ≥ 240 MPa.",
+         "proc-5"),
+        ("05", "Precision 4-Axis & 5-Axis CNC Machining",
+         "Post-forging parts move to 40+ multi-axis CNC machining centers to finish ball joint tapers, bushing bores, and mounting faces.",
+         "Critical tolerances are held within ±0.02mm to guarantee 1:1 OEM chassis fitment.",
+         "proc-6"),
+        ("06", "Surface Finishing & Anti-Corrosion Coating",
+         "Parts are precision-deburred and finished with Sand Blasting, Vibratory Finishing, Acid Passivation, Anodizing (Type II/III), or Electrophoretic Coating.",
+         "Delivers up to 1,000+ hours of ASTM B117 salt-spray resistance against road salt and harsh winter climates.",
+         "proc-7"),
+    ]
+    step_cards = []
+    for num, stitle, action, edge, photo in steps:
+        step_cards.append(f"""
+        <article class="card">
+          <div class="card-media"><img src="{img_src(photo)}" alt="{esc(stitle)} at Zhejiang MingTu" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="step-num">STAGE {num}</span>
+            <h3 style="margin-top:4px;">{esc(stitle)}</h3>
+            <p style="font-size:14.5px;"><strong>Process:</strong> {esc(action)}</p>
+            <p style="font-size:14px; color:var(--ink-500); margin-bottom:0;"><strong>Technical Edge:</strong> {esc(edge)}</p>
+          </div>
+        </article>
+        """)
+
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('proc-4')}" alt="Zhejiang MingTu Forging & CNC Plant" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/visit-mt-factory/">Visit MT Factory</a>
+          {'' if crumb_label == 'Visit MT Factory' else f'<span>/</span><span>{esc(crumb_label)}</span>'}
+        </nav>
+        <h1>Our Manufacturing Process: Precision Forging Journey</h1>
+        <p>Inside Zhejiang MingTu's 30,000 m&sup2; IATF 16949 facility—how we transform certified aluminum billets into safety-critical OEM-grade suspension components.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">6-Stage Vertical Integration</span>
+            <h2>From Certified Billet to Ready-to-Ship Control Arm</h2>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-outline" href="/visit-mt-factory/quality-gate/">View Quality Gate &amp; Lab &rarr;</a>
+            <a class="btn btn-primary" href="/contact-us-now/">Schedule a Factory Audit</a>
+          </div>
+        </div>
+        <div class="grid-3">
+          {''.join(step_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Inside the Plant</span>
+          <h2>Forging, Machining &amp; Surface Finishing Gallery</h2>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-tile"><img src="{img_src('proc-4')}" alt="Aluminum forging press line in Zhejiang China" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('proc-8')}" alt="Forged control arm anti-corrosion surface treatment" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('home-factory-1')}" alt="CNC machining center for control arms" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('home-supplier-1')}" alt="Finished forged suspension arms ready for export" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=f"{page_title} | Zhejiang MingTu Auto Parts",
+        description="Explore Zhejiang MingTu's 6-stage forged aluminum control arm manufacturing process: spectroscopy, FEA tooling, 650T–3000T forging, T6 heat treatment, 5-axis CNC & surface coating.",
+        canonical_path=canonical_path,
+        active_nav="factory",
+        body_html=body,
+    )
+
+# ==========================================================================
+# 3. QUALITY GATE (/visit-mt-factory/quality-gate/)
+# ==========================================================================
+def build_quality_gate():
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('qual-1')}" alt="Zhejiang MingTu Quality Testing Laboratory" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/visit-mt-factory/">Visit MT Factory</a><span>/</span>
+          <span>Quality Gate</span>
+        </nav>
+        <h1>Quality Gate: Total "Zero-Defect" Management</h1>
+        <p>Built on IATF 16949:2016 standards—every control arm, ball joint, and bushing leaves our factory verified for metallurgical purity, dimensional precision, and structural endurance.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">4-Stage Quality Inspection</span>
+          <h2>Safety-Critical Verification at Every Production Stage</h2>
+        </div>
+        <div class="grid-2">
+          <div class="step-card">
+            <span class="step-num">STAGE 01 / INCOMING MATERIAL</span>
+            <h3>Raw Material Verification</h3>
+            <p style="font-size:14.5px;"><strong>Spectrometer Analysis:</strong> Every batch of 6061-T6, 6082-T6, or 7075 aluminum alloy is tested to guarantee exact chemical composition.</p>
+            <p style="font-size:14.5px; margin-bottom:0;"><strong>Ultrasonic Flaw Scanning:</strong> Raw billets are scanned for internal voids or micro-cracks before entering the forging press.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STAGE 02 / THERMAL &amp; HARDNESS</span>
+            <h3>Forging &amp; T6 Heat Treatment Control</h3>
+            <p style="font-size:14.5px;"><strong>Infrared Thermal Monitoring:</strong> Ensures billets are forged inside the optimal plastic window for continuous grain flow.</p>
+            <p style="font-size:14.5px; margin-bottom:0;"><strong>Hardness Testing:</strong> Post-T6 Brinell and Rockwell hardness testing verifies target mechanical strength on every batch.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STAGE 03 / GEOMETRY</span>
+            <h3>Dimensional Accuracy (1:1 OEM Fit)</h3>
+            <p style="font-size:14.5px;"><strong>3D CMM Inspection:</strong> Coordinate Measuring Machines verify 3,000+ models directly against OEM blueprints.</p>
+            <p style="font-size:14.5px; margin-bottom:0;"><strong>&plusmn;0.02mm Tolerance &amp; Go/No-Go Gauging:</strong> Bushing bores, ball joint seats, and 100% of threaded holes are checked with precision gauges.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STAGE 04 / ENDURANCE</span>
+            <h3>Environmental &amp; Stress Testing</h3>
+            <p style="font-size:14.5px;"><strong>Million-Cycle Fatigue Testing:</strong> Samples undergo high-load cyclic testing simulating years of heavy real-world driving.</p>
+            <p style="font-size:14.5px; margin-bottom:0;"><strong>1,000+ Hour Salt Spray (ASTM B117):</strong> Verifies anodizing, passivation, and electrophoretic finishes against rust and peeling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">In-House Metrology &amp; Testing Lab</span>
+          <h2>Our Quality Lab Equipment</h2>
+        </div>
+        <div class="table-wrap" style="margin-bottom:32px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Equipment</th>
+                <th>System / Grade</th>
+                <th>Verification Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="code-cell">CMM (3D Scanner)</td><td>Hexagon / Zeiss</td><td>High-precision 3D dimensional verification against OEM CAD</td></tr>
+              <tr><td class="code-cell">Optical Spectrometer</td><td>Oxford / Shimadzu</td><td>Incoming aluminum alloy chemical composition analysis</td></tr>
+              <tr><td class="code-cell">Fatigue Tester</td><td>MTS / Custom Rig</td><td>High-load suspension durability &amp; life-cycle simulation</td></tr>
+              <tr><td class="code-cell">Salt Spray Chamber</td><td>ASTM B117 Standard</td><td>720&ndash;1,000+ hour corrosion resistance testing</td></tr>
+              <tr><td class="code-cell">Universal Tensile Tester</td><td>High-Load Hydraulic</td><td>Tensile (&ge;290 MPa) &amp; yield strength (&ge;240 MPa) verification</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo-tile"><img src="{img_src('qual-2')}" alt="Forged control arm inspection lab China" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('qual-3')}" alt="Dimensional quality inspection of forged control arm" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('qual-4')}" alt="Control arm factory quality testing equipment" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('qual-5')}" alt="IATF 16949 suspension lab testing" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Need PPAP Level 3 or Material Certificates?</h2>
+            <p>Request sample test reports, IATF 16949 certification copies, or sample arms for your own laboratory verification.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact-us-now/">Request Quality Dossier</a>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Quality Gate & IATF 16949 Testing Lab | Zhejiang MingTu Auto Parts",
+        description="See how Zhejiang MingTu achieves zero-defect forged aluminum control arms using Hexagon/Zeiss CMM, Oxford spectrometers, fatigue rigs, and 1,000+ hr salt-spray testing.",
+        canonical_path="/visit-mt-factory/quality-gate/",
+        active_nav="factory",
+        body_html=body,
+    )
+
+# ==========================================================================
+# 4. PRODUCTS OVERVIEW (/products/)
+# ==========================================================================
+def build_products_index():
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('products-1')}" alt="MT Forged Aluminum Control Arm Macro" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><span>Products</span>
+        </nav>
+        <h1>Suspension Control Arm &amp; Chassis Catalog</h1>
+        <p>One-stop global supply: 3,000+ precision forged control arm, ball joint, stabilizer link, and bushing models. Search all {TOTAL_SKUS:,} online SKUs below by OE number, MT code, or vehicle.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Browse by Vehicle Brand</span>
+          <h2>9 Major Automotive Platforms</h2>
+        </div>
+        {render_brand_cards_grid()}
+      </div>
+    </section>
+
+    <section class="section section-alt" id="global-search">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Live OE Cross-Reference Search</span>
+            <h2>Search All {TOTAL_SKUS:,} Online SKUs</h2>
+            <p style="margin:0;">Click <strong>+ Quote</strong> on any part to add it to your instant RFQ list, or export your filtered results to CSV.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact-us-now/">Request Full 3,000+ Excel Catalog</a>
+        </div>
+        {render_catalog_widget("/data/catalog/all-parts.json", "All Brands", is_global=True)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Custom ODM &amp; OEM Engineering</span>
+          <h2>Beyond the Catalog: 4-Step New Model Development</h2>
+          <p>Can't find a specific part number? Our R&amp;D team develops new forged aluminum control arms from physical samples, 3D CAD drawings, or OEM specifications in <strong>30&ndash;45 days</strong>.</p>
+        </div>
+        <div class="grid-4">
+          <div class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Reverse Engineering &amp; 3D Scanning</h3>
+            <p style="font-size:14px; margin:0;">High-accuracy optical 3D scanning of your physical sample or direct import of your STEP/IGES files.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Design Optimization &amp; FEA</h3>
+            <p style="font-size:14px; margin:0;">Finite Element Analysis validates stress loads, EV weight requirements, and die flow prior to tooling.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Rapid Tooling &amp; Prototyping</h3>
+            <p style="font-size:14px; margin:0;">In-house die manufacturing delivers first-article samples in 20&ndash;35 days with low tooling barriers.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">STEP 04</span>
+            <h3>Mass Production &amp; PPAP</h3>
+            <p style="font-size:14px; margin:0;">Full PPAP Level 3 documentation, NDA / IP protection, laser branding, and custom retail packaging.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Suspension Control Arm Catalog (1,589+ Searchable SKUs) | Zhejiang MingTu",
+        description="Search 1,589+ OEM cross-reference forged control arms, ball joints, stabilizer links, and bushings for Audi, BMW, Mercedes, Tesla, Ford, Chevrolet, Toyota, Honda, Hyundai & Kia.",
+        canonical_path="/products/",
+        active_nav="products",
+        body_html=body,
+        extra_scripts='<script src="/assets/js/catalog.js"></script>',
+    )
+
+# ==========================================================================
+# 5. BRAND SUBPAGES (All 9 Brands)
+# ==========================================================================
+def build_brand_page(b):
+    slug = b["slug"]
+    brand = b["brand"]
+    title = b["title"]
+    count = b["count"]
+    meta = BRAND_CARDS_META[slug]
+    article_raw = ARTICLES["brands"].get(slug, "")
+    article_html = format_prose_block(article_raw)
+
+    pills = "\n".join(
+        f'<a class="brand-pill {"active" if x["slug"] == slug else ""}" href="/products/{x["slug"]}/">{esc(x["brand"])} ({x["count"]})</a>'
+        for x in CATALOG_SUMMARY
+    )
+
+    article_section = ""
+    if article_html:
+        article_section = f"""
+        <section class="section section-alt">
+          <div class="container">
+            <div class="prose">
+              <span class="section-eyebrow">Engineering &amp; Sourcing Guide</span>
+              {article_html}
+            </div>
+          </div>
+        </section>
+        """
+    else:
+        article_section = f"""
+        <section class="section section-alt">
+          <div class="container">
+            <div class="prose">
+              <span class="section-eyebrow">OEM-Grade Replacement Coverage</span>
+              <h2>Precision Forged &amp; Stamped Suspension Solutions for {esc(brand)}</h2>
+              <p>Zhejiang MingTu manufactures OEM-spec control arms, ball joints, stabilizer links, and bushings covering major {esc(brand)} passenger cars, SUVs, and commercial platforms. Every unit is built under our IATF 16949 quality system with &plusmn;0.02mm CNC accuracy and 24-month / 60,000 km warranty coverage.</p>
+              <p>Stocked SKUs are available with low MOQ starting from <strong>1 full carton</strong>, while custom private-label branding and new mold development take just 30&ndash;45 days.</p>
+            </div>
+          </div>
+        </section>
+        """
+
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('hero-home')}" alt="{esc(title)}" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/products/">Products</a><span>/</span>
+          <span>{esc(brand)}</span>
+        </nav>
+        <h1>{esc(title)}</h1>
+        <p>{esc(meta['models'])} &mdash; <strong>{count} verified SKUs</strong> listed below with OE cross-reference numbers.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills" aria-label="Switch vehicle brand">
+          {pills}
+        </div>
+        {render_catalog_widget(f"/data/catalog/{slug}.json", brand, is_global=False)}
+      </div>
+    </section>
+
+    {article_section}
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Need Pricing for {esc(brand)} Suspension Parts?</h2>
+            <p>Add parts using the <strong>+ Quote</strong> buttons above, or send your OE list directly to Sarah Song for a 24-hour factory-direct quotation.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request a Quote</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp +86-15158989754</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=f"{title} ({count} SKUs) | Zhejiang MingTu Auto Parts",
+        description=f"Factory-direct {title.lower()} from China. Search {count} OE-matched control arms, ball joints, bushings & links for {meta['models']}. IATF 16949 certified.",
+        canonical_path=f"/products/{slug}/",
+        active_nav="products",
+        body_html=body,
+        extra_scripts='<script src="/assets/js/catalog.js"></script>',
+    )
+
+# ==========================================================================
+# 6. FAQS (/faqs/)
+# ==========================================================================
+def build_faqs():
+    faq_groups = [
+        ("Technical & Product Questions", [
+            ("What grades of aluminum do you use for your control arms?",
+             "We use certified 6061-T6, 6082-T6, and 7075 aluminum alloys. These aerospace- and automotive-grade alloys deliver the optimal strength-to-weight ratio, fatigue life, and corrosion resistance for modern passenger and electric vehicle suspension systems."),
+            ("Why is a forged aluminum control arm better than a cast or stamped steel one?",
+             "Forging 6061-T6, 6082-T6, or 7075 aluminum under 650T–3,000T presses compresses the metal into a continuous directional grain flow that follows the arm's contour. Compared to cast aluminum or stamped steel, forged control arms offer significantly higher fatigue resistance, lower unsprung weight, and greater impact toughness."),
+            ("What quality certifications does your factory hold?",
+             "Zhejiang MingTu Auto Parts Co., Ltd. is certified to IATF 16949:2016 and operates every production stage—from raw ingot spectroscopy to 3D CMM inspection—strictly under this automotive quality management standard."),
+            ("Are your control arms compatible with original (OEM) bushings and ball joints?",
+             "Yes. Every arm is CNC-machined to ±0.02mm for 1:1 fitment with OEM bushings and ball joints. We can also supply complete assemblies pre-fitted with OE-spec rubber bushings, heavy-duty fleet bushings, or polyurethane/spherical bearings on request."),
+        ]),
+        ("Customization & R&D (ODM / OEM)", [
+            ("Can you develop a new control arm model based on a sample or 3D drawing?",
+             "Yes. Our dedicated engineering and R&D team uses optical 3D scanning, CAD/CAM, and Finite Element Analysis (FEA) to reverse-engineer physical samples or manufacture directly from your 3D CAD drawings."),
+            ("How long does it take to develop a new mold for a custom project?",
+             "Typically 20–35 days from engineering design approval to first-article sample delivery, and 30–45 days end-to-end for full ODM/OEM development."),
+            ("Do you offer private labeling and custom branding on parts?",
+             "Yes. We can laser-etch or forge-stamp your brand logo and part numbers directly onto the aluminum arm and supply fully customized retail boxes, barcode labels, and export cartons."),
+        ]),
+        ("Ordering & Business Terms", [
+            ("What is your Minimum Order Quantity (MOQ)?",
+             "We maintain warehouse stock across our 3,000+ developed models. For stocked models, MOQ is just 1 full carton. For new production runs or custom-developed models, MOQ is 200 pieces per model."),
+            ("Do you provide samples for quality testing?",
+             "Yes, we encourage physical and laboratory sample testing prior to bulk orders. Sample fees can be credited back against your mass-production order."),
+            ("What is the standard lead time for a bulk order?",
+             "Standard lead time is 7–45 days depending on whether models are pulled from ready stock or scheduled for a dedicated forging run and your total order volume."),
+            ("What is your product warranty policy?",
+             "We provide a 24-month or 60,000 km warranty against manufacturing defects."),
+        ]),
+        ("Logistics & International Export", [
+            ("Which shipping and Incoterms do you support?",
+             "We support FOB, CIF, DDP, and EXW shipping terms, exporting regularly through major Chinese ports including Ningbo, Shanghai, and Guangzhou to North America, Europe, Latin America, and Southeast Asia."),
+            ("How are products packaged for long-distance ocean freight?",
+             "Each control arm is wrapped in protective foam/poly sleeves, packed in individual inner boxes, loaded into reinforced master cartons, and palletized with moisture-resistant shrink wrap to prevent transit damage."),
+            ("Do you provide full export and customs clearance documentation?",
+             "Yes. We supply Commercial Invoices, Packing Lists, Bills of Lading, Certificates of Origin (CO), and preferential Form E / Form F certificates whenever required."),
+        ]),
+    ]
+
+    ld_entities = []
+    sections_html = []
+    for gname, qas in faq_groups:
+        items_html = []
+        for idx, (q, a) in enumerate(qas):
+            ld_entities.append({
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            })
+            open_attr = " open" if idx == 0 and gname == faq_groups[0][0] else ""
+            items_html.append(f"""
+            <details class="accordion-item"{open_attr}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>
+            """)
+        sections_html.append(f"""
+        <div style="margin-bottom:40px;">
+          <h2 style="margin-bottom:18px; font-size:1.45rem;">{esc(gname)}</h2>
+          <div class="accordion-list">{''.join(items_html)}</div>
+        </div>
+        """)
+
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ld_entities}
+
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('hero-home')}" alt="Forged control arms FAQ" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>FAQs</span></nav>
+        <h1>Frequently Asked Questions</h1>
+        <p>Everything B2B importers, distributors, and OEM engineers ask about our forged aluminum alloys, IATF 16949 quality controls, MOQ, custom tooling, and global shipping.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:920px;">
+        {''.join(sections_html)}
+        <div class="cta-band" style="margin-top:48px;">
+          <div>
+            <h2>Still Have a Technical or Sourcing Question?</h2>
+            <p>Our international sales and engineering team responds within 24 hours.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact-us-now/">Talk to Our Team Now</a>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="FAQs — Forged Control Arm Sourcing, MOQ & Quality | Zhejiang MingTu",
+        description="Answers on 6061-T6/7075 forged aluminum control arms, IATF 16949 certification, 1-carton stocked MOQ, custom mold lead times, 24-month warranty & global export.",
+        canonical_path="/faqs/",
+        active_nav="faqs",
+        body_html=body,
+        json_ld=faq_ld,
+    )
+
+# ==========================================================================
+# 7. INDUSTRY NEWS, MT EVENTS & BLOG
+# ==========================================================================
+def build_industry_news():
+    news_cards = [
+        ("Dec 6, 2026", "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
+         "Highlights from Booth Hall 3, K67 showcasing heavy-duty EV forged aluminum arms for Tesla Model 3/Y/S/X and European platforms.",
+         "news-1", "/industry-news/mt-events/"),
+        ("Sep 14, 2026", "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
+         "Booth 10.1 E83 recap covering European distributor partnerships and expanding NEV chassis supply for Tesla, BYD, NIO, XPENG & Zeekr.",
+         "news-2", "/industry-news/mt-events/"),
+        ("Jun 29, 2026", "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
+         "A complete behind-the-scenes look at our 30,000 m² facility, 100+ CNC machines, 150 staff including 30+ engineers, and forging lines.",
+         "news-3", "/industry-news/mt-events/"),
+        ("Mar 23, 2026", "Why Precision Forging Is Changing the Suspension Game for Modern EVs",
+         "How lightweight forged aluminum arms, surface science, and million-cycle fatigue testing solve heavy EV suspension wear.",
+         "news-4", "/industry-news/mt-events/"),
+        ("Feb 7, 2026", "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
+         "Precision Sa 2.5 sand blasting, low-stress vibratory finishing on 6082-T6, and acid passivation delivering 720–1,000+ hour salt-spray protection.",
+         "news-5", "/industry-news/mt-events/"),
+        ("Jan 26, 2026", "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
+         "New tooling expansion covering Hongqi H5/H9/HS5, Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6, and Leapmotor C11.",
+         "event-1", "/industry-news/mt-events/"),
+        ("Jan 23, 2026", "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
+         "Engineering deep-dive on preventing dimensional drift, preserving surface finish, and maintaining accuracy across 1,000,000 cycles.",
+         "blog-1", "/industry-news/blog/"),
+        ("Jan 18, 2026", "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
+         "A decade of exhibiting globally across Automechanika Frankfurt, Dubai, and Shanghai—building long-term distributor trust since 2015.",
+         "event-2", "/industry-news/mt-events/"),
+    ]
+    cards_html = "\n".join(f"""
+    <article class="card">
+      <div class="card-media"><img src="{img_src(photo)}" alt="{esc(ntitle)}" loading="lazy" /></div>
+      <div class="card-body">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); margin-bottom:6px;">{esc(dt)} &bull; By Sarah Song</div>
+        <h3 style="font-size:16.5px;"><a href="{href}" style="color:var(--ink-900);">{esc(ntitle)}</a></h3>
+        <p style="font-size:14px; color:var(--ink-500);">{esc(excerpt)}</p>
+        <a class="brand-card-cta" href="{href}">Read Full Article &rarr;</a>
+      </div>
+    </article>
+    """ for dt, ntitle, excerpt, photo, href in news_cards)
+
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('event-1')}" alt="Zhejiang MingTu Industry News and Trade Shows" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Industry News</span></nav>
+        <h1>Industry News, Trade Shows &amp; Engineering Insights</h1>
+        <p>Updates from Automechanika Frankfurt, Dubai &amp; Shanghai, new EV suspension mold launches, and chassis engineering guides by Sarah Song.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">
+          <a class="brand-pill active" href="/industry-news/">All News</a>
+          <a class="brand-pill" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
+          <a class="brand-pill" href="/industry-news/blog/">Engineering Blog</a>
+        </div>
+        <div class="grid-3">
+          {cards_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Factory &amp; Technical Videos</span>
+          <h2>Watch Zhejiang MingTu in Action</h2>
+        </div>
+        <div class="grid-3">
+          <div>
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/UNOzJ2GWjQY" title="MingTu 3-Step Surface Treatment" loading="lazy" allowfullscreen></iframe></div>
+            <h3 style="margin-top:14px; font-size:15.5px;">3-Step Surface Treatment &amp; Anti-Corrosion Process</h3>
+          </div>
+          <div>
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/YfUblPBFch8" title="3,000 Suspension Control Arm Models Ready to Ship" loading="lazy" allowfullscreen></iframe></div>
+            <h3 style="margin-top:14px; font-size:15.5px;">3,000+ Control Arm Models Ready to Ship</h3>
+          </div>
+          <div>
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/j_KMAcgF-sY" title="Inside Zhejiang MingTu Auto Parts" loading="lazy" allowfullscreen></iframe></div>
+            <h3 style="margin-top:14px; font-size:15.5px;">Inside Zhejiang MingTu: A Decade of Excellence</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Industry News, Automechanika Events & Engineering Videos | Zhejiang MingTu",
+        description="Read Zhejiang MingTu's Automechanika Frankfurt & Shanghai recaps, 2026 EV control arm launches for Tesla, Hongqi, Zeekr, NIO & Li Auto, and chassis engineering guides.",
+        canonical_path="/industry-news/",
+        active_nav="news",
+        body_html=body,
+    )
+
+def build_mt_events():
+    events_structured = [
+        ("Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
+         "December 6, 2026 • Booth Hall 3, K67",
+         """<p>Following a high-energy week at <strong>Automechanika Shanghai 2026 (Hall 3, Booth K67)</strong>, Zhejiang MingTu saw surging international demand for precision forged aluminum EV suspension components—led by our heavy-duty <a href="/products/tesla-suspension-parts/">Tesla Model 3, Model Y, Model S, and Model X control arm catalog</a>.</p>
+         <p>Distributors from Europe, North America, the Middle East, and Latin America highlighted two urgent priorities: solving premature upper/lower control arm ball-joint and bushing wear on heavy electric vehicles, and securing factory-direct stock with consistent IATF 16949 metallurgy.</p>"""),
+        ("Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
+         "September 14, 2026 • Booth 10.1 E83",
+         """<p>At <strong>Automechanika Frankfurt 2026 (Booth 10.1 E83)</strong>, our engineering and international business team met with long-standing European Tier-1 distributors and new aftermarket partners across five intense exhibition days.</p>
+         <p>Key technical discussions centered on our specialized <strong>New Energy Vehicle (NEV) chassis portfolio</strong>—covering Tesla Model 3/Y/S/X as well as rapidly exporting Chinese EV brands including BYD, NIO, XPENG, and Geely/Zeekr—backed by our 650T&ndash;3,000T forging lines and &plusmn;0.02mm 5-axis CNC tolerance control.</p>"""),
+        ("Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
+         "June 29, 2026 • Factory Feature",
+         """<p>From our beginnings over a decade ago to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 100+ precision CNC and automated production machines across forged aluminum and stamped steel lines.</p>"""),
+        ("Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
+         "March 23, 2026 • Engineering Insight",
+         """<p>Heavy EV battery packs and instant electric motor torque place dramatically higher shear and fatigue loads on chassis arms. Precision hot-forged 6061-T6 / 6082-T6 aluminum aligns internal metal grain along stress paths, reducing unsprung mass while surviving million-cycle dynamic fatigue tests—driving our expanding new-mold roadmap for Tesla, BYD, and Xiaomi EV platforms.</p>"""),
+        ("How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
+         "February 7, 2026 • Metallurgy & Coating",
+         """<p>To prevent galvanic corrosion and winter road-salt pitting, MingTu engineered a standardized 3-step surface protocol on our 6082-T6 forged arms:</p>
+         <ul>
+           <li><strong>Step 1 — Precision Sand Blasting (Sa 2.5):</strong> Removes forging scale and creates a uniform micro-profile.</li>
+           <li><strong>Step 2 — Low-Stress Vibratory Finishing:</strong> Smooths micro-notches to protect 1,000,000+ cycle fatigue life.</li>
+           <li><strong>Step 3 — Acid Passivation / Anodizing:</strong> Forms a uniform protective oxide barrier validated to 720&ndash;1,000+ hours of neutral salt-spray resistance.</li>
+         </ul>"""),
+        ("New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
+         "January 26, 2026 • Product Launch",
+         """<p>To support surging global exports of Chinese luxury and NEV vehicles, MingTu released <strong>30+ newly developed forged control arm molds</strong> ready for international distributors:</p>
+         <ul>
+           <li><strong>Hongqi H5 / H9 / HS3 / HS5 / HS7 / E-QM5:</strong> Including OE 2904025-HT01, 2904030-HT01, and 2904125-DA01.</li>
+           <li><strong>Zeekr 007:</strong> MTK8516, MTK8515.</li>
+           <li><strong>NIO ET5 / ES6:</strong> MTK8800, MTK8803.</li>
+           <li><strong>Li Auto L6, Leapmotor C11/C12 &amp; GAC Trumpchi GS5:</strong> MTK8405, MTK8406 and full rear multi-link sets.</li>
+         </ul>"""),
+        ("Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
+         "January 18, 2026 • Trade Show Calendar",
+         """<p>Showing up year after year across <strong>Automechanika Frankfurt, Automechanika Dubai, and Automechanika Shanghai</strong> reflects our commitment to transparency, long-term supply stability, and face-to-face technical partnership with distributors worldwide.</p>"""),
+    ]
+
+    acc_html = "\n".join(f"""
+    <details class="accordion-item"{' open' if i < 2 else ''}>
+      <summary>
+        <span>
+          <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand); margin-bottom:3px;">{esc(meta)}</span>
+          {esc(etitle)}
+        </span>
+      </summary>
+      <div class="accordion-body">{content}</div>
+    </details>
+    """ for i, (etitle, meta, content) in enumerate(events_structured))
+
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('event-1')}" alt="Zhejiang MingTu Events and Trade Shows" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/industry-news/">Industry News</a><span>/</span>
+          <span>MT Events</span>
+        </nav>
+        <h1>MT Events, Trade Shows &amp; New Launches</h1>
+        <p>Trade show recaps, new EV control arm tooling releases, and factory milestones from Zhejiang MingTu Auto Parts.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:940px;">
+        <div class="brand-pills">
+          <a class="brand-pill" href="/industry-news/">All News</a>
+          <a class="brand-pill active" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
+          <a class="brand-pill" href="/industry-news/blog/">Engineering Blog</a>
+        </div>
+        <div class="accordion-list">{acc_html}</div>
+
+        <div class="grid-3" style="margin-top:36px;">
+          <div class="photo-tile"><img src="{img_src('event-1')}" alt="Control arm factory trade show exhibit" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('event-2')}" alt="Zhejiang MingTu suspension arm display" loading="lazy" /></div>
+          <div class="photo-tile"><img src="{img_src('event-3')}" alt="Forged control arm manufacturer team" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="MT Events & New Product Launches | Zhejiang MingTu Auto Parts",
+        description="Automechanika Frankfurt & Shanghai recaps and 2026 new control arm launches for Tesla, Hongqi, Zeekr, NIO, Li Auto & European vehicles.",
+        canonical_path="/industry-news/mt-events/",
+        active_nav="news",
+        body_html=body,
+    )
+
+def build_blog():
+    blog_prose = format_prose_block(ARTICLES["blog_raw"], skip_first_lines=0)
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('blog-1')}" alt="Control arm mould maintenance and engineering blog" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/industry-news/">Industry News</a><span>/</span>
+          <span>Engineering Blog</span>
+        </nav>
+        <h1>Engineering Blog: Suspension Manufacturing Deep-Dives</h1>
+        <p>Technical insights from Sarah Song and the Zhejiang MingTu engineering team on forging metallurgy, tooling discipline, and aftermarket quality standards.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">
+          <a class="brand-pill" href="/industry-news/">All News</a>
+          <a class="brand-pill" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
+          <a class="brand-pill active" href="/industry-news/blog/">Engineering Blog</a>
+        </div>
+        <div class="grid-2" style="grid-template-columns: 2fr 1fr; gap:40px;">
+          <article class="prose">
+            <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, International Business Manager</div>
+            {blog_prose}
+          </article>
+          <aside>
+            <div class="card" style="margin-bottom:20px;">
+              <div class="card-media"><img src="{img_src('blog-1')}" alt="Exploded forged control arm assembly" loading="lazy" /></div>
+              <div class="card-body">
+                <h3>Access Our 3,000+ Mold Library</h3>
+                <p style="font-size:14px;">Every active forging die at MingTu follows strict cleaning, polishing, lubrication, and CMM re-qualification schedules.</p>
+                <a class="btn btn-primary btn-sm" href="/products/" style="width:100%;">Search Our Catalog</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <h4 style="margin-bottom:8px;">Talk to Our Engineering Team</h4>
+              <p style="font-size:13.5px; margin-bottom:14px;">Questions about alloy grades, tooling life, or private-label ODM development?</p>
+              <a class="btn btn-secondary btn-sm" href="/contact-us-now/" style="width:100%;">Contact Us Now</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Engineering Blog — Mould Maintenance & Forged Control Arm Quality | Zhejiang MingTu",
+        description="Why mould maintenance prevents dimensional drift and guarantees consistent 1,000,000-cycle forged control arm quality at Zhejiang MingTu Auto Parts.",
+        canonical_path="/industry-news/blog/",
+        active_nav="news",
+        body_html=body,
+    )
+
+# ==========================================================================
+# 8. CONTACT US NOW (/contact-us-now/)
+# ==========================================================================
+def build_contact():
+    body = f"""
+    <section class="page-banner">
+      <img class="hero-bg" src="{img_src('contact-team')}" alt="Zhejiang MingTu International Sales and Engineering Team" />
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact Us Now</span></nav>
+        <h1>Contact Zhejiang MingTu &amp; Request a Quote (RFQ)</h1>
+        <p>Direct factory sales and engineering support. Share your OE part numbers, target quantities, or custom drawings for a response within 24 hours.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="grid-template-columns: 1.25fr 1fr; gap:36px;">
+          <div class="card">
+            <div class="card-body" style="padding:32px;">
+              <span class="section-eyebrow">Direct Factory RFQ</span>
+              <h2 style="margin-bottom:8px;">Send Your Parts Inquiry</h2>
+              <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit via email or send directly to our WhatsApp sales desk.</p>
+
+              <form id="mt-rfq-form">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="rfq-name">Your Name *</label>
+                    <input id="rfq-name" type="text" class="input" required placeholder="e.g. Michael Weber" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-company">Company Name *</label>
+                    <input id="rfq-company" type="text" class="input" required placeholder="e.g. EuroParts Distribution GmbH" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-email">Business Email *</label>
+                    <input id="rfq-email" type="email" class="input" required placeholder="buyer@company.com" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-phone">WhatsApp / Phone</label>
+                    <input id="rfq-phone" type="tel" class="input" placeholder="+1 / +49 / +52 ..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-country">Destination Country / Port</label>
+                    <input id="rfq-country" type="text" class="input" placeholder="e.g. Germany (Hamburg) / USA (Los Angeles)" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-incoterm">Preferred Shipping Term</label>
+                    <select id="rfq-incoterm" class="select">
+                      <option value="FOB Ningbo / Shanghai">FOB Ningbo / Shanghai</option>
+                      <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
+                      <option value="DDP">DDP (Delivered Duty Paid)</option>
+                      <option value="EXW">EXW (Ex Works Factory)</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label for="rfq-parts">OE Numbers / MT Numbers / Quantities / Custom Requirements *</label>
+                    <textarea id="rfq-parts" class="textarea" required placeholder="Example:&#10;1. OE 1044321-00-F (Tesla Model 3 Upper LH) - 100 pcs&#10;2. OE 31126777851 (BMW E46 Lower LH) - 200 pcs"></textarea>
+                  </div>
+                </div>
+                <div id="rfq-status" style="display:none; margin-top:14px; padding:12px 14px; border-radius:6px; background:#EDFDF3; border:1px solid #B7E4C7; color:#14532D; font-size:14px;"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+                  <button type="submit" class="btn btn-primary">Send RFQ via Email</button>
+                  <button type="button" id="rfq-send-whatsapp" class="btn btn-whatsapp">Send via WhatsApp</button>
+                  <button type="button" id="rfq-copy-btn" class="btn btn-outline">Copy Inquiry Text</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="contact-card">
+              <span class="section-eyebrow">Factory Headquarters</span>
+              <h3 style="margin-bottom:8px;">Zhejiang MingTu Auto Parts Co., Ltd.</h3>
+              <div class="contact-row">
+                <span class="contact-label">Factory Address</span>
+                <span class="contact-val">No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">International Sales (Sarah Song)</span>
+                <span class="contact-val"><a href="mailto:sarah@zjmingtu.com">sarah@zjmingtu.com</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">WhatsApp Direct</span>
+                <span class="contact-val"><a href="https://wa.me/8615158989754" target="_blank" rel="noopener">+86-15158989754</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Telephone</span>
+                <span class="contact-val"><a href="tel:+8657766751198">+86-577-66751198</a> / <a href="tel:+8657766751197">66751197</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Export Ports</span>
+                <span class="contact-val">Ningbo, Shanghai &amp; Guangzhou</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-media"><img src="{img_src('contact-team')}" alt="Zhejiang MingTu Auto Parts team" loading="lazy" /></div>
+              <div class="card-body">
+                <h4 style="margin-bottom:4px;">Visit Our Factory in Ruian, Zhejiang</h4>
+                <p style="font-size:13.5px; margin:0;">We welcome on-site distributor audits, third-party SGS/TUV inspections, and live video factory walkthroughs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Contact Us & Request a Quote | Zhejiang MingTu Auto Parts",
+        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@zjmingtu.com or WhatsApp +86-15158989754.",
+        canonical_path="/contact-us-now/",
+        active_nav="contact",
+        body_html=body,
+    )
+
+# ==========================================================================
+# 9. CUSTOM 404 PAGE
+# ==========================================================================
+def build_404():
+    body = """
+    <section class="section" style="padding:100px 0;">
+      <div class="container" style="text-align:center; max-width:640px;">
+        <span class="section-eyebrow">404 &mdash; Page Not Found</span>
+        <h1>We Couldn't Find That Page</h1>
+        <p>The page may have moved during our site upgrade. You can search our full suspension parts catalog or return to the homepage below.</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:24px;">
+          <a class="btn btn-primary" href="/products/">Search Parts Catalog</a>
+          <a class="btn btn-outline" href="/">Back to Home</a>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Page Not Found | Zhejiang MingTu Auto Parts",
+        description="Page not found on www.controlarmcn.com.",
+        canonical_path="/",
+        active_nav="",
+        body_html=body,
+    )
+
+# ==========================================================================
+# GENERATE ALL FILES
+# ==========================================================================
+def main():
+    urls_for_sitemap = []
+
+    def emit(file_rel, canonical, content):
+        write_page(file_rel, content)
+        urls_for_sitemap.append(f"{SITE_URL}{canonical}")
+
+    emit("index.html", "/", build_home("/"))
+    emit("about-us/index.html", "/about-us/", build_home("/about-us/"))
+    emit(
+        "visit-mt-factory/index.html",
+        "/visit-mt-factory/",
+        build_manufacturing_page("/visit-mt-factory/", "Visit MT Factory", "Visit MT Factory"),
+    )
+    emit(
+        "visit-mt-factory/manufacturing-process/index.html",
+        "/visit-mt-factory/manufacturing-process/",
+        build_manufacturing_page("/visit-mt-factory/manufacturing-process/", "Manufacturing Process", "Manufacturing Process"),
+    )
+    emit("visit-mt-factory/quality-gate/index.html", "/visit-mt-factory/quality-gate/", build_quality_gate())
+    emit("products/index.html", "/products/", build_products_index())
+
+    for b in CATALOG_SUMMARY:
+        emit(f"products/{b['slug']}/index.html", f"/products/{b['slug']}/", build_brand_page(b))
+
+    emit("faqs/index.html", "/faqs/", build_faqs())
+    emit("industry-news/index.html", "/industry-news/", build_industry_news())
+    emit("industry-news/mt-events/index.html", "/industry-news/mt-events/", build_mt_events())
+    emit("industry-news/blog/index.html", "/industry-news/blog/", build_blog())
+    emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
+    write_page("404.html", build_404())
+
+    # Cloudflare Pages _redirects (preserve legacy typo URL with 301 SEO redirect)
+    redirects = """# Preserve legacy Google Sites URLs with permanent 301 redirects
+/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
+/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
+/home / 301
+"""
+    write_page("_redirects", redirects)
+
+    # robots.txt
+    robots = f"""User-agent: *
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+    write_page("robots.txt", robots)
+
+    # sitemap.xml
+    url_entries = "\n".join(
+        f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
+        for u in urls_for_sitemap
+    )
+    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{url_entries}
+</urlset>
+"""
+    write_page("sitemap.xml", sitemap)
+
+    print(f"Built {len(urls_for_sitemap)} pages + 404.html + sitemap.xml + robots.txt + _redirects.")
+
+if __name__ == "__main__":
+    main()

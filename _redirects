@@ -1,0 +1,4 @@
+# Preserve legacy Google Sites URLs with permanent 301 redirects
+/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
+/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
+/home / 301
