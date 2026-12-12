@@ -122,7 +122,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="${colSpan}" style="text-align:center; padding:36px 16px; color:#596373;">
-              No parts matched your search in our online table. We carry <strong>3,000+ models</strong> and develop custom arms from samples in 30–45 days —
+              No parts matched your search in our online table. We carry <strong>7,000+ SKUs</strong> covering control arms, stabilizer links, ball joints, tie rod ends, and bushings, and develop custom parts from samples in 30–45 days —
               <a href="/contact-us-now/" style="font-weight:600;">send us your OE number directly</a>.
             </td>
           </tr>
