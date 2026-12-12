@@ -4,6 +4,7 @@ Static site generator for Zhejiang MingTu Auto Parts Co., Ltd. (www.controlarmcn
 Generates all static HTML pages, sitemap.xml, robots.txt, _redirects, and 404.html.
 Run from repo root: python3 scripts/build.py
 """
+import hashlib
 import html
 import json
 import os
@@ -25,6 +26,12 @@ TOTAL_SKUS = sum(x["count"] for x in CATALOG_SUMMARY)
 
 def img_src(key):
     return f"/assets/images/{IMG[key]}"
+
+def asset_url(rel):
+    """Return /assets/... URL with a content-hash query string so browsers and CDN fetch fresh files after each change."""
+    with open(os.path.join(ROOT, rel.lstrip("/")), "rb") as fh:
+        digest = hashlib.md5(fh.read()).hexdigest()[:10]
+    return f"{rel}?v={digest}"
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
@@ -174,7 +181,7 @@ def render_layout(
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="{asset_url('/assets/css/styles.css')}" />
   {''.join(ld_scripts)}
 </head>
 <body>
@@ -362,7 +369,7 @@ def render_layout(
     </div>
   </aside>
 
-  <script src="/assets/js/main.js"></script>
+  <script src="{asset_url('/assets/js/main.js')}"></script>
   {extra_scripts}
 </body>
 </html>
@@ -475,7 +482,7 @@ def build_home(canonical_path="/"):
           Supplying Tier-1 OEM and global aftermarket brands with 7,000+ SKUs covering control arms, stabilizer links, ball joints, tie rod ends, and bushings. 650T&ndash;3,000T forging lines, &plusmn;0.02mm 5-axis CNC machining, and full in-house metallurgical testing.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/products/">Explore {TOTAL_SKUS:,} Searchable SKUs</a>
+          <a class="btn btn-primary" href="/products/">Search {TOTAL_SKUS:,} SKUs Listed Online</a>
           <a class="btn btn-outline-light" href="/visit-mt-factory/">Tour Our Factory</a>
           <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp Direct</a>
         </div>
@@ -502,7 +509,7 @@ def build_home(canonical_path="/"):
           </div>
           <div class="spec-item">
             <div class="spec-val">7,000<span>+</span></div>
-            <div class="spec-label">SKUs: Control Arms, Links, Ball Joints, Tie Rod Ends &amp; Bushings</div>
+            <div class="spec-label">SKUs Across 5 Product Lines</div>
           </div>
           <div class="spec-item">
             <div class="spec-val">650T&ndash;3,000<span>T</span></div>
@@ -647,7 +654,7 @@ def build_home(canonical_path="/"):
     """
     return render_layout(
         title="Forged Aluminum Control Arms Manufacturer China | Zhejiang MingTu Auto Parts (MT)",
-        description="IATF 16949 certified forged aluminum control arm manufacturer in China. 7,000+ SKUs covering control arms, stabilizer links, ball joints, tie rod ends & bushings.",
+        description="IATF 16949 control arm manufacturer in China. 7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings. Factory-direct pricing.",
         canonical_path=canonical_path,
         active_nav="home",
         body_html=body,
@@ -795,7 +802,7 @@ def build_quality_gate():
           <div class="step-card">
             <span class="step-num">STAGE 03 / GEOMETRY</span>
             <h3>Dimensional Accuracy (1:1 OEM Fit)</h3>
-            <p style="font-size:14.5px;"><strong>3D CMM Inspection:</strong> Coordinate Measuring Machines verify 7,000+ SKUs—covering control arms, stabilizer links, ball joints, tie rod ends, and bushings—directly against OEM blueprints.</p>
+            <p style="font-size:14.5px;"><strong>3D CMM Inspection:</strong> Coordinate Measuring Machines check parts across our 7,000+ SKU range directly against OEM blueprints.</p>
             <p style="font-size:14.5px; margin-bottom:0;"><strong>&plusmn;0.02mm Tolerance &amp; Go/No-Go Gauging:</strong> Bushing bores, ball joint seats, and 100% of threaded holes are checked with precision gauges.</p>
           </div>
           <div class="step-card">
@@ -856,7 +863,7 @@ def build_quality_gate():
     """
     return render_layout(
         title="Quality Gate & IATF 16949 Testing Lab | Zhejiang MingTu Auto Parts",
-        description="See how Zhejiang MingTu verifies 7,000+ SKUs (control arms, stabilizer links, ball joints, tie rod ends & bushings) using CMM, spectrometers, fatigue rigs & salt-spray testing.",
+        description="How MingTu tests its 7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings: CMM, spectrometer, fatigue & salt-spray testing.",
         canonical_path="/visit-mt-factory/quality-gate/",
         active_nav="factory",
         body_html=body,
@@ -936,12 +943,12 @@ def build_products_index():
     </section>
     """
     return render_layout(
-        title="Suspension & Steering Catalog (7,000+ SKUs | 1,589 Online) | Zhejiang MingTu",
-        description="7,000+ SKUs covering control arms, stabilizer links, ball joints, tie rod ends, and bushings—with 1,589+ searchable online OE cross-references for Audi, BMW, Mercedes, Tesla & more.",
+        title="Suspension & Steering Parts Catalog (7,000+ SKUs) | MingTu",
+        description="7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings. Search 1,589 OE cross-references online for Audi, BMW, Tesla & more.",
         canonical_path="/products/",
         active_nav="products",
         body_html=body,
-        extra_scripts='<script src="/assets/js/catalog.js"></script>',
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
     )
 
 # ==========================================================================
@@ -1030,11 +1037,11 @@ def build_brand_page(b):
     """
     return render_layout(
         title=f"{title} ({count} SKUs) | Zhejiang MingTu Auto Parts",
-        description=f"Factory-direct {title.lower()} from China (part of our 7,000+ SKU range). Search {count} OE-matched control arms, stabilizer links, ball joints, tie rod ends & bushings for {meta['models']}.",
+        description=f"{title}: {count} OE-matched SKUs from our 7,000+ range of control arms, stabilizer links, ball joints, tie rod ends & bushings.",
         canonical_path=f"/products/{slug}/",
         active_nav="products",
         body_html=body,
-        extra_scripts='<script src="/assets/js/catalog.js"></script>',
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
     )
 
 # ==========================================================================
@@ -1132,7 +1139,7 @@ def build_faqs():
     """
     return render_layout(
         title="FAQs — Forged Control Arm Sourcing, MOQ & Quality | Zhejiang MingTu",
-        description="Answers on our 7,000+ SKUs (control arms, stabilizer links, ball joints, tie rod ends & bushings), IATF 16949 certification, 1-carton MOQ, custom tooling & global export.",
+        description="FAQs on our 7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings: IATF 16949, MOQ, custom tooling & export.",
         canonical_path="/faqs/",
         active_nav="faqs",
         body_html=body,
@@ -1217,8 +1224,8 @@ def build_industry_news():
             <h3 style="margin-top:14px; font-size:15.5px;">3-Step Surface Treatment &amp; Anti-Corrosion Process</h3>
           </div>
           <div>
-            <div class="video-frame"><iframe src="https://www.youtube.com/embed/YfUblPBFch8" title="7,000+ Suspension &amp; Steering SKUs Ready to Ship" loading="lazy" allowfullscreen></iframe></div>
-            <h3 style="margin-top:14px; font-size:15.5px;">7,000+ Suspension &amp; Steering SKUs Ready to Ship</h3>
+            <div class="video-frame"><iframe src="https://www.youtube.com/embed/YfUblPBFch8" title="3,000 Suspension Control Arm Models Ready to Ship" loading="lazy" allowfullscreen></iframe></div>
+            <h3 style="margin-top:14px; font-size:15.5px;">3,000+ Control Arm Models Ready to Ship (Video)</h3>
           </div>
           <div>
             <div class="video-frame"><iframe src="https://www.youtube.com/embed/j_KMAcgF-sY" title="Inside Zhejiang MingTu Auto Parts" loading="lazy" allowfullscreen></iframe></div>
@@ -1359,7 +1366,7 @@ def build_blog():
             <div class="card" style="margin-bottom:20px;">
               <div class="card-media"><img src="{img_src('blog-1')}" alt="Exploded forged control arm assembly" loading="lazy" /></div>
               <div class="card-body">
-                <h3>Access Our 7,000+ SKU &amp; Mold Library</h3>
+                <h3>Search Our 7,000+ SKU Range</h3>
                 <p style="font-size:14px;">Covering control arms, stabilizer links, ball joints, tie rod ends, and bushings—every active forging die at MingTu follows strict cleaning, polishing, lubrication, and CMM re-qualification schedules.</p>
                 <a class="btn btn-primary btn-sm" href="/products/" style="width:100%;">Search Our Catalog</a>
               </div>
