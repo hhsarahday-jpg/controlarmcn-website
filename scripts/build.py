@@ -73,6 +73,14 @@ BRAND_CARDS_META = {
         "models": "Hyundai Sonata, Santa Fe, Tucson, Kia Sorento, Sportage, Genesis GV80/G80",
         "photo": "home-supplier-1",
     },
+    "land-rover-jaguar-suspension-parts": {
+        "models": "Range Rover, Range Rover Sport, Evoque, Velar, Discovery, Defender, Jaguar XE, XF, XJ, F-Pace, E-Pace",
+        "photo": "products-1",
+    },
+    "volvo-suspension-parts": {
+        "models": "Volvo S60, S80, S90/V90, V40, V70, XC40, XC60, XC70, XC90",
+        "photo": "products-2",
+    },
 }
 
 def format_prose_block(raw_text, skip_first_lines=2):
@@ -311,6 +319,8 @@ def render_layout(
             <li><a href="/products/mercedes-suspension-parts/">Mercedes-Benz Parts</a></li>
             <li><a href="/products/tesla-suspension-parts/">Tesla EV Control Arms</a></li>
             <li><a href="/products/japanese-car-suspension-parts/">Japanese Cars (Toyota/Honda/Nissan)</a></li>
+            <li><a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar Parts</a></li>
+            <li><a href="/products/volvo-suspension-parts/">Volvo Suspension Parts</a></li>
           </ul>
         </div>
 
@@ -890,7 +900,7 @@ def build_products_index():
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Browse by Vehicle Brand</span>
-          <h2>9 Major Automotive Platforms</h2>
+          <h2>{len(CATALOG_SUMMARY)} Major Automotive Platforms</h2>
         </div>
         {render_brand_cards_grid()}
       </div>
@@ -944,7 +954,7 @@ def build_products_index():
     """
     return render_layout(
         title="Suspension & Steering Parts Catalog (7,000+ SKUs) | MingTu",
-        description="7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings. Search 1,589 OE cross-references online for Audi, BMW, Tesla & more.",
+        description=f"7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings. Search {TOTAL_SKUS:,} OE cross-references online for Audi, BMW & more.",
         canonical_path="/products/",
         active_nav="products",
         body_html=body,
@@ -952,7 +962,7 @@ def build_products_index():
     )
 
 # ==========================================================================
-# 5. BRAND SUBPAGES (All 9 Brands)
+# 5. BRAND SUBPAGES (one per brand in summary.json)
 # ==========================================================================
 def build_brand_page(b):
     slug = b["slug"]

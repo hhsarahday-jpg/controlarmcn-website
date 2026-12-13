@@ -61,5 +61,19 @@
     "brand": "Hyundai, Kia & Genesis",
     "title": "Hyundai & Kia Suspension Parts",
     "count": 72
+  },
+  {
+    "key": "landrover_jaguar",
+    "slug": "land-rover-jaguar-suspension-parts",
+    "brand": "Land Rover & Jaguar",
+    "title": "Land Rover & Jaguar Suspension Parts",
+    "count": 187
+  },
+  {
+    "key": "volvo",
+    "slug": "volvo-suspension-parts",
+    "brand": "Volvo",
+    "title": "Volvo Suspension Parts",
+    "count": 61
   }
 ]
