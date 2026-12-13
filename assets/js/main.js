@@ -90,7 +90,7 @@
         body.innerHTML = `
           <div style="text-align:center; padding:40px 16px; color:#596373;">
             <p style="font-weight:600; color:#14171D; margin-bottom:8px;">Your RFQ list is empty</p>
-            <p style="font-size:14px;">Browse our <a href="/products/">1,589+ catalog SKUs</a> and click <strong>+ Quote</strong> on any part to build an instant inquiry list.</p>
+            <p style="font-size:14px;">Browse our <a href="/products/">online SKU catalog</a> and click <strong>+ Quote</strong> on any part to build an instant inquiry list.</p>
           </div>
         `;
       } else {
