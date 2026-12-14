@@ -198,7 +198,7 @@ def render_layout(
       <div class="topbar-left">
         <span class="topbar-cert"><strong>IATF 16949:2016</strong> Certified Forged Aluminum Control Arm Factory</span>
         <a href="mailto:sarah@zjmingtu.com">sarah@zjmingtu.com</a>
-        <a href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp: +86-15158989754</a>
+        <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp: +86-13587992001</a>
       </div>
       <div class="topbar-right">
         <a href="tel:+8657766751198">Tel: +86-577-66751198</a>
@@ -341,7 +341,7 @@ def render_layout(
           <ul class="footer-links">
             <li>No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</li>
             <li><a href="tel:+8657766751198">Tel: +86-577-66751198 / 66751197</a></li>
-            <li><a href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp: +86-15158989754</a></li>
+            <li><a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp: +86-13587992001</a></li>
             <li><a href="mailto:sarah@zjmingtu.com">Email: sarah@zjmingtu.com</a></li>
             <li style="display:flex; gap:14px; margin-top:6px;">
               <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">YouTube</a>
@@ -371,7 +371,7 @@ def render_layout(
     <div id="quote-drawer-items" class="drawer-body"></div>
     <div class="drawer-footer">
       <a id="drawer-email-rfq" class="btn btn-primary" href="mailto:sarah@zjmingtu.com">Send RFQ via Email</a>
-      <a id="drawer-wa-rfq" class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">Send RFQ via WhatsApp</a>
+      <a id="drawer-wa-rfq" class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">Send RFQ via WhatsApp</a>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <a href="/contact-us-now/" class="btn btn-outline btn-sm" style="flex:1;">Open Full RFQ Form</a>
         <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">Clear</button>
@@ -494,7 +494,7 @@ def build_home(canonical_path="/"):
         <div class="hero-actions">
           <a class="btn btn-primary" href="/products/">Search {TOTAL_SKUS:,} SKUs Listed Online</a>
           <a class="btn btn-outline-light" href="/visit-mt-factory/">Tour Our Factory</a>
-          <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp Direct</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp Direct</a>
         </div>
         <form id="hero-oe-search-form" class="hero-search" role="search">
           <input id="hero-oe-search-input" type="search" placeholder="Search by OE Number, MT No., or Vehicle (e.g. 1044321-00-F, BMW E46, Audi Q5)..." aria-label="Search OE part number" />
@@ -656,7 +656,7 @@ def build_home(canonical_path="/"):
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <a class="btn btn-primary" href="/contact-us-now/">Request a Factory Quote</a>
-            <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">Chat on WhatsApp</a>
           </div>
         </div>
       </div>
@@ -1039,7 +1039,7 @@ def build_brand_page(b):
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <a class="btn btn-primary" href="/contact-us-now/">Request a Quote</a>
-            <a class="btn btn-whatsapp" href="https://wa.me/8615158989754" target="_blank" rel="noopener">WhatsApp +86-15158989754</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
           </div>
         </div>
       </div>
@@ -1483,7 +1483,7 @@ def build_contact():
               </div>
               <div class="contact-row">
                 <span class="contact-label">WhatsApp Direct</span>
-                <span class="contact-val"><a href="https://wa.me/8615158989754" target="_blank" rel="noopener">+86-15158989754</a></span>
+                <span class="contact-val"><a href="https://wa.me/8613587992001" target="_blank" rel="noopener">+86-13587992001</a></span>
               </div>
               <div class="contact-row">
                 <span class="contact-label">Telephone</span>
@@ -1509,7 +1509,7 @@ def build_contact():
     """
     return render_layout(
         title="Contact Us & Request a Quote | Zhejiang MingTu Auto Parts",
-        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@zjmingtu.com or WhatsApp +86-15158989754.",
+        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@zjmingtu.com or WhatsApp +86-13587992001.",
         canonical_path="/contact-us-now/",
         active_nav="contact",
         body_html=body,

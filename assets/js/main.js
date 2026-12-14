@@ -6,7 +6,7 @@
 
   const STORAGE_KEY = 'mt_rfq_quote_list_v1';
   const EMAIL_TO = 'sarah@zjmingtu.com';
-  const WHATSAPP_NUM = '8615158989754';
+  const WHATSAPP_NUM = '8613587992001';
 
   function getQuoteList() {
     try {
