@@ -419,6 +419,10 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
           <select id="catalog-type-filter" class="select" aria-label="Filter by part type">
             <option value="">All Part Types</option>
           </select>
+          <label id="catalog-photo-only-wrap" class="photo-filter-toggle" style="display:none;">
+            <input id="catalog-photo-only" type="checkbox" />
+            <span data-photo-count>Real Photos</span>
+          </label>
         </div>
         <div class="catalog-meta">
           <span id="catalog-count">Loading catalog...</span>
@@ -435,6 +439,7 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
         <table>
           <thead>
             <tr>
+              <th>Photo</th>
               <th>MT No.</th>
               <th>OE Reference No.</th>
               {brand_th}
@@ -445,7 +450,7 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
             </tr>
           </thead>
           <tbody id="catalog-tbody">
-            <tr><td colspan="{7 if is_global else 6}" style="text-align:center; padding:32px;">Loading suspension parts catalog...</td></tr>
+            <tr><td colspan="{8 if is_global else 7}" style="text-align:center; padding:32px;">Loading suspension parts catalog...</td></tr>
           </tbody>
         </table>
       </div>
@@ -1004,6 +1009,73 @@ def build_brand_page(b):
         </section>
         """
 
+    # Load brand catalog rows to generate crawlable static SEO SKU gallery + Product JSON-LD when verified photos exist
+    brand_rows = []
+    cat_path = os.path.join(ROOT, "data", "catalog", f"{slug}.json")
+    if os.path.exists(cat_path):
+        with open(cat_path, encoding="utf-8") as cf:
+            brand_rows = json.load(cf)
+    photo_rows = [r for r in brand_rows if r.get("img")]
+
+    seo_gallery_section = ""
+    brand_json_ld = None
+    if photo_rows:
+        cards_html = []
+        ld_items = []
+        for idx, r in enumerate(photo_rows, 1):
+            oe_primary = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+            w_attr = f' width="{int(r["w"])}"' if r.get("w") else ""
+            h_attr = f' height="{int(r["h"])}"' if r.get("h") else ""
+            cards_html.append(
+                f"""<figure class="sku-seo-card" data-seo-mt="{esc(r['mt'])}">
+                  <div class="sku-seo-img-wrap">
+                    <img src="{esc(r['img'])}" alt="{esc(r.get('alt') or r['mt'])}"{w_attr}{h_attr} loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption class="sku-seo-cap">
+                    <span class="sku-seo-mt">{esc(r['mt'])} &middot; {esc(r['item'])}</span>
+                    <span class="sku-seo-oe">OE: {esc(oe_primary)}</span>
+                    <span class="sku-seo-app">{esc(r['app'])}</span>
+                  </figcaption>
+                </figure>"""
+            )
+            ld_items.append(
+                {
+                    "@type": "ListItem",
+                    "position": idx,
+                    "item": {
+                        "@type": "Product",
+                        "name": f"{r['mt']} {r['item']} ({r['desc']}) for {r['app']}",
+                        "sku": r["mt"],
+                        "mpn": oe_primary or r["mt"],
+                        "description": r.get("alt") or f"{r['item']} {r['desc']} — OE {r['oe']}",
+                        "image": f"{SITE_URL}{r['img']}",
+                        "brand": {"@type": "Brand", "name": "Zhejiang MingTu (MT)"},
+                        "manufacturer": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+                    },
+                }
+            )
+
+        seo_gallery_section = f"""
+        <section class="section section-alt" id="factory-sku-photos">
+          <div class="container">
+            <span class="section-eyebrow">Verified Factory Product Photography</span>
+            <h2>Real {esc(brand)} SKU Photos ({len(photo_rows)} Photographed SKUs)</h2>
+            <p>Actual forged aluminum control arms, bushings, and suspension components shot directly at Zhejiang MingTu&rsquo;s Ruian factory. Click any SKU photo to inspect high-resolution views and add directly to your RFQ quote list.</p>
+            <div class="sku-seo-gallery">
+              {''.join(cards_html)}
+            </div>
+          </div>
+        </section>
+        """
+        brand_json_ld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"{title} — Verified Factory SKU Photos",
+            "numberOfItems": len(ld_items),
+            "itemListElement": ld_items,
+        }
+
+    photo_count_note = f" &bull; <strong>{len(photo_rows)} with real factory photos</strong>" if photo_rows else ""
     body = f"""
     <section class="page-banner">
       <img class="hero-bg" src="{img_src('hero-home')}" alt="{esc(title)}" />
@@ -1015,7 +1087,7 @@ def build_brand_page(b):
           <span>{esc(brand)}</span>
         </nav>
         <h1>{esc(title)}</h1>
-        <p>{esc(meta['models'])} &mdash; <strong>{count} verified SKUs</strong> listed below with OE cross-reference numbers.</p>
+        <p>{esc(meta['models'])} &mdash; <strong>{count} verified SKUs</strong>{photo_count_note} listed below with OE cross-reference numbers.</p>
       </div>
     </section>
 
@@ -1027,6 +1099,8 @@ def build_brand_page(b):
         {render_catalog_widget(f"/data/catalog/{slug}.json", brand, is_global=False)}
       </div>
     </section>
+
+    {seo_gallery_section}
 
     {article_section}
 
@@ -1047,11 +1121,12 @@ def build_brand_page(b):
     """
     return render_layout(
         title=f"{title} ({count} SKUs) | Zhejiang MingTu Auto Parts",
-        description=f"{title}: {count} OE-matched SKUs from our 7,000+ range of control arms, stabilizer links, ball joints, tie rod ends & bushings.",
+        description=f"{title}: {count} OE-matched SKUs{f' ({len(photo_rows)} with real factory WebP photos)' if photo_rows else ''} from our 7,000+ range of forged control arms, stabilizer links, ball joints, tie rod ends & bushings.",
         canonical_path=f"/products/{slug}/",
         active_nav="products",
         body_html=body,
         extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
+        json_ld=brand_json_ld,
     )
 
 # ==========================================================================
