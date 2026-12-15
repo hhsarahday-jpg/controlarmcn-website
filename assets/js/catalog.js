@@ -23,6 +23,8 @@
     const searchInput = document.getElementById('catalog-search');
     const typeSelect = document.getElementById('catalog-type-filter');
     const brandSelect = document.getElementById('catalog-brand-filter');
+    const photoOnlyCheck = document.getElementById('catalog-photo-only');
+    const photoOnlyWrap = document.getElementById('catalog-photo-only-wrap');
     const pageSizeSelect = document.getElementById('catalog-page-size');
     const tbody = document.getElementById('catalog-tbody');
     const countLabel = document.getElementById('catalog-count');
@@ -35,6 +37,114 @@
     let filtered = [];
     let currentPage = 1;
     let pageSize = parseInt(pageSizeSelect?.value || '25', 10);
+
+    // Build reusable SKU photo lightbox modal
+    const lightbox = document.createElement('div');
+    lightbox.className = 'sku-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'SKU Product Photo Preview');
+    lightbox.innerHTML = `
+      <div class="sku-lightbox-card">
+        <button type="button" class="sku-lightbox-close" aria-label="Close photo preview">&times;</button>
+        <div class="sku-lightbox-stage"><img id="lb-main-img" src="" alt="" /></div>
+        <div class="sku-lightbox-thumbs" id="lb-thumbs"></div>
+        <div class="sku-lightbox-body">
+          <div class="sku-lightbox-meta">
+            <h3 id="lb-title"></h3>
+            <p class="sku-lightbox-oe" id="lb-oe"></p>
+            <p id="lb-app"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="lb-quote-btn">+ Add to Quote</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lbMainImg = lightbox.querySelector('#lb-main-img');
+    const lbThumbs = lightbox.querySelector('#lb-thumbs');
+    const lbTitle = lightbox.querySelector('#lb-title');
+    const lbOe = lightbox.querySelector('#lb-oe');
+    const lbApp = lightbox.querySelector('#lb-app');
+    const lbQuoteBtn = lightbox.querySelector('#lb-quote-btn');
+    let activeLightboxItem = null;
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      activeLightboxItem = null;
+    }
+
+    function openLightbox(item) {
+      if (!item || !item.img) return;
+      activeLightboxItem = item;
+      const gallery = Array.isArray(item.imgs) && item.imgs.length
+        ? item.imgs
+        : [{ src: item.img, alt: item.alt || `${item.mt} ${item.item}` }];
+
+      lbMainImg.src = gallery[0].src;
+      lbMainImg.alt = gallery[0].alt || item.alt || item.mt;
+      lbTitle.textContent = `${item.mt} — ${item.item} (${item.desc})`;
+      lbOe.textContent = `OE Reference: ${item.oe}`;
+      lbApp.textContent = `Vehicle Fitment: ${item.app}`;
+
+      if (gallery.length > 1) {
+        lbThumbs.style.display = 'flex';
+        lbThumbs.innerHTML = gallery
+          .map(
+            (g, i) => `
+              <button type="button" class="${i === 0 ? 'active' : ''}" data-lb-idx="${i}" aria-label="View angle ${i + 1}">
+                <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy" />
+              </button>
+            `
+          )
+          .join('');
+      } else {
+        lbThumbs.style.display = 'none';
+        lbThumbs.innerHTML = '';
+      }
+
+      const added = isInQuote(item.mt, item.oe);
+      lbQuoteBtn.textContent = added ? 'In Quote ✓' : '+ Add to Quote';
+      lightbox.classList.add('open');
+    }
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.closest('.sku-lightbox-close')) {
+        closeLightbox();
+        return;
+      }
+      const thumbBtn = e.target.closest('[data-lb-idx]');
+      if (thumbBtn && activeLightboxItem) {
+        const gallery = activeLightboxItem.imgs || [];
+        const idx = parseInt(thumbBtn.dataset.lbIdx, 10);
+        if (gallery[idx]) {
+          lbMainImg.src = gallery[idx].src;
+          lbMainImg.alt = gallery[idx].alt || activeLightboxItem.alt || '';
+          lbThumbs.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          thumbBtn.classList.add('active');
+        }
+      }
+    });
+
+    lbQuoteBtn.addEventListener('click', () => {
+      if (activeLightboxItem && window.MTQuote) {
+        window.MTQuote.add(activeLightboxItem);
+        lbQuoteBtn.textContent = 'In Quote ✓';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+
+    // Wire static SEO photo gallery cards on brand pages to open the same lightbox
+    document.addEventListener('click', (e) => {
+      const seoCard = e.target.closest('[data-seo-mt]');
+      if (!seoCard) return;
+      const mt = seoCard.dataset.seoMt;
+      const item = allItems.find((x) => x.mt === mt && x.img);
+      if (item) openLightbox(item);
+    });
 
     // Check initial ?q= from URL
     const params = new URLSearchParams(window.location.search);
@@ -52,6 +162,12 @@
     }
 
     function populateFilters() {
+      const photoCount = allItems.filter((x) => Boolean(x.img)).length;
+      if (photoOnlyWrap) {
+        photoOnlyWrap.style.display = photoCount > 0 ? 'inline-flex' : 'none';
+        const lbl = photoOnlyWrap.querySelector('[data-photo-count]');
+        if (lbl) lbl.textContent = `Real Photos (${photoCount})`;
+      }
       if (typeSelect) {
         const types = Array.from(
           new Set(allItems.map((x) => (x.item || '').trim()).filter(Boolean))
@@ -81,8 +197,10 @@
       const compactQ = normalizeForSearch(rawQ);
       const selectedType = typeSelect?.value || '';
       const selectedBrand = brandSelect?.value || '';
+      const onlyPhotos = Boolean(photoOnlyCheck?.checked);
 
       filtered = allItems.filter((row) => {
+        if (onlyPhotos && !row.img) return false;
         if (selectedType && row.item !== selectedType) return false;
         if (selectedBrand && row.brand !== selectedBrand) return false;
         if (!rawQ) return true;
@@ -93,6 +211,11 @@
         }
         return false;
       });
+
+      // Float SKUs with verified factory photos to the top when browsing unfiltered
+      if (!rawQ && !onlyPhotos) {
+        filtered.sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0));
+      }
 
       currentPage = 1;
       render();
@@ -118,7 +241,7 @@
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
 
       if (!slice.length) {
-        const colSpan = isGlobal ? 7 : 6;
+        const colSpan = isGlobal ? 8 : 7;
         tbody.innerHTML = `
           <tr>
             <td colspan="${colSpan}" style="text-align:center; padding:36px 16px; color:#596373;">
@@ -134,8 +257,16 @@
         .map((row, idx) => {
           const added = isInQuote(row.mt, row.oe);
           const absIdx = start + idx;
+          const imgCount = Array.isArray(row.imgs) ? row.imgs.length : row.img ? 1 : 0;
+          const photoHtml = row.img
+            ? `<button type="button" class="sku-thumb-btn" data-view-idx="${absIdx}" aria-label="View factory photo for ${esc(row.mt)}">
+                 <img class="sku-thumb-img" src="${esc(row.img)}" alt="${esc(row.alt || row.mt)}" width="74" height="56" decoding="async" />
+                 ${imgCount > 1 ? `<span class="sku-angle-badge">+${imgCount - 1}</span>` : ''}
+               </button>`
+            : `<span class="sku-thumb-empty">Factory<br/>on file</span>`;
           return `
             <tr>
+              <td class="sku-photo-cell">${photoHtml}</td>
               <td class="code-cell">${esc(row.mt)}</td>
               <td class="oe-cell">${esc(row.oe)}</td>
               ${isGlobal ? `<td><a href="/products/${esc(row.slug)}/" style="font-weight:600;">${esc(row.brand)}</a></td>` : ''}
@@ -172,6 +303,12 @@
     }
 
     tbody.addEventListener('click', (e) => {
+      const viewBtn = e.target.closest('[data-view-idx]');
+      if (viewBtn) {
+        const item = filtered[parseInt(viewBtn.dataset.viewIdx, 10)];
+        if (item) openLightbox(item);
+        return;
+      }
       const btn = e.target.closest('[data-add-idx]');
       if (!btn || !window.MTQuote) return;
       const item = filtered[parseInt(btn.dataset.addIdx, 10)];
@@ -189,6 +326,7 @@
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     if (typeSelect) typeSelect.addEventListener('change', applyFilters);
     if (brandSelect) brandSelect.addEventListener('change', applyFilters);
+    if (photoOnlyCheck) photoOnlyCheck.addEventListener('change', applyFilters);
     if (pageSizeSelect) {
       pageSizeSelect.addEventListener('change', () => {
         pageSize = parseInt(pageSizeSelect.value, 10) || 25;
@@ -223,7 +361,7 @@
       })
       .catch(() => {
         tbody.innerHTML =
-          '<tr><td colspan="7" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@zjmingtu.com.</td></tr>';
+          '<tr><td colspan="8" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@zjmingtu.com.</td></tr>';
       });
   });
 })();
