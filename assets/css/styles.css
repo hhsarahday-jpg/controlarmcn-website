@@ -655,12 +655,45 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
+.brand-card-body-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.brand-card-info {
+  flex: 1;
+  min-width: 0;
+}
 .brand-card-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 10px;
+}
+.brand-card-icon {
+  flex: 0 0 118px;
+  width: 118px;
+  aspect-ratio: 4 / 3;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 19, 25, 0.06);
+}
+.brand-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 280ms ease;
+}
+.brand-card:hover .brand-card-icon img {
+  transform: scale(1.06);
 }
 .sku-badge {
   font-family: var(--font-mono);
@@ -677,6 +710,13 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   color: var(--ink-500);
   margin-bottom: 16px;
 }
+.brand-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .brand-card-cta {
   font-family: var(--font-display);
   font-size: 13px;
@@ -685,6 +725,17 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+.photo-count-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #166534;
+  background: #E8F7EE;
+  border: 1px solid #BCE5CB;
+  padding: 3px 7px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
 }
 
 /* Brand Filter Pill Tabs */
@@ -1339,6 +1390,57 @@ tbody tr:hover { background: #FAFBFD; }
 .sku-lightbox-meta p { margin: 0 0 4px; font-size: 13.5px; color: var(--ink-600, var(--ink-500)); }
 .sku-lightbox-oe { font-family: var(--font-mono); color: var(--ink-900); font-weight: 600; }
 
+/* Brand Page Banner Showcase (组合图) */
+.page-banner-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+.page-banner-copy {
+  flex: 1;
+  min-width: 0;
+}
+.banner-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.banner-icon-card {
+  flex: 0 0 330px;
+  width: 330px;
+  background: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-md);
+  padding: 10px 10px 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.banner-icon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+.banner-icon-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+.banner-icon-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-500);
+  letter-spacing: 0.02em;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .main-nav { display: none; }
@@ -1347,6 +1449,7 @@ tbody tr:hover { background: #FAFBFD; }
   .spec-item { border-bottom: 1px solid var(--border); }
   .grid-4, .photo-grid, .sku-seo-gallery { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .banner-icon-card { flex: 0 0 260px; width: 260px; }
 }
 
 @media (max-width: 720px) {
@@ -1358,4 +1461,8 @@ tbody tr:hover { background: #FAFBFD; }
   .footer-grid { grid-template-columns: 1fr; }
   .cta-band { padding: 28px 24px; }
   .header-actions .btn-primary { display: none; }
+  .page-banner-split { flex-direction: column; align-items: flex-start; gap: 22px; }
+  .banner-icon-card { width: 100%; max-width: 340px; flex: none; }
+  .brand-card-icon { flex: 0 0 96px; width: 96px; }
 }
+

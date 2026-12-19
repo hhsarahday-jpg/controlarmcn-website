@@ -44,6 +44,8 @@ BRAND_CARDS_META = {
     "bmw-suspension-parts": {
         "models": "BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6",
         "photo": "home-cap-1",
+        "catalog_icon": "/assets/images/catalog-icons/bmw-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/bmw-control-arm-catalog.jpg",
     },
     "chevrolet-suspension-parts": {
         "models": "Cruze, Malibu, Impala, Camaro, Silverado 1500/2500, Tahoe, Traverse, Buick & GMC",
@@ -133,8 +135,10 @@ def render_layout(
     body_html,
     extra_scripts="",
     json_ld=None,
+    og_image=None,
 ):
     canonical = f"{SITE_URL}{canonical_path}"
+    og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_src('hero-home')}"
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -183,7 +187,7 @@ def render_layout(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{esc(canonical)}" />
-  <meta property="og:image" content="{SITE_URL}{img_src('hero-home')}" />
+  <meta property="og:image" content="{esc(og_img_url)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="{img_src('favicon')}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -385,20 +389,47 @@ def render_layout(
 </html>
 """
 
+def count_brand_photos(slug):
+    cat_path = os.path.join(ROOT, "data", "catalog", f"{slug}.json")
+    if not os.path.exists(cat_path):
+        return 0
+    with open(cat_path, encoding="utf-8") as cf:
+        return sum(1 for r in json.load(cf) if r.get("img"))
+
 def render_brand_cards_grid():
     cards = []
     for b in CATALOG_SUMMARY:
-        meta = BRAND_CARDS_META[b["slug"]]
+        slug = b["slug"]
+        meta = BRAND_CARDS_META[slug]
+        icon_url = meta.get("catalog_icon")
+        photo_count = count_brand_photos(slug)
+        icon_html = (
+            f'<div class="brand-card-icon"><img src="{asset_url(icon_url)}" alt="{esc(b["brand"])} Forged Suspension Parts Catalog" loading="lazy" width="144" height="108" /></div>'
+            if icon_url
+            else ""
+        )
+        photo_badge = (
+            f'<span class="photo-count-badge">{photo_count} Real Photos</span>'
+            if photo_count > 0
+            else ""
+        )
+        card_cls = "brand-card has-icon" if icon_url else "brand-card"
         cards.append(f"""
-        <a class="brand-card" href="/products/{b['slug']}/">
-          <div>
-            <div class="brand-card-top">
-              <h3 style="margin:0; font-size:17px;">{esc(b['brand'])}</h3>
-              <span class="sku-badge">{b['count']} SKUs</span>
+        <a class="{card_cls}" href="/products/{slug}/">
+          <div class="brand-card-body-row">
+            <div class="brand-card-info">
+              <div class="brand-card-top">
+                <h3 style="margin:0; font-size:17px;">{esc(b['brand'])}</h3>
+                <span class="sku-badge">{b['count']} SKUs</span>
+              </div>
+              <p>{esc(meta['models'])}</p>
             </div>
-            <p>{esc(meta['models'])}</p>
+            {icon_html}
           </div>
-          <span class="brand-card-cta">Browse Catalog &amp; OE Numbers &rarr;</span>
+          <div class="brand-card-footer">
+            <span class="brand-card-cta">Browse Catalog &amp; OE Numbers &rarr;</span>
+            {photo_badge}
+          </div>
         </a>
         """)
     return '<div class="grid-3">' + "".join(cards) + "</div>"
@@ -410,8 +441,9 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
         else ""
     )
     brand_th = "<th>Brand</th>" if is_global else ""
+    versioned_src = asset_url(src_json)
     return f"""
-    <div id="mt-catalog-app" data-src="{esc(src_json)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}">
+    <div id="mt-catalog-app" data-src="{esc(versioned_src)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}">
       <div class="catalog-toolbar">
         <div class="catalog-search-group">
           <input id="catalog-search" type="search" class="input catalog-search-input" placeholder="Search OE Number (e.g. 1044321-00-F), MT No., or vehicle model..." aria-label="Search part catalog" />
@@ -1076,18 +1108,38 @@ def build_brand_page(b):
         }
 
     photo_count_note = f" &bull; <strong>{len(photo_rows)} with real factory photos</strong>" if photo_rows else ""
+    icon_url = meta.get("catalog_icon")
+    og_icon = meta.get("catalog_icon_og")
+    jump_photos_btn = (
+        f'<div class="banner-actions"><a class="btn btn-primary btn-sm" href="#factory-sku-photos">Browse {len(photo_rows)} Real Factory Photos &darr;</a></div>'
+        if photo_rows and icon_url
+        else ""
+    )
+    banner_icon_html = (
+        f"""<button type="button" class="banner-icon-card" data-lightbox-static="{esc(asset_url(icon_url))}" data-lightbox-title="{esc(title)}" data-lightbox-caption="{esc(brand)} Forged Aluminum Suspension Control Arm Series — Zhejiang MingTu Auto Parts" aria-label="Zoom {esc(title)} product showcase">
+              <img src="{esc(asset_url(icon_url))}" alt="{esc(title)} Forged Control Arm Series" width="360" height="270" />
+              <span class="banner-icon-caption">Factory Showcase &bull; Click to Zoom</span>
+            </button>"""
+        if icon_url
+        else ""
+    )
+    banner_inner_cls = "container page-banner-inner page-banner-split" if icon_url else "container page-banner-inner"
     body = f"""
     <section class="page-banner">
       <img class="hero-bg" src="{img_src('hero-home')}" alt="{esc(title)}" />
       <div class="hero-overlay"></div>
-      <div class="container page-banner-inner">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a><span>/</span>
-          <a href="/products/">Products</a><span>/</span>
-          <span>{esc(brand)}</span>
-        </nav>
-        <h1>{esc(title)}</h1>
-        <p>{esc(meta['models'])} &mdash; <strong>{count} verified SKUs</strong>{photo_count_note} listed below with OE cross-reference numbers.</p>
+      <div class="{banner_inner_cls}">
+        <div class="page-banner-copy">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a><span>/</span>
+            <a href="/products/">Products</a><span>/</span>
+            <span>{esc(brand)}</span>
+          </nav>
+          <h1>{esc(title)}</h1>
+          <p>{esc(meta['models'])} &mdash; <strong>{count} verified SKUs</strong>{photo_count_note} listed below with OE cross-reference numbers.</p>
+          {jump_photos_btn}
+        </div>
+        {banner_icon_html}
       </div>
     </section>
 
@@ -1127,6 +1179,7 @@ def build_brand_page(b):
         body_html=body,
         extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
         json_ld=brand_json_ld,
+        og_image=og_icon,
     )
 
 # ==========================================================================

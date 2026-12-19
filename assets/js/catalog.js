@@ -104,7 +104,21 @@
       }
 
       const added = isInQuote(item.mt, item.oe);
+      lbQuoteBtn.style.display = '';
       lbQuoteBtn.textContent = added ? 'In Quote ✓' : '+ Add to Quote';
+      lightbox.classList.add('open');
+    }
+
+    function openStaticLightbox(imgUrl, title, caption) {
+      activeLightboxItem = null;
+      lbMainImg.src = imgUrl;
+      lbMainImg.alt = title || 'Product Showcase';
+      lbTitle.textContent = title || '';
+      lbOe.textContent = '';
+      lbApp.textContent = caption || '';
+      lbThumbs.style.display = 'none';
+      lbThumbs.innerHTML = '';
+      lbQuoteBtn.style.display = 'none';
       lightbox.classList.add('open');
     }
 
@@ -137,8 +151,17 @@
       if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
     });
 
-    // Wire static SEO photo gallery cards on brand pages to open the same lightbox
+    // Wire static SEO photo gallery cards & brand hero showcase (组合图) to open the same lightbox
     document.addEventListener('click', (e) => {
+      const staticBtn = e.target.closest('[data-lightbox-static]');
+      if (staticBtn) {
+        openStaticLightbox(
+          staticBtn.dataset.lightboxStatic,
+          staticBtn.dataset.lightboxTitle,
+          staticBtn.dataset.lightboxCaption
+        );
+        return;
+      }
       const seoCard = e.target.closest('[data-seo-mt]');
       if (!seoCard) return;
       const mt = seoCard.dataset.seoMt;
