@@ -40,6 +40,8 @@ BRAND_CARDS_META = {
     "audi-suspension-parts": {
         "models": "Audi A4, A6, A8, Q5, Q7, e-tron GT, Porsche Cayenne, VW Passat & Touareg",
         "photo": "products-1",
+        "catalog_icon": "/assets/images/catalog-icons/audi-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/audi-control-arm-catalog.jpg",
     },
     "bmw-suspension-parts": {
         "models": "BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6",
