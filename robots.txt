@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.controlarmcn.com/sitemap.xml
+# AI / Generative Engine Optimization manifest
+# https://www.controlarmcn.com/llms.txt

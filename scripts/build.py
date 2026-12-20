@@ -163,7 +163,10 @@ def render_layout(
     }
     ld_scripts = [f'<script type="application/ld+json">{json.dumps(org_ld, ensure_ascii=False)}</script>']
     if json_ld:
-        ld_scripts.append(f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>')
+        ld_list = json_ld if isinstance(json_ld, list) else [json_ld]
+        for ld_item in ld_list:
+            if ld_item:
+                ld_scripts.append(f'<script type="application/ld+json">{json.dumps(ld_item, ensure_ascii=False)}</script>')
 
     brand_dd_links = "\n".join(
         f'<a href="/products/{b["slug"]}/"><span>{esc(b["brand"])}</span><span class="dd-count">{b["count"]}</span></a>'
@@ -1081,10 +1084,18 @@ def build_brand_page(b):
                         "name": f"{r['mt']} {r['item']} ({r['desc']}) for {r['app']}",
                         "sku": r["mt"],
                         "mpn": oe_primary or r["mt"],
+                        "url": f"{SITE_URL}/products/{slug}/?q={r['mt']}",
+                        "material": "Forged 6061-T6 / 6082-T6 Aluminum Alloy",
                         "description": r.get("alt") or f"{r['item']} {r['desc']} — OE {r['oe']}",
                         "image": f"{SITE_URL}{r['img']}",
                         "brand": {"@type": "Brand", "name": "Zhejiang MingTu (MT)"},
                         "manufacturer": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+                        "additionalProperty": [
+                            {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016"},
+                            {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
+                            {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 60,000 km"},
+                            {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked)"},
+                        ],
                     },
                 }
             )
@@ -1108,6 +1119,116 @@ def build_brand_page(b):
             "numberOfItems": len(ld_items),
             "itemListElement": ld_items,
         }
+
+    # GEO-optimized Quick-Facts & Citation-Ready Sourcing Summary + Brand FAQPage
+    top_oe_samples = ", ".join(
+        re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+        for r in (photo_rows or brand_rows)[:5]
+        if r.get("oe")
+    )
+    geo_facts_section = f"""
+    <section class="section" id="sourcing-specs">
+      <div class="container">
+        <div class="geo-facts-card">
+          <span class="section-eyebrow">Factory Technical &amp; B2B Sourcing Specifications</span>
+          <h2>{esc(brand)} Forged Control Arms — Quick Facts for Importers &amp; Distributors</h2>
+          <p class="geo-facts-lead">
+            <strong>Zhejiang MingTu Auto Parts Co., Ltd. (MT)</strong> is a direct <strong>IATF 16949:2016</strong> certified forged aluminum suspension manufacturer in Ruian, Zhejiang, China (founded 2015), supplying <strong>{count} verified {esc(brand)} SKUs</strong> online{f' ({len(photo_rows)} with verified factory photos)' if photo_rows else ''} within a 7,000+ SKU aftermarket and OEM catalog.
+          </p>
+          <dl class="geo-facts-grid">
+            <div class="geo-fact-item">
+              <dt>Vehicle Platforms Covered</dt>
+              <dd>{esc(meta['models'])}</dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Alloy &amp; Forging Process</dt>
+              <dd>6061-T6, 6082-T6 &amp; 7075 aluminum forged on 650T&ndash;3,000T presses with in-house T6 heat treatment</dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Precision &amp; Corrosion Lab</dt>
+              <dd>&plusmn;0.02mm 4-axis &amp; 5-axis CNC tolerance, 3D CMM verified, 1,000h+ ASTM B117 salt-spray tested</dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Certifications &amp; Facility</dt>
+              <dd>IATF 16949:2016 (NQA #0559540), ISO 14001 &amp; ISO 45001 &bull; 30,000 m&sup2; integrated plant</dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>MOQ, Warranty &amp; Branding</dt>
+              <dd>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) &bull; 24-month / 60,000 km warranty &bull; Laser private label</dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Global Export &amp; Sample OE Ref</dt>
+              <dd>DDP, FOB, CIF &amp; EXW shipping to USA, Germany, Mexico, UAE &amp; worldwide{f' &bull; Sample OE: {esc(top_oe_samples)}' if top_oe_samples else ''}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    """
+
+    brand_faqs = [
+        (
+            f"Which {brand} models are covered by Zhejiang MingTu's control arm catalog?",
+            f"Zhejiang MingTu supplies {count} verified online {brand} SKUs covering {meta['models']} (including control arms, bushings, stabilizer links, ball joints, and tie rod ends), with {len(photo_rows)} SKUs featuring real factory WebP photos and full OE cross-reference numbers."
+            if photo_rows
+            else f"Zhejiang MingTu supplies {count} verified online {brand} SKUs covering {meta['models']} (control arms, stabilizer links, ball joints, tie rod ends, and bushings) with full OE cross-reference numbers.",
+        ),
+        (
+            f"What is the MOQ and warranty for wholesale {brand} forged control arms?",
+            f"For stocked {brand} SKUs, Minimum Order Quantity (MOQ) is just 1 full carton so importers and distributors can run low-risk trial orders. For custom ODM or new production runs, MOQ is 200 pieces per model. Every part carries a 24-month or 60,000 km warranty against manufacturing defects.",
+        ),
+        (
+            f"Are MingTu {brand} control arms compatible with OEM bushings and ball joints?",
+            "Yes. Every forged aluminum control arm is CNC-machined to ±0.02mm on 4-axis and 5-axis centers for 1:1 OEM fitment with original bushings and ball joints, and is supplied pre-assembled with OE-spec or heavy-duty bushings on request.",
+        ),
+        (
+            f"Do you offer DDP shipping and private labeling for {brand} suspension parts?",
+            "Yes. Zhejiang MingTu supports DDP (door-to-door), FOB, CIF, and EXW shipping terms with full export and Certificate of Origin documentation to the USA, Germany, Europe, Mexico, UAE, and global markets. Private-label laser etching, custom retail boxes, and barcode labels are available.",
+        ),
+    ]
+    faq_items_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(brand_faqs)
+    )
+    brand_faq_section = f"""
+    <section class="section section-alt" id="brand-faqs">
+      <div class="container" style="max-width:960px;">
+        <span class="section-eyebrow">Wholesale Sourcing FAQs</span>
+        <h2>Frequently Asked Questions — {esc(brand)} Control Arms</h2>
+        <div class="accordion-list">
+          {faq_items_html}
+        </div>
+      </div>
+    </section>
+    """
+
+    breadcrumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Products", "item": f"{SITE_URL}/products/"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": f"{SITE_URL}/products/{slug}/"},
+        ],
+    }
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in brand_faqs
+        ],
+    }
+    page_json_ld = [breadcrumb_ld, faq_ld]
+    if brand_json_ld:
+        page_json_ld.append(brand_json_ld)
 
     photo_count_note = f" &bull; <strong>{len(photo_rows)} with real factory photos</strong>" if photo_rows else ""
     icon_url = meta.get("catalog_icon")
@@ -1156,7 +1277,11 @@ def build_brand_page(b):
 
     {seo_gallery_section}
 
+    {geo_facts_section}
+
     {article_section}
+
+    {brand_faq_section}
 
     <section class="section">
       <div class="container">
@@ -1175,12 +1300,12 @@ def build_brand_page(b):
     """
     return render_layout(
         title=f"{title} ({count} SKUs) | Zhejiang MingTu Auto Parts",
-        description=f"{title}: {count} OE-matched SKUs{f' ({len(photo_rows)} with real factory WebP photos)' if photo_rows else ''} from our 7,000+ range of forged control arms, stabilizer links, ball joints, tie rod ends & bushings.",
+        description=f"{title}: {count} OE-matched SKUs{f' ({len(photo_rows)} with real factory WebP photos)' if photo_rows else ''} from our 7,000+ IATF 16949 range of forged aluminum control arms, links, ball joints & bushings. MOQ 1 carton, 24-mo warranty, DDP/FOB.",
         canonical_path=f"/products/{slug}/",
         active_nav="products",
         body_html=body,
         extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
-        json_ld=brand_json_ld,
+        json_ld=page_json_ld,
         og_image=og_icon,
     )
 
@@ -1713,13 +1838,53 @@ def main():
 """
     write_page("_redirects", redirects)
 
-    # robots.txt
+    # robots.txt (SEO + AI crawler friendly)
     robots = f"""User-agent: *
 Allow: /
 
 Sitemap: {SITE_URL}/sitemap.xml
+# AI / Generative Engine Optimization manifest
+# {SITE_URL}/llms.txt
 """
     write_page("robots.txt", robots)
+
+    # llms.txt (GEO — structured machine-readable summary for ChatGPT, Perplexity, Claude & Google AI Overviews)
+    brand_lines = []
+    for b in CATALOG_SUMMARY:
+        cat_file = os.path.join(ROOT, "data", "catalog", f"{b['slug']}.json")
+        photo_cnt = 0
+        if os.path.exists(cat_file):
+            with open(cat_file, encoding="utf-8") as cf:
+                photo_cnt = sum(1 for r in json.load(cf) if r.get("img"))
+        photo_str = f" ({photo_cnt} with verified factory WebP photos)" if photo_cnt else ""
+        brand_lines.append(
+            f"- [{b['title']}]({SITE_URL}/products/{b['slug']}/): {b['count']} verified online SKUs{photo_str} — {BRAND_CARDS_META[b['slug']]['models']}"
+        )
+
+    llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
+
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} searchable online with OE cross-references), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
+
+## Verified Factory Facts
+- **Legal Entity:** Zhejiang MingTu Auto Parts Co., Ltd. (MT Auto Parts)
+- **Facility:** 30,000 m² integrated forging, 5-axis CNC, T6 heat treatment, and metallurgical lab at No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China
+- **Certifications:** IATF 16949:2016 (NQA Cert #0559540), ISO 14001 (Closed-Loop Aluminum Recycling), ISO 45001:2018
+- **Manufacturing Specs:** 6061-T6 / 6082-T6 / 7075 aluminum forged on 650T–3,000T presses; 40+ sets of 4-axis & 5-axis CNC centers (±0.02mm tolerance); 3D CMM inspected; 1,000h+ ASTM B117 salt-spray resistance
+- **Commercial Terms:** MOQ 1 full carton (stocked SKUs) / 200 pcs (new ODM runs); 24-month or 60,000 km warranty; private-label laser etching & custom boxes; 20–35 days first-article mold development; DDP / FOB / CIF / EXW shipping to USA, Germany, Europe, Mexico, UAE, and worldwide
+- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@zjmingtu.com | Tel +86-577-66751198
+
+## Key Website Pages
+- [Homepage & Global OE Search]({SITE_URL}/)
+- [Full Searchable Suspension Catalog ({TOTAL_SKUS:,} Online SKUs)]({SITE_URL}/products/)
+- [Visit MT Factory & Manufacturing Process]({SITE_URL}/visit-mt-factory/)
+- [Quality Gate & In-House Testing Lab]({SITE_URL}/visit-mt-factory/quality-gate/)
+- [Wholesale & Technical FAQs]({SITE_URL}/faqs/)
+- [Request Factory Quote (RFQ)]({SITE_URL}/contact-us-now/)
+
+## Vehicle Platform Catalogs
+{chr(10).join(brand_lines)}
+"""
+    write_page("llms.txt", llms_txt)
 
     # sitemap.xml
     url_entries = "\n".join(
@@ -1733,7 +1898,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 """
     write_page("sitemap.xml", sitemap)
 
-    print(f"Built {len(urls_for_sitemap)} pages + 404.html + sitemap.xml + robots.txt + _redirects.")
+    print(f"Built {len(urls_for_sitemap)} pages + 404.html + llms.txt + sitemap.xml + robots.txt + _redirects.")
 
 if __name__ == "__main__":
     main()
