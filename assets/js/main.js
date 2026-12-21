@@ -5,8 +5,59 @@
   'use strict';
 
   const STORAGE_KEY = 'mt_rfq_quote_list_v1';
+  const BUYER_STORAGE_KEY = 'mt_rfq_buyer_v1';
   const EMAIL_TO = 'sarah@zjmingtu.com';
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_TO}`;
   const WHATSAPP_NUM = '8613587992001';
+
+  function getSavedBuyer() {
+    try {
+      const raw = sessionStorage.getItem(BUYER_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveBuyer(partial) {
+    try {
+      const merged = Object.assign(getSavedBuyer(), partial);
+      sessionStorage.setItem(BUYER_STORAGE_KEY, JSON.stringify(merged));
+    } catch (_) {}
+  }
+
+  function setStatus(el, kind, htmlMsg) {
+    if (!el) return;
+    el.className = `rfq-status show ${kind}`;
+    el.innerHTML = htmlMsg;
+  }
+
+  function clearStatus(el) {
+    if (!el) return;
+    el.className = 'rfq-status';
+    el.innerHTML = '';
+  }
+
+  async function sendRfqViaFormSubmit(payload) {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    let data = {};
+    try {
+      data = await res.json();
+    } catch (_) {}
+    const ok = res.ok && (data.success === true || data.success === 'true');
+    return { ok, status: res.status, message: String(data.message || '') };
+  }
+
+  function buildMailtoHref(subject, bodyText) {
+    return `mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  }
 
   function getQuoteList() {
     try {
@@ -88,9 +139,9 @@
     if (body) {
       if (!list.length) {
         body.innerHTML = `
-          <div style="text-align:center; padding:40px 16px; color:#596373;">
+          <div style="text-align:center; padding:32px 12px; color:#596373;">
             <p style="font-weight:600; color:#14171D; margin-bottom:8px;">Your RFQ list is empty</p>
-            <p style="font-size:14px;">Browse our <a href="/products/">online SKU catalog</a> and click <strong>+ Quote</strong> on any part to build an instant inquiry list.</p>
+            <p style="font-size:13.5px; margin:0;">Browse our <a href="/products/">online SKU catalog</a> and click <strong>+ Quote</strong> on any part to build an instant inquiry list.</p>
           </div>
         `;
       } else {
@@ -116,22 +167,22 @@
       }
     }
 
-    // Update drawer action buttons
-    const mailBtn = document.getElementById('drawer-email-rfq');
+    // Update WhatsApp shortcut link in drawer
     const waBtn = document.getElementById('drawer-wa-rfq');
     const summaryText = formatQuoteText(list);
-    if (mailBtn) {
-      const subject = encodeURIComponent(`RFQ Inquiry (${list.length} Parts) - controlarmcn.com`);
-      const bodyText = encodeURIComponent(
-        `Hello Sarah / Zhejiang MingTu Team,\n\nPlease quote FOB pricing, MOQ, and lead time for the following suspension parts:\n\n${summaryText || '[Please enter part numbers]'}\n\nCompany Name:\nDestination Country/Port:\nNotes:`
-      );
-      mailBtn.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${bodyText}`;
-    }
     if (waBtn) {
       const waText = encodeURIComponent(
         `Hello MingTu Team, I would like a quote for:\n${summaryText || 'Suspension Control Arms'}`
       );
       waBtn.href = `https://wa.me/${WHATSAPP_NUM}?text=${waText}`;
+    }
+
+    // Update Drawer submit button label with live item count
+    const drawerSubmitBtn = document.getElementById('drawer-email-rfq');
+    if (drawerSubmitBtn && !drawerSubmitBtn.disabled) {
+      drawerSubmitBtn.textContent = list.length
+        ? `Send RFQ (${list.length} ${list.length === 1 ? 'Part' : 'Parts'}) via Email`
+        : 'Send RFQ via Email';
     }
 
     // Sync contact page textarea if present
@@ -173,6 +224,23 @@
   document.addEventListener('DOMContentLoaded', () => {
     updateQuoteUI();
 
+    // Restore saved buyer info across drawer and contact form
+    const savedBuyer = getSavedBuyer();
+    const bindSync = (elId, key) => {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (savedBuyer[key] && !el.value) el.value = savedBuyer[key];
+      el.addEventListener('input', () => saveBuyer({ [key]: el.value.trim() }));
+    };
+    bindSync('drawer-name', 'name');
+    bindSync('drawer-email', 'email');
+    bindSync('drawer-company', 'company');
+    bindSync('drawer-phone', 'phone');
+    bindSync('rfq-name', 'name');
+    bindSync('rfq-email', 'email');
+    bindSync('rfq-company', 'company');
+    bindSync('rfq-phone', 'phone');
+
     // Mobile nav toggle
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const mobileNav = document.getElementById('mobile-nav');
@@ -192,7 +260,12 @@
     const clearBtn = document.getElementById('quote-drawer-clear');
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     if (backdrop) backdrop.addEventListener('click', closeDrawer);
-    if (clearBtn) clearBtn.addEventListener('click', clearQuote);
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        clearQuote();
+        clearStatus(document.getElementById('drawer-rfq-status'));
+      });
+    }
 
     // Delegated qty & remove handlers inside drawer
     const drawerBody = document.getElementById('quote-drawer-items');
@@ -204,6 +277,92 @@
       drawerBody.addEventListener('change', (e) => {
         const inp = e.target.closest('[data-qty-idx]');
         if (inp) updateQty(parseInt(inp.dataset.qtyIdx, 10), inp.value);
+      });
+    }
+
+    // Direct email submission from RFQ Quote Drawer via FormSubmit.co AJAX
+    const drawerForm = document.getElementById('drawer-rfq-form');
+    if (drawerForm) {
+      drawerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('drawer-rfq-status');
+        const submitBtn = document.getElementById('drawer-email-rfq');
+        const list = getQuoteList();
+        const name = (document.getElementById('drawer-name')?.value || '').trim();
+        const email = (document.getElementById('drawer-email')?.value || '').trim();
+        const company = (document.getElementById('drawer-company')?.value || '').trim();
+        const phone = (document.getElementById('drawer-phone')?.value || '').trim();
+        const honey = drawerForm.querySelector('input[name="_honey"]')?.value || '';
+
+        if (!list.length) {
+          setStatus(
+            statusEl,
+            'info',
+            'Add at least one part with <strong>+ Quote</strong> first, or use <a href="/contact-us-now/">Full Form</a> for a custom inquiry.'
+          );
+          return;
+        }
+
+        const summaryText = formatQuoteText(list);
+        const subject = `RFQ Inquiry (${list.length} Parts) - ${company || name || 'Website Buyer'} - controlarmcn.com`;
+        const fallbackBody = [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Company / Country: ${company || 'N/A'}`,
+          `WhatsApp / Phone: ${phone || 'N/A'}`,
+          '',
+          'Requested Parts:',
+          summaryText,
+        ].join('\n');
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending RFQ...';
+        }
+        clearStatus(statusEl);
+
+        try {
+          const result = await sendRfqViaFormSubmit({
+            name,
+            email,
+            company: company || 'Not specified',
+            whatsapp_or_phone: phone || 'Not specified',
+            parts_count: String(list.length),
+            rfq_parts: summaryText,
+            source_page: window.location.href,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honey,
+          });
+
+          if (result.ok) {
+            setStatus(
+              statusEl,
+              'success',
+              `<strong>RFQ Sent!</strong> Your ${list.length}-part inquiry was emailed directly to <strong>${EMAIL_TO}</strong>. Sarah's team will reply within 24 hours.`
+            );
+          } else if (result.message.toLowerCase().includes('activation')) {
+            setStatus(
+              statusEl,
+              'info',
+              `Form activation email sent to <strong>${EMAIL_TO}</strong>. Once activated, direct submissions work automatically. You can also send via <strong>WhatsApp</strong> below or <a href="${escapeHtml(buildMailtoHref(subject, fallbackBody))}">open your mail app</a>.`
+            );
+          } else {
+            throw new Error(result.message || `HTTP ${result.status}`);
+          }
+        } catch (_) {
+          setStatus(
+            statusEl,
+            'error',
+            `Could not reach the email server right now. Please click <strong>WhatsApp</strong> below or <a href="${escapeHtml(buildMailtoHref(subject, fallbackBody))}">send via your email app</a>.`
+          );
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            updateQuoteUI();
+          }
+        }
       });
     }
 
@@ -223,7 +382,7 @@
       });
     }
 
-    // Contact page RFQ form
+    // Contact page RFQ form (Direct FormSubmit.co AJAX + WhatsApp + Copy)
     const contactForm = document.getElementById('mt-rfq-form');
     if (contactForm) {
       const partsField = document.getElementById('rfq-parts');
@@ -233,39 +392,90 @@
         });
       }
 
+      function getContactFields() {
+        return {
+          name: (document.getElementById('rfq-name')?.value || '').trim(),
+          company: (document.getElementById('rfq-company')?.value || '').trim(),
+          email: (document.getElementById('rfq-email')?.value || '').trim(),
+          phone: (document.getElementById('rfq-phone')?.value || '').trim(),
+          country: (document.getElementById('rfq-country')?.value || '').trim(),
+          incoterm: (document.getElementById('rfq-incoterm')?.value || 'FOB Ningbo / Shanghai').trim(),
+          parts: (document.getElementById('rfq-parts')?.value || '').trim(),
+          honey: contactForm.querySelector('input[name="_honey"]')?.value || '',
+        };
+      }
+
       function buildRfqMessage() {
-        const name = (document.getElementById('rfq-name')?.value || '').trim();
-        const company = (document.getElementById('rfq-company')?.value || '').trim();
-        const email = (document.getElementById('rfq-email')?.value || '').trim();
-        const phone = (document.getElementById('rfq-phone')?.value || '').trim();
-        const country = (document.getElementById('rfq-country')?.value || '').trim();
-        const incoterm = (document.getElementById('rfq-incoterm')?.value || 'FOB').trim();
-        const parts = (document.getElementById('rfq-parts')?.value || '').trim();
+        const f = getContactFields();
         return [
-          `Name: ${name}`,
-          `Company: ${company}`,
-          `Email: ${email}`,
-          `WhatsApp/Phone: ${phone}`,
-          `Destination Country/Port: ${country}`,
-          `Preferred Term: ${incoterm}`,
+          `Name: ${f.name}`,
+          `Company: ${f.company}`,
+          `Email: ${f.email}`,
+          `WhatsApp/Phone: ${f.phone}`,
+          `Destination Country/Port: ${f.country}`,
+          `Preferred Term: ${f.incoterm}`,
           '',
           'Requested Parts / Project Details:',
-          parts || '(Not specified)',
+          f.parts || '(Not specified)',
         ].join('\n');
       }
 
-      contactForm.addEventListener('submit', (e) => {
+      contactForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const f = getContactFields();
+        const statusEl = document.getElementById('rfq-status');
+        const submitBtn = document.getElementById('rfq-submit-btn');
+        const subject = `RFQ from ${f.company || f.name || 'Website Buyer'} via controlarmcn.com`;
         const msg = buildRfqMessage();
-        const company = (document.getElementById('rfq-company')?.value || 'Website Buyer').trim();
-        const subject = encodeURIComponent(`RFQ from ${company} via controlarmcn.com`);
-        const body = encodeURIComponent(msg);
-        window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
-        const status = document.getElementById('rfq-status');
-        if (status) {
-          status.textContent =
-            'Opening your email app addressed to sarah@zjmingtu.com. You can also send directly via WhatsApp below.';
-          status.style.display = 'block';
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending RFQ...';
+        }
+        clearStatus(statusEl);
+
+        try {
+          const result = await sendRfqViaFormSubmit({
+            name: f.name,
+            company: f.company,
+            email: f.email,
+            whatsapp_or_phone: f.phone || 'Not specified',
+            country_or_port: f.country || 'Not specified',
+            incoterm: f.incoterm,
+            rfq_parts: f.parts,
+            source_page: window.location.href,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: f.honey,
+          });
+
+          if (result.ok) {
+            setStatus(
+              statusEl,
+              'success',
+              `<strong>Thank you!</strong> Your RFQ has been sent directly to <strong>${EMAIL_TO}</strong>. Sarah's team will respond within 24 hours.`
+            );
+          } else if (result.message.toLowerCase().includes('activation')) {
+            setStatus(
+              statusEl,
+              'info',
+              `Form activation email sent to <strong>${EMAIL_TO}</strong>. Once activated, direct submissions work automatically. You can also click <strong>Send via WhatsApp</strong> or <a href="${escapeHtml(buildMailtoHref(subject, msg))}">open your mail app</a>.`
+            );
+          } else {
+            throw new Error(result.message || `HTTP ${result.status}`);
+          }
+        } catch (_) {
+          setStatus(
+            statusEl,
+            'error',
+            `Could not send automatically right now. Please click <strong>Send via WhatsApp</strong> below, copy your inquiry, or <a href="${escapeHtml(buildMailtoHref(subject, msg))}">open your email app</a>.`
+          );
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send RFQ via Email';
+          }
         }
       });
 

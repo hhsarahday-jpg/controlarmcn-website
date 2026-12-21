@@ -410,16 +410,28 @@ def render_layout(
     <div class="drawer-header">
       <div>
         <h3 style="margin:0; font-size:17px;">Your RFQ Quote List</h3>
-        <div style="font-size:12.5px; color:var(--ink-500);">Factory-direct inquiry to Sarah Song</div>
+        <div style="font-size:12.5px; color:var(--ink-500);">Direct email to sarah@zjmingtu.com</div>
       </div>
       <button type="button" id="quote-drawer-close" class="quote-remove" aria-label="Close drawer">&times;</button>
     </div>
     <div id="quote-drawer-items" class="drawer-body"></div>
     <div class="drawer-footer">
-      <a id="drawer-email-rfq" class="btn btn-primary" href="mailto:sarah@zjmingtu.com">Send RFQ via Email</a>
-      <a id="drawer-wa-rfq" class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">Send RFQ via WhatsApp</a>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <a href="/contact-us-now/" class="btn btn-outline btn-sm" style="flex:1;">Open Full RFQ Form</a>
+      <form id="drawer-rfq-form" class="drawer-rfq-form">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+        <div class="drawer-form-row">
+          <input id="drawer-name" type="text" class="input drawer-input" required placeholder="Your Name *" aria-label="Your Name" />
+          <input id="drawer-email" type="email" class="input drawer-input" required placeholder="Business Email *" aria-label="Business Email" />
+        </div>
+        <div class="drawer-form-row">
+          <input id="drawer-company" type="text" class="input drawer-input" placeholder="Company / Country" aria-label="Company or Country" />
+          <input id="drawer-phone" type="tel" class="input drawer-input" placeholder="WhatsApp / Phone" aria-label="WhatsApp or Phone" />
+        </div>
+        <div id="drawer-rfq-status" class="rfq-status" role="status" aria-live="polite"></div>
+        <button type="submit" id="drawer-email-rfq" class="btn btn-primary" style="width:100%;">Send RFQ via Email</button>
+      </form>
+      <div class="drawer-secondary-actions">
+        <a id="drawer-wa-rfq" class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener" style="flex:1;">WhatsApp</a>
+        <a href="/contact-us-now/" class="btn btn-outline btn-sm">Full Form</a>
         <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">Clear</button>
       </div>
     </div>
@@ -1720,9 +1732,10 @@ def build_contact():
             <div class="card-body card-body-lg">
               <span class="section-eyebrow">Direct Factory RFQ</span>
               <h2 style="margin-bottom:8px;">Send Your Parts Inquiry</h2>
-              <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit via email or send directly to our WhatsApp sales desk.</p>
+              <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit directly to <strong>sarah@zjmingtu.com</strong> (no email app required) or send via WhatsApp.</p>
 
               <form id="mt-rfq-form">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
                 <div class="form-grid">
                   <div class="form-field">
                     <label for="rfq-name">Your Name *</label>
@@ -1758,9 +1771,9 @@ def build_contact():
                     <textarea id="rfq-parts" class="textarea" required placeholder="Example:&#10;1. OE 1044321-00-F (Tesla Model 3 Upper LH) - 100 pcs&#10;2. OE 31126777851 (BMW E46 Lower LH) - 200 pcs"></textarea>
                   </div>
                 </div>
-                <div id="rfq-status" style="display:none; margin-top:14px; padding:12px 14px; border-radius:6px; background:#EDFDF3; border:1px solid #B7E4C7; color:#14532D; font-size:14px;"></div>
+                <div id="rfq-status" class="rfq-status" style="margin-top:14px;" role="status" aria-live="polite"></div>
                 <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
-                  <button type="submit" class="btn btn-primary">Send RFQ via Email</button>
+                  <button type="submit" id="rfq-submit-btn" class="btn btn-primary">Send RFQ via Email</button>
                   <button type="button" id="rfq-send-whatsapp" class="btn btn-whatsapp">Send via WhatsApp</button>
                   <button type="button" id="rfq-copy-btn" class="btn btn-outline">Copy Inquiry Text</button>
                 </div>

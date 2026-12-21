@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4dae3a7813" />
+  <link rel="stylesheet" href="/assets/css/styles.css?v=a88cda1a8b" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd.", "alternateName": "MT Auto Parts", "url": "https://www.controlarmcn.com", "logo": "https://www.controlarmcn.com/assets/images/logo.png", "email": "sarah@zjmingtu.com", "telephone": "+86-577-66751198", "address": {"@type": "PostalAddress", "streetAddress": "No.655, Dongyi Rd., Nanbing Street, Ruian City", "addressRegion": "Zhejiang", "addressCountry": "CN"}, "sameAs": ["https://www.youtube.com/@forgedcontrolarm", "https://www.facebook.com/profile.php?id=61586717186320"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.controlarmcn.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.controlarmcn.com/products/"}, {"@type": "ListItem", "position": 3, "name": "Land Rover & Jaguar Suspension Parts", "item": "https://www.controlarmcn.com/products/land-rover-jaguar-suspension-parts/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Land Rover & Jaguar models are covered by Zhejiang MingTu's control arm catalog?", "acceptedAnswer": {"@type": "Answer", "text": "Zhejiang MingTu supplies 187 verified online Land Rover & Jaguar SKUs covering Range Rover, Range Rover Sport, Evoque, Velar, Discovery, Defender, Jaguar XE, XF, XJ, F-Pace, E-Pace (control arms, stabilizer links, ball joints, tie rod ends, and bushings) with full OE cross-reference numbers."}}, {"@type": "Question", "name": "What is the MOQ and warranty for wholesale Land Rover & Jaguar forged control arms?", "acceptedAnswer": {"@type": "Answer", "text": "For stocked Land Rover & Jaguar SKUs, Minimum Order Quantity (MOQ) is just 1 full carton so importers and distributors can run low-risk trial orders. For custom ODM or new production runs, MOQ is 200 pieces per model. Every part carries a 24-month or 60,000 km warranty against manufacturing defects."}}, {"@type": "Question", "name": "Are MingTu Land Rover & Jaguar control arms compatible with OEM bushings and ball joints?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every forged aluminum control arm is CNC-machined to ±0.02mm on 4-axis and 5-axis centers for 1:1 OEM fitment with original bushings and ball joints, and is supplied pre-assembled with OE-spec or heavy-duty bushings on request."}}, {"@type": "Question", "name": "Do you offer DDP shipping and private labeling for Land Rover & Jaguar suspension parts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Zhejiang MingTu supports DDP (door-to-door), FOB, CIF, and EXW shipping terms with full export and Certificate of Origin documentation to the USA, Germany, Europe, Mexico, UAE, and global markets. Private-label laser etching, custom retail boxes, and barcode labels are available."}}]}</script>
 </head>
 <body>
@@ -400,22 +400,34 @@
     <div class="drawer-header">
       <div>
         <h3 style="margin:0; font-size:17px;">Your RFQ Quote List</h3>
-        <div style="font-size:12.5px; color:var(--ink-500);">Factory-direct inquiry to Sarah Song</div>
+        <div style="font-size:12.5px; color:var(--ink-500);">Direct email to sarah@zjmingtu.com</div>
       </div>
       <button type="button" id="quote-drawer-close" class="quote-remove" aria-label="Close drawer">&times;</button>
     </div>
     <div id="quote-drawer-items" class="drawer-body"></div>
     <div class="drawer-footer">
-      <a id="drawer-email-rfq" class="btn btn-primary" href="mailto:sarah@zjmingtu.com">Send RFQ via Email</a>
-      <a id="drawer-wa-rfq" class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">Send RFQ via WhatsApp</a>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <a href="/contact-us-now/" class="btn btn-outline btn-sm" style="flex:1;">Open Full RFQ Form</a>
+      <form id="drawer-rfq-form" class="drawer-rfq-form">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+        <div class="drawer-form-row">
+          <input id="drawer-name" type="text" class="input drawer-input" required placeholder="Your Name *" aria-label="Your Name" />
+          <input id="drawer-email" type="email" class="input drawer-input" required placeholder="Business Email *" aria-label="Business Email" />
+        </div>
+        <div class="drawer-form-row">
+          <input id="drawer-company" type="text" class="input drawer-input" placeholder="Company / Country" aria-label="Company or Country" />
+          <input id="drawer-phone" type="tel" class="input drawer-input" placeholder="WhatsApp / Phone" aria-label="WhatsApp or Phone" />
+        </div>
+        <div id="drawer-rfq-status" class="rfq-status" role="status" aria-live="polite"></div>
+        <button type="submit" id="drawer-email-rfq" class="btn btn-primary" style="width:100%;">Send RFQ via Email</button>
+      </form>
+      <div class="drawer-secondary-actions">
+        <a id="drawer-wa-rfq" class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener" style="flex:1;">WhatsApp</a>
+        <a href="/contact-us-now/" class="btn btn-outline btn-sm">Full Form</a>
         <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">Clear</button>
       </div>
     </div>
   </aside>
 
-  <script src="/assets/js/main.js?v=c34ea0418f"></script>
+  <script src="/assets/js/main.js?v=c0d13a404d"></script>
   <script src="/assets/js/catalog.js?v=4a17bdc023"></script>
 </body>
 </html>
