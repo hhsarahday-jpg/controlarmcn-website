@@ -188,8 +188,28 @@ def render_layout(
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "No.655, Dongyi Rd., Nanbing Street, Ruian City",
+            "addressLocality": "Ruian",
             "addressRegion": "Zhejiang",
+            "postalCode": "325409",
             "addressCountry": "CN",
+        },
+        "location": {
+            "@type": "Place",
+            "name": "Zhejiang MingTu Auto Parts Co., Ltd. Factory (浙江名途汽车配件有限公司)",
+            "hasMap": "https://www.google.com/maps/search/?api=1&query=27.683518,120.681785",
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": 27.683518,
+                "longitude": 120.681785,
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "No.655, Dongyi Rd., Nanbing Street, Ruian City",
+                "addressLocality": "Ruian",
+                "addressRegion": "Zhejiang",
+                "postalCode": "325409",
+                "addressCountry": "CN",
+            },
         },
         "sameAs": [
             "https://www.youtube.com/@forgedcontrolarm",
@@ -1716,7 +1736,7 @@ def build_blog():
 def build_contact():
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('contact-team')}" alt="Zhejiang MingTu International Sales and Engineering Team" />
+      <img class="hero-bg" src="{img_src('home-factory-1')}" alt="Zhejiang MingTu Forged Aluminum Control Arm Factory in Ruian, Zhejiang" />
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact Us Now</span></nav>
@@ -1808,10 +1828,21 @@ def build_contact():
             </div>
 
             <div class="card">
-              <div class="card-media"><img src="{img_src('contact-team')}" alt="Zhejiang MingTu Auto Parts team" loading="lazy" /></div>
+              <div class="map-frame">
+                <iframe
+                  title="Zhejiang MingTu Auto Parts Factory Location — No.655 Dongyi Rd., Nanbing Street, Ruian, Zhejiang"
+                  src="https://maps.google.com/maps?q=27.683518,120.681785+(Zhejiang+MingTu+Auto+Parts+Co.,+Ltd.)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+              </div>
               <div class="card-body">
                 <h4 style="margin-bottom:4px;">Visit Our Factory in Ruian, Zhejiang</h4>
-                <p style="font-size:13.5px; margin:0;">We welcome on-site distributor audits, third-party SGS/TUV inspections, and live video factory walkthroughs.</p>
+                <p style="font-size:13.5px; margin:0;">No.655, Dongyi Rd., Nanbing Street, Ruian Hi-Tech Industrial Park (浙江名途汽车配件有限公司). We welcome on-site distributor audits, third-party SGS/TUV inspections, and live video walkthroughs.</p>
+                <div class="map-actions">
+                  <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=27.683518,120.681785" target="_blank" rel="noopener">Open in Google Maps</a>
+                  <a class="btn btn-outline btn-sm" href="https://map.baidu.com/search/%E6%B5%99%E6%B1%9F%E5%90%8D%E9%80%94%E6%B1%BD%E8%BD%A6%E9%85%8D%E4%BB%B6%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/@13434928.94,3191286.785,14z" target="_blank" rel="noopener">Baidu Maps (百度地图)</a>
+                </div>
               </div>
             </div>
           </div>
