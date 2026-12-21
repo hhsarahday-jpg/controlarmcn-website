@@ -101,9 +101,43 @@ def format_prose_block(raw_text, skip_first_lines=2):
 
     out = []
     first_heading_done = False
-    for idx, line in enumerate(cleaned):
+    idx = 0
+    while idx < len(cleaned):
+        # Detect embedded 4-column OE cross-reference table block (e.g. Tesla guide)
+        if (
+            idx + 3 < len(cleaned)
+            and cleaned[idx] == "MT Number"
+            and cleaned[idx + 1] == "OE Cross-Reference"
+            and cleaned[idx + 2] == "Item Description"
+            and cleaned[idx + 3] == "Vehicle Application"
+        ):
+            headers = cleaned[idx : idx + 4]
+            idx += 4
+            rows = []
+            while idx + 3 < len(cleaned) and re.match(r"^MT[A-Z0-9-]+$", cleaned[idx]):
+                rows.append(cleaned[idx : idx + 4])
+                idx += 4
+            thead_cells = "".join(f"<th>{esc(h)}</th>" for h in headers)
+            tbody_rows = []
+            for r in rows:
+                tbody_rows.append(
+                    f'<tr><td class="code-cell">{esc(r[0])}</td>'
+                    f'<td class="oe-cell">{esc(r[1])}</td>'
+                    f'<td>{esc(r[2])}</td>'
+                    f'<td>{esc(r[3])}</td></tr>'
+                )
+            out.append(
+                '<div class="table-wrap" style="margin:18px 0 26px;">'
+                f'<table><thead><tr>{thead_cells}</tr></thead>'
+                f'<tbody>{"".join(tbody_rows)}</tbody></table>'
+                '</div>'
+            )
+            continue
+
+        line = cleaned[idx]
         # Clean stray LaTeX or typos
         line = line.replace("$6061$-T6", "6061-T6").replace("$7075$", "7075")
+        line = line.replace("6068-T6", "6061-T6 / 6082-T6")
         line = line.replace("Japaness", "Japanese").replace("Cherysler", "Chrysler")
         # Detect heading: short, no ending period, or starts with numbered section
         is_heading = (
@@ -126,6 +160,7 @@ def format_prose_block(raw_text, skip_first_lines=2):
             first_heading_done = True
         else:
             out.append(f"<p>{esc(line)}</p>")
+        idx += 1
     return "\n".join(out)
 
 def render_layout(
@@ -194,7 +229,9 @@ def render_layout(
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{esc(og_img_url)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="{img_src('favicon')}" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="{img_src('favicon')}" />
+  <link rel="apple-touch-icon" href="{img_src('favicon')}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1418,28 +1455,28 @@ def build_industry_news():
     news_cards = [
         ("Dec 6, 2026", "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
          "Highlights from Booth Hall 3, K67 showcasing heavy-duty EV forged aluminum arms for Tesla Model 3/Y/S/X and European platforms.",
-         "news-1", "/industry-news/mt-events/"),
+         "news-1", "/industry-news/mt-events/#automechanika-shanghai-2026"),
         ("Sep 14, 2026", "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
          "Booth 10.1 E83 recap covering European distributor partnerships and expanding NEV chassis supply for Tesla, BYD, NIO, XPENG & Zeekr.",
-         "news-2", "/industry-news/mt-events/"),
+         "news-2", "/industry-news/mt-events/#automechanika-frankfurt-2026"),
         ("Jun 29, 2026", "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
          "A complete behind-the-scenes look at our 30,000 m² facility, 100+ CNC machines, 150 staff including 30+ engineers, and forging lines.",
-         "news-3", "/industry-news/mt-events/"),
+         "news-3", "/industry-news/mt-events/#decade-of-excellence"),
         ("Mar 23, 2026", "Why Precision Forging Is Changing the Suspension Game for Modern EVs",
          "How lightweight forged aluminum arms, surface science, and million-cycle fatigue testing solve heavy EV suspension wear.",
-         "news-4", "/industry-news/mt-events/"),
+         "news-4", "/industry-news/mt-events/#ev-precision-forging"),
         ("Feb 7, 2026", "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
          "Precision Sa 2.5 sand blasting, low-stress vibratory finishing on 6082-T6, and acid passivation delivering 720–1,000+ hour salt-spray protection.",
-         "news-5", "/industry-news/mt-events/"),
+         "news-5", "/industry-news/mt-events/#three-step-surface-treatment"),
         ("Jan 26, 2026", "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
          "New tooling expansion covering Hongqi H5/H9/HS5, Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6, and Leapmotor C11.",
-         "event-1", "/industry-news/mt-events/"),
+         "event-1", "/industry-news/mt-events/#new-launch-2026-nev"),
         ("Jan 23, 2026", "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
          "Engineering deep-dive on preventing dimensional drift, preserving surface finish, and maintaining accuracy across 1,000,000 cycles.",
          "blog-1", "/industry-news/blog/"),
         ("Jan 18, 2026", "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
          "A decade of exhibiting globally across Automechanika Frankfurt, Dubai, and Shanghai—building long-term distributor trust since 2015.",
-         "event-2", "/industry-news/mt-events/"),
+         "event-2", "/industry-news/mt-events/#ten-years-automechanika"),
     ]
     cards_html = "\n".join(f"""
     <article class="card">
@@ -1510,21 +1547,26 @@ def build_industry_news():
 
 def build_mt_events():
     events_structured = [
-        ("Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
+        ("automechanika-shanghai-2026",
+         "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
          "December 6, 2026 • Booth Hall 3, K67",
          """<p>Following a high-energy week at <strong>Automechanika Shanghai 2026 (Hall 3, Booth K67)</strong>, Zhejiang MingTu saw surging international demand for precision forged aluminum EV suspension components—led by our heavy-duty <a href="/products/tesla-suspension-parts/">Tesla Model 3, Model Y, Model S, and Model X control arm catalog</a>.</p>
          <p>Distributors from Europe, North America, the Middle East, and Latin America highlighted two urgent priorities: solving premature upper/lower control arm ball-joint and bushing wear on heavy electric vehicles, and securing factory-direct stock with consistent IATF 16949 metallurgy.</p>"""),
-        ("Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
+        ("automechanika-frankfurt-2026",
+         "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
          "September 14, 2026 • Booth 10.1 E83",
          """<p>At <strong>Automechanika Frankfurt 2026 (Booth 10.1 E83)</strong>, our engineering and international business team met with long-standing European Tier-1 distributors and new aftermarket partners across five intense exhibition days.</p>
          <p>Key technical discussions centered on our specialized <strong>New Energy Vehicle (NEV) chassis portfolio</strong>—covering Tesla Model 3/Y/S/X as well as rapidly exporting Chinese EV brands including BYD, NIO, XPENG, and Geely/Zeekr—backed by our 650T&ndash;3,000T forging lines and &plusmn;0.02mm 5-axis CNC tolerance control.</p>"""),
-        ("Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
+        ("decade-of-excellence",
+         "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
          "June 29, 2026 • Factory Feature",
          """<p>From our beginnings over a decade ago to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 100+ precision CNC and automated production machines across forged aluminum and stamped steel lines.</p>"""),
-        ("Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
+        ("ev-precision-forging",
+         "Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
          "March 23, 2026 • Engineering Insight",
          """<p>Heavy EV battery packs and instant electric motor torque place dramatically higher shear and fatigue loads on chassis arms. Precision hot-forged 6061-T6 / 6082-T6 aluminum aligns internal metal grain along stress paths, reducing unsprung mass while surviving million-cycle dynamic fatigue tests—driving our expanding new-mold roadmap for Tesla, BYD, and Xiaomi EV platforms.</p>"""),
-        ("How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
+        ("three-step-surface-treatment",
+         "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
          "February 7, 2026 • Metallurgy & Coating",
          """<p>To prevent galvanic corrosion and winter road-salt pitting, MingTu engineered a standardized 3-step surface protocol on our 6082-T6 forged arms:</p>
          <ul>
@@ -1532,7 +1574,8 @@ def build_mt_events():
            <li><strong>Step 2 — Low-Stress Vibratory Finishing:</strong> Smooths micro-notches to protect 1,000,000+ cycle fatigue life.</li>
            <li><strong>Step 3 — Acid Passivation / Anodizing:</strong> Forms a uniform protective oxide barrier validated to 720&ndash;1,000+ hours of neutral salt-spray resistance.</li>
          </ul>"""),
-        ("New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
+        ("new-launch-2026-nev",
+         "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
          "January 26, 2026 • Product Launch",
          """<p>To support surging global exports of Chinese luxury and NEV vehicles, MingTu released <strong>30+ newly developed forged control arm molds</strong> ready for international distributors:</p>
          <ul>
@@ -1541,13 +1584,14 @@ def build_mt_events():
            <li><strong>NIO ET5 / ES6:</strong> MTK8800, MTK8803.</li>
            <li><strong>Li Auto L6, Leapmotor C11/C12 &amp; GAC Trumpchi GS5:</strong> MTK8405, MTK8406 and full rear multi-link sets.</li>
          </ul>"""),
-        ("Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
+        ("ten-years-automechanika",
+         "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
          "January 18, 2026 • Trade Show Calendar",
          """<p>Showing up year after year across <strong>Automechanika Frankfurt, Automechanika Dubai, and Automechanika Shanghai</strong> reflects our commitment to transparency, long-term supply stability, and face-to-face technical partnership with distributors worldwide.</p>"""),
     ]
 
     acc_html = "\n".join(f"""
-    <details class="accordion-item"{' open' if i < 2 else ''}>
+    <details id="{esc(anchor)}" class="accordion-item"{' open' if i < 2 else ''}>
       <summary>
         <span>
           <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand); margin-bottom:3px;">{esc(meta)}</span>
@@ -1556,7 +1600,7 @@ def build_mt_events():
       </summary>
       <div class="accordion-body">{content}</div>
     </details>
-    """ for i, (etitle, meta, content) in enumerate(events_structured))
+    """ for i, (anchor, etitle, meta, content) in enumerate(events_structured))
 
     body = f"""
     <section class="page-banner">
@@ -1622,7 +1666,7 @@ def build_blog():
           <a class="brand-pill" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
           <a class="brand-pill active" href="/industry-news/blog/">Engineering Blog</a>
         </div>
-        <div class="grid-2" style="grid-template-columns: 2fr 1fr; gap:40px;">
+        <div class="grid-2 grid-blog">
           <article class="prose">
             <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, International Business Manager</div>
             {blog_prose}
@@ -1671,9 +1715,9 @@ def build_contact():
 
     <section class="section">
       <div class="container">
-        <div class="grid-2" style="grid-template-columns: 1.25fr 1fr; gap:36px;">
+        <div class="grid-2 grid-contact">
           <div class="card">
-            <div class="card-body" style="padding:32px;">
+            <div class="card-body card-body-lg">
               <span class="section-eyebrow">Direct Factory RFQ</span>
               <h2 style="margin-bottom:8px;">Send Your Parts Inquiry</h2>
               <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit via email or send directly to our WhatsApp sales desk.</p>
@@ -1830,13 +1874,19 @@ def main():
     emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
     write_page("404.html", build_404())
 
-    # Cloudflare Pages _redirects (preserve legacy typo URL with 301 SEO redirect)
+    # Cloudflare Pages / Workers Static Assets _redirects (preserve legacy typo URL with 301 SEO redirect)
     redirects = """# Preserve legacy Google Sites URLs with permanent 301 redirects
 /products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
 /products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
 /home / 301
 """
     write_page("_redirects", redirects)
+
+    # Cloudflare Pages / Workers Static Assets _headers (serve /llms.txt as UTF-8 plain text)
+    headers = """/llms.txt
+  Content-Type: text/plain; charset=utf-8
+"""
+    write_page("_headers", headers)
 
     # robots.txt (SEO + AI crawler friendly)
     robots = f"""User-agent: *
@@ -1898,7 +1948,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 """
     write_page("sitemap.xml", sitemap)
 
-    print(f"Built {len(urls_for_sitemap)} pages + 404.html + llms.txt + sitemap.xml + robots.txt + _redirects.")
+    print(f"Built {len(urls_for_sitemap)} pages + 404.html + llms.txt + sitemap.xml + robots.txt + _redirects + _headers.")
 
 if __name__ == "__main__":
     main()

@@ -294,5 +294,18 @@
         });
       }
     }
+
+    // Automatically open anchored <details> items (e.g. /industry-news/mt-events/#article-slug)
+    function openAnchoredDetails() {
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target && target.tagName === 'DETAILS') {
+        target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    openAnchoredDetails();
+    window.addEventListener('hashchange', openAnchoredDetails);
   });
 })();
