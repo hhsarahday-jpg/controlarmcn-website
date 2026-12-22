@@ -6,7 +6,8 @@
 
   const STORAGE_KEY = 'mt_rfq_quote_list_v1';
   const BUYER_STORAGE_KEY = 'mt_rfq_buyer_v1';
-  const EMAIL_TO = 'sarah@zjmingtu.com';
+  const EMAIL_TO = 'sarah@controlarmcn.com';
+  const EMAIL_CC = 'sarah@zjmingtu.com';
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_TO}`;
   const WHATSAPP_NUM = '8613587992001';
 
@@ -56,7 +57,7 @@
   }
 
   function buildMailtoHref(subject, bodyText) {
-    return `mailto:${EMAIL_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    return `mailto:${EMAIL_TO}?cc=${encodeURIComponent(EMAIL_CC)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
   }
 
   function getQuoteList() {
@@ -331,6 +332,7 @@
             rfq_parts: summaryText,
             source_page: window.location.href,
             _subject: subject,
+            _cc: EMAIL_CC,
             _template: 'table',
             _captcha: 'false',
             _honey: honey,
@@ -340,7 +342,7 @@
             setStatus(
               statusEl,
               'success',
-              `<strong>RFQ Sent!</strong> Your ${list.length}-part inquiry was emailed directly to <strong>${EMAIL_TO}</strong>. Sarah's team will reply within 24 hours.`
+              `<strong>RFQ Sent!</strong> Your ${list.length}-part inquiry was emailed to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Sarah's team will reply within 24 hours.`
             );
           } else if (result.message.toLowerCase().includes('activation')) {
             setStatus(
@@ -445,6 +447,7 @@
             rfq_parts: f.parts,
             source_page: window.location.href,
             _subject: subject,
+            _cc: EMAIL_CC,
             _template: 'table',
             _captcha: 'false',
             _honey: f.honey,
@@ -454,7 +457,7 @@
             setStatus(
               statusEl,
               'success',
-              `<strong>Thank you!</strong> Your RFQ has been sent directly to <strong>${EMAIL_TO}</strong>. Sarah's team will respond within 24 hours.`
+              `<strong>Thank you!</strong> Your RFQ has been sent to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Sarah's team will respond within 24 hours.`
             );
           } else if (result.message.toLowerCase().includes('activation')) {
             setStatus(

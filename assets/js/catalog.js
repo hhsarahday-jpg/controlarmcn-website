@@ -384,7 +384,7 @@
       })
       .catch(() => {
         tbody.innerHTML =
-          '<tr><td colspan="8" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@zjmingtu.com.</td></tr>';
+          '<tr><td colspan="8" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@controlarmcn.com / sarah@zjmingtu.com.</td></tr>';
       });
   });
 })();
