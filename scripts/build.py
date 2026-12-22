@@ -183,7 +183,7 @@ def render_layout(
         "alternateName": "MT Auto Parts",
         "url": SITE_URL,
         "logo": f"{SITE_URL}{img_src('logo')}",
-        "email": "sarah@zjmingtu.com",
+        "email": ["sarah@controlarmcn.com", "sarah@zjmingtu.com"],
         "telephone": "+86-577-66751198",
         "address": {
             "@type": "PostalAddress",
@@ -263,7 +263,8 @@ def render_layout(
     <div class="container topbar-inner">
       <div class="topbar-left">
         <span class="topbar-cert"><strong>IATF 16949:2016</strong> Certified Forged Aluminum Control Arm Factory</span>
-        <a href="mailto:sarah@zjmingtu.com">sarah@zjmingtu.com</a>
+        <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a>
+        <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
         <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp: +86-13587992001</a>
       </div>
       <div class="topbar-right">
@@ -408,7 +409,8 @@ def render_layout(
             <li>No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</li>
             <li><a href="tel:+8657766751198">Tel: +86-577-66751198 / 66751197</a></li>
             <li><a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp: +86-13587992001</a></li>
-            <li><a href="mailto:sarah@zjmingtu.com">Email: sarah@zjmingtu.com</a></li>
+            <li>Email: <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a></li>
+            <li>Alt Email: <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a></li>
             <li style="display:flex; gap:14px; margin-top:6px;">
               <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">YouTube</a>
               <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">Facebook</a>
@@ -430,7 +432,7 @@ def render_layout(
     <div class="drawer-header">
       <div>
         <h3 style="margin:0; font-size:17px;">Your RFQ Quote List</h3>
-        <div style="font-size:12.5px; color:var(--ink-500);">Direct email to sarah@zjmingtu.com</div>
+        <div style="font-size:12px; color:var(--ink-500);">To: sarah@controlarmcn.com (CC: sarah@zjmingtu.com)</div>
       </div>
       <button type="button" id="quote-drawer-close" class="quote-remove" aria-label="Close drawer">&times;</button>
     </div>
@@ -1752,7 +1754,7 @@ def build_contact():
             <div class="card-body card-body-lg">
               <span class="section-eyebrow">Direct Factory RFQ</span>
               <h2 style="margin-bottom:8px;">Send Your Parts Inquiry</h2>
-              <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit directly to <strong>sarah@zjmingtu.com</strong> (no email app required) or send via WhatsApp.</p>
+              <p style="font-size:14.5px; margin-bottom:22px;">Any parts you added with <strong>+ Quote</strong> are pre-filled below. Submit directly to <strong>sarah@controlarmcn.com</strong> (CC: <strong>sarah@zjmingtu.com</strong>) — no email app required — or send via WhatsApp.</p>
 
               <form id="mt-rfq-form">
                 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
@@ -1811,7 +1813,10 @@ def build_contact():
               </div>
               <div class="contact-row">
                 <span class="contact-label">International Sales (Sarah Song)</span>
-                <span class="contact-val"><a href="mailto:sarah@zjmingtu.com">sarah@zjmingtu.com</a></span>
+                <span class="contact-val">
+                  <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a><br />
+                  <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
+                </span>
               </div>
               <div class="contact-row">
                 <span class="contact-label">WhatsApp Direct</span>
@@ -1852,7 +1857,7 @@ def build_contact():
     """
     return render_layout(
         title="Contact Us & Request a Quote | Zhejiang MingTu Auto Parts",
-        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@zjmingtu.com or WhatsApp +86-13587992001.",
+        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@controlarmcn.com / sarah@zjmingtu.com or WhatsApp +86-13587992001.",
         canonical_path="/contact-us-now/",
         active_nav="contact",
         body_html=body,
@@ -1965,7 +1970,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 - **Certifications:** IATF 16949:2016 (NQA Cert #0559540), ISO 14001 (Closed-Loop Aluminum Recycling), ISO 45001:2018
 - **Manufacturing Specs:** 6061-T6 / 6082-T6 / 7075 aluminum forged on 650T–3,000T presses; 40+ sets of 4-axis & 5-axis CNC centers (±0.02mm tolerance); 3D CMM inspected; 1,000h+ ASTM B117 salt-spray resistance
 - **Commercial Terms:** MOQ 1 full carton (stocked SKUs) / 200 pcs (new ODM runs); 24-month or 60,000 km warranty; private-label laser etching & custom boxes; 20–35 days first-article mold development; DDP / FOB / CIF / EXW shipping to USA, Germany, Europe, Mexico, UAE, and worldwide
-- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@zjmingtu.com | Tel +86-577-66751198
+- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@controlarmcn.com / sarah@zjmingtu.com | Tel +86-577-66751198
 
 ## Key Website Pages
 - [Homepage & Global OE Search]({SITE_URL}/)
