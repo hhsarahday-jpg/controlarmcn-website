@@ -1306,7 +1306,7 @@ def build_brand_page(b):
     og_icon = meta.get("catalog_icon_og")
     jump_photos_btn = (
         f'<div class="banner-actions"><a class="btn btn-primary btn-sm" href="#factory-sku-photos">Browse {len(photo_rows)} Real Factory Photos &darr;</a></div>'
-        if photo_rows and icon_url
+        if photo_rows
         else ""
     )
     banner_icon_html = (
