@@ -101,34 +101,46 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
 .topbar {
   background: var(--surface-dark);
   color: rgba(255, 255, 255, 0.84);
-  font-size: 13px;
+  font-size: 12.5px;
   border-bottom: 1px solid var(--border-dark);
 }
 .topbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 8px 0;
-  flex-wrap: wrap;
+  gap: 12px;
+  padding: 7px 0;
+  flex-wrap: nowrap;
 }
 .topbar-left, .topbar-right {
   display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 14px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 .topbar a {
   color: rgba(255, 255, 255, 0.88);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
 }
 .topbar a:hover { color: #FFFFFF; }
+.topbar-icon-link {
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.82);
+}
+.topbar-icon-link:hover {
+  color: #FF8A54;
+  background: rgba(255, 255, 255, 0.08);
+}
 .topbar-cert {
   font-weight: 600;
   color: #FFFFFF;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .topbar-cert strong { color: #FF8A54; }
 
@@ -1570,7 +1582,75 @@ tbody tr:hover { background: #FAFBFD; }
   scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
+/* Unknown MT Number Action Pill */
+.mt-on-request-btn {
+  appearance: none;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  border: 1px dashed var(--brand-border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.mt-on-request-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+
+/* Thank-You & 404 Utility Cards */
+.thankyou-card {
+  background: var(--surface-0);
+  border: 1px solid var(--border);
+  border-top: 4px solid #16A34A;
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-md);
+}
+.thankyou-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #E8F7EE;
+  color: #166534;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.thankyou-summary {
+  display: none;
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--ink-800);
+}
+.notfound-search {
+  display: flex;
+  gap: 8px;
+  max-width: 540px;
+  margin: 22px auto 0;
+}
+.notfound-search input {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Responsive */
+@media (max-width: 1120px) {
+  .topbar-inner { flex-wrap: wrap; }
+  .topbar-left, .topbar-right { flex-wrap: wrap; gap: 6px 14px; }
+}
+
 @media (max-width: 1024px) {
   .main-nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
@@ -1604,17 +1684,23 @@ tbody tr:hover { background: #FAFBFD; }
   .mobile-nav { padding: 14px 16px 22px; }
   .hero-content { padding: 56px 0 52px; }
   .hero-search { flex-direction: column; }
+  .notfound-search { flex-direction: column; }
   .spec-grid { grid-template-columns: repeat(2, 1fr); }
   .grid-2, .grid-blog, .grid-contact, .grid-3, .form-grid, .sku-seo-gallery, .geo-facts-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .cta-band { padding: 28px 20px; }
   .card-body-lg { padding: 22px 18px; }
+  .thankyou-card { padding: 26px 20px; }
   .catalog-search-group { min-width: 0; width: 100%; }
   .catalog-search-input { min-width: 0; width: 100%; }
   .catalog-meta { flex-wrap: wrap; gap: 8px; }
   .page-banner-split { flex-direction: column; align-items: flex-start; gap: 22px; }
   .banner-icon-card { width: 100%; max-width: 340px; flex: none; }
   .brand-card-icon { flex: 0 0 96px; width: 96px; }
+}
+
+@media (max-width: 480px) {
+  .grid-4 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 420px) {

@@ -117,7 +117,7 @@
     return list
       .map(
         (x, i) =>
-          `${i + 1}. MT No: ${x.mt || 'N/A'} | OE: ${x.oe || 'N/A'} | ${x.item} | App: ${x.app || x.brand} | Est. Qty: ${x.qty} pcs`
+          `${i + 1}. MT No: ${x.mt || 'On request'} | OE: ${x.oe || 'N/A'} | ${x.item} | App: ${x.app || x.brand} | Est. Qty: ${x.qty} pcs`
       )
       .join('\n');
   }
@@ -151,7 +151,7 @@
             (x, idx) => `
           <div class="quote-item">
             <div style="flex:1; min-width:0;">
-              <div class="code-cell">${escapeHtml(x.mt || 'Custom Part')}</div>
+              <div class="code-cell">${escapeHtml(x.mt || 'MT No: On request')}</div>
               <div class="quote-item-meta" style="font-family:var(--font-mono); font-size:11.5px; margin:2px 0;">OE: ${escapeHtml(x.oe)}</div>
               <div class="quote-item-meta">${escapeHtml(x.item)} — ${escapeHtml(x.app || x.brand)}</div>
               <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
@@ -281,6 +281,15 @@
       });
     }
 
+    const PAGE_LOADED_AT = Date.now();
+    const LAST_RFQ_KEY = 'mt_last_rfq_v1';
+
+    function saveLastRfqSummary(info) {
+      try {
+        sessionStorage.setItem(LAST_RFQ_KEY, JSON.stringify(info));
+      } catch (_) {}
+    }
+
     // Direct email submission from RFQ Quote Drawer via FormSubmit.co AJAX
     const drawerForm = document.getElementById('drawer-rfq-form');
     if (drawerForm) {
@@ -293,7 +302,17 @@
         const email = (document.getElementById('drawer-email')?.value || '').trim();
         const company = (document.getElementById('drawer-company')?.value || '').trim();
         const phone = (document.getElementById('drawer-phone')?.value || '').trim();
-        const honey = drawerForm.querySelector('input[name="_honey"]')?.value || '';
+        const honey = (drawerForm.querySelector('input[name="_honey"]')?.value || '').trim();
+
+        // Silent bot drop if honeypot is filled
+        if (honey) {
+          window.location.href = '/thank-you/';
+          return;
+        }
+        if (Date.now() - PAGE_LOADED_AT < 1200) {
+          setStatus(statusEl, 'info', 'Please take a moment to review your inquiry before sending.');
+          return;
+        }
 
         if (!list.length) {
           setStatus(
@@ -339,11 +358,21 @@
           });
 
           if (result.ok) {
+            saveLastRfqSummary({
+              name,
+              company,
+              partsCount: list.length,
+              source: 'RFQ Quote List',
+              sentAt: new Date().toISOString(),
+            });
             setStatus(
               statusEl,
               'success',
-              `<strong>RFQ Sent!</strong> Your ${list.length}-part inquiry was emailed to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Sarah's team will reply within 24 hours.`
+              `<strong>RFQ Sent!</strong> Your ${list.length}-part inquiry was emailed to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Redirecting...`
             );
+            setTimeout(() => {
+              window.location.href = '/thank-you/';
+            }, 700);
           } else if (result.message.toLowerCase().includes('activation')) {
             setStatus(
               statusEl,
@@ -368,7 +397,7 @@
       });
     }
 
-    // Hero search form
+    // Hero & 404 search form
     const heroForm = document.getElementById('hero-oe-search-form');
     if (heroForm) {
       heroForm.addEventListener('submit', (e) => {
@@ -403,7 +432,7 @@
           country: (document.getElementById('rfq-country')?.value || '').trim(),
           incoterm: (document.getElementById('rfq-incoterm')?.value || 'FOB Ningbo / Shanghai').trim(),
           parts: (document.getElementById('rfq-parts')?.value || '').trim(),
-          honey: contactForm.querySelector('input[name="_honey"]')?.value || '',
+          honey: (contactForm.querySelector('input[name="_honey"]')?.value || '').trim(),
         };
       }
 
@@ -427,6 +456,17 @@
         const f = getContactFields();
         const statusEl = document.getElementById('rfq-status');
         const submitBtn = document.getElementById('rfq-submit-btn');
+
+        // Silent bot drop if honeypot is filled
+        if (f.honey) {
+          window.location.href = '/thank-you/';
+          return;
+        }
+        if (Date.now() - PAGE_LOADED_AT < 1200) {
+          setStatus(statusEl, 'info', 'Please take a moment to review your inquiry before sending.');
+          return;
+        }
+
         const subject = `RFQ from ${f.company || f.name || 'Website Buyer'} via controlarmcn.com`;
         const msg = buildRfqMessage();
 
@@ -454,11 +494,21 @@
           });
 
           if (result.ok) {
+            saveLastRfqSummary({
+              name: f.name,
+              company: f.company,
+              incoterm: f.incoterm,
+              source: 'Contact RFQ Form',
+              sentAt: new Date().toISOString(),
+            });
             setStatus(
               statusEl,
               'success',
-              `<strong>Thank you!</strong> Your RFQ has been sent to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Sarah's team will respond within 24 hours.`
+              `<strong>Thank you!</strong> Your RFQ has been sent to <strong>${EMAIL_TO}</strong> (CC: <strong>${EMAIL_CC}</strong>). Redirecting...`
             );
+            setTimeout(() => {
+              window.location.href = '/thank-you/';
+            }, 700);
           } else if (result.message.toLowerCase().includes('activation')) {
             setStatus(
               statusEl,
@@ -506,6 +556,25 @@
           } catch (_) {}
         });
       }
+    }
+
+    // Hydrate /thank-you/ summary card if present
+    const tySummary = document.getElementById('mt-thank-you-summary');
+    if (tySummary) {
+      try {
+        const raw = sessionStorage.getItem(LAST_RFQ_KEY);
+        if (raw) {
+          const info = JSON.parse(raw);
+          const who = [info.name, info.company].filter(Boolean).join(' · ');
+          const detail = info.partsCount
+            ? `${info.partsCount} ${info.partsCount === 1 ? 'part' : 'parts'} via ${info.source}`
+            : info.incoterm
+              ? `Shipping term: ${info.incoterm}`
+              : info.source || 'Website RFQ';
+          tySummary.innerHTML = `<p style="margin:0; font-size:14px;"><strong>Submitted by:</strong> ${escapeHtml(who || 'Website Buyer')} &nbsp;&bull;&nbsp; <strong>Inquiry:</strong> ${escapeHtml(detail)}</p>`;
+          tySummary.style.display = 'block';
+        }
+      } catch (_) {}
     }
 
     // Automatically open anchored <details> items (e.g. /industry-news/mt-events/#article-slug)

@@ -1,1 +1,551 @@
-[{"mt":"MTK8100L","oe":"30635229 / 8649543 / 31387923 / 8623957","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S60 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8100R","oe":"30635230 / 8649544 / 31387924 / 8623958","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S60 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8100-12 / MTK8102-12","oe":"9173618 / 9443882 / 9465971","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO S60 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8100-14 / MTK8102-14","oe":"30760590 / 8630604 / 9461626","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO S60 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8102L","oe":"8649541 / 9492105 / 8623955 / 30635227","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S80 I (TS,XY)","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8102R","oe":"8649542 / 9492106 / 8623956 / 30635228","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S80 I (TS,XY)","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8103","oe":"31201602 / 8634736 / 274303 / 274456","item":"Stabilizer Link","desc":"Front Axle, L/R","app":"VOLVO S60 I, S80 I, XC90 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"","oe":"30761719","item":"Tie Rod End","desc":"Front Axle, LH","app":"VOLVO S60 I, S80 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"","oe":"30761718","item":"Tie Rod End","desc":"Front Axle, RH","app":"VOLVO S60 I, S80 I, V70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8104-02","oe":"274353","item":"Rack End","desc":"Front Axle, L/R","app":"VOLVO S60 I, S80 I, XC90 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8104","oe":"30647920 / 30714678 / 31201603 / 8634869 / 8672446","item":"Stabilizer Link","desc":"Rear Axle, L/R","app":"VOLVO S60 I, S80 I, XC90 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8135L","oe":"31277343 / 31200776 / 31212782 / 31317661 / 1469026 / 1507182","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S60 II, S80 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8135R","oe":"31277344 / 31200775 / 31212781 / 31317662 / 1469024 / 1507181","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S60 II, S80 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8101L","oe":"31340128 / 31429321 / 31262475 / RK623654","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S60 II, S80 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8101R","oe":"31340127 / 31429320 / 31262473 / RK623653","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S60 II, S80 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8101-12 / MTK8135-12 / MTK2115-12 / MTK8120-12","oe":"","item":"Bushing","desc":"Front Axle, Lower","app":"","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8101-14L / MTK8135-14L / MTK2115-14L / MTK8120-14L","oe":"","item":"Bushing","desc":"Front Axle, Lower LH","app":"","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8101-14R / MTK8135-14R / MTK2115-14R / MTK8120-14R","oe":"","item":"Bushing","desc":"Front Axle, Lower RH","app":"","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8120","oe":"30648461 / 31658608 / 1377849 / 6G9N3B438BA","item":"Stabilizer Link","desc":"Front Axle, L/R","app":"VOLVO S60 II, S80 II, XC60 I, XC70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8101","oe":"1377416 / 1425853 / 30736875 / 30760678 6G915C486XAA 6G915C486XAB","item":"Stabilizer Link","desc":"Rear Axle, L/R","app":"VOLVO S60 II, S80 II, XC60 I, XC70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8103L","oe":"30639780 36012860 / 30645845 / 31201004 31304045","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC90 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8103R","oe":"30639781 36012861 30645846 / 31201005 31304046","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC90 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8110L","oe":"31360836 / 32395244","item":"Control Arm","desc":"Front Axle,Upper LH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8110R","oe":"31360837 / 32395245","item":"Control Arm","desc":"Front Axle,Upper RH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8111AL","oe":"31360831 / 32298147","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8111AR","oe":"31360832 / 32298148","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTQ8111","oe":"31360835 / 32221192","item":"Ball Joint","desc":"Front Axle, Lower L/R","app":"VOLVO S60 III, S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8104L","oe":"31360630","item":"Control Arm","desc":"Front Axle,Upper LH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8104R","oe":"31360633","item":"Control Arm","desc":"Front Axle,Upper RH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8104-10 / MTK8110-10 / MTK8155-10","oe":"31360632 / 31360630* / 31360633* / 31360836* / 31360837* / 31476301* / 31476302*","item":"Bushing","desc":"Front Axle,Upper","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8106L","oe":"31360644 / 31558893","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8106R","oe":"31360651 / 31658894","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8106-12 / MTK8111-12 / MTK8156-12","oe":"31451003","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8106-13 / MTK8111-13 / MTK8156-13","oe":"31360646","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8106-14 / MTK8111-14","oe":"32246808 / 32246809","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8140L","oe":"31406873","item":"Stabilizer Link","desc":"Front Axle, LH","app":"VOLVO S90/V90 II, XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8140R","oe":"31406874","item":"Stabilizer Link","desc":"Front Axle, RH","app":"VOLVO S90/V90 II, XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8140-01L","oe":"31476317 / 31476415","item":"Tie Rod End","desc":"Front Axle, LH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8140-01R","oe":"31476318 / 31476416","item":"Tie Rod End","desc":"Front Axle, RH","app":"VOLVO XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8110-01L","oe":"31476319 / 31658181","item":"Tie Rod End","desc":"Front Axle, LH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8110-01R","oe":"31476320 / 31658182","item":"Tie Rod End","desc":"Front Axle, RH","app":"VOLVO S90/V90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTL8140-02","oe":"31429234 / 31658398 / 32268668","item":"Rack End","desc":"Front Axle, L/R","app":"VOLVO S60 III, S90/V90 II, XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8141L","oe":"31387674","item":"Stabilizer Link","desc":"Rear Axle, LH","app":"VOLVO S60 III, S90/V90 II, XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTP8141R","oe":"31387675","item":"Stabilizer Link","desc":"Rear Axle, RH","app":"VOLVO S60 III, S90/V90 II, XC60 II, XC90 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8155L","oe":"31476301","item":"Control Arm","desc":"Front Axle,Upper LH","app":"VOLVO S60 III","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8155R","oe":"31476302","item":"Control Arm","desc":"Front Axle,Upper RH","app":"VOLVO S60 III","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8156L","oe":"32269627","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO S60 III","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8156R","oe":"32269628","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO S60 III","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8156-14","oe":"31360650 / 31451032 / 31658965","item":"Bushing","desc":"Front Axle, Lower","app":"VOLVO S60 III","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8115L","oe":"31340232","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO V40 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8115R","oe":"31340231","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO V40 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8116L","oe":"31277620","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO V40 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8116R","oe":"31277621","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO V40 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8160L","oe":"32221283","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC40 17-","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8160R","oe":"32221282","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC40 17-","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8120L","oe":"31277525 / 31317665 / 30681487 / 30881487","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC60 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8120R","oe":"31277526 / 31317666 / 30681488 / 30881488","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC60 I","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8125L","oe":"31277345 / 31202228 / 30683248 / 31317663","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8125R","oe":"31277346 / 31202229 / 30683249 / 31317664","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC70 II","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8126L","oe":"30635231 30736387 36012459 36051004 / 8623959 8646373 8649545","item":"Control Arm","desc":"Front Axle, Lower LH","app":"VOLVO XC70 CROSS COUNTRY","brand":"Volvo","slug":"volvo-suspension-parts"},{"mt":"MTK8126R","oe":"30635232 30736388 36012460 36051005 / 8623960 8646374 8649546","item":"Control Arm","desc":"Front Axle, Lower RH","app":"VOLVO XC70 CROSS COUNTRY","brand":"Volvo","slug":"volvo-suspension-parts"}]
+[
+  {
+    "mt": "MTK8100L",
+    "oe": "30635229 / 8649543 / 31387923 / 8623957",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S60 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8100R",
+    "oe": "30635230 / 8649544 / 31387924 / 8623958",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S60 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8100-12 / MTK8102-12",
+    "oe": "9173618 / 9443882 / 9465971",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO S60 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8100-14 / MTK8102-14",
+    "oe": "30760590 / 8630604 / 9461626",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO S60 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8102L",
+    "oe": "8649541 / 9492105 / 8623955 / 30635227",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S80 I (TS, XY)",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8102R",
+    "oe": "8649542 / 9492106 / 8623956 / 30635228",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S80 I (TS, XY)",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8103",
+    "oe": "31201602 / 8634736 / 274303 / 274456",
+    "item": "Stabilizer Link",
+    "desc": "Front Axle, L/R",
+    "app": "VOLVO S60 I, S80 I, XC90 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "",
+    "oe": "30761719",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, LH",
+    "app": "VOLVO S60 I, S80 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "",
+    "oe": "30761718",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, RH",
+    "app": "VOLVO S60 I, S80 I, V70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8104-02",
+    "oe": "274353",
+    "item": "Rack End",
+    "desc": "Front Axle, L/R",
+    "app": "VOLVO S60 I, S80 I, XC90 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8104",
+    "oe": "30647920 / 30714678 / 31201603 / 8634869 / 8672446",
+    "item": "Stabilizer Link",
+    "desc": "Rear Axle, L/R",
+    "app": "VOLVO S60 I, S80 I, XC90 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8135L",
+    "oe": "31277343 / 31200776 / 31212782 / 31317661 / 1469026 / 1507182",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S60 II, S80 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8135R",
+    "oe": "31277344 / 31200775 / 31212781 / 31317662 / 1469024 / 1507181",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S60 II, S80 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8101L",
+    "oe": "31340128 / 31429321 / 31262475 / RK623654",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S60 II, S80 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8101R",
+    "oe": "31340127 / 31429320 / 31262473 / RK623653",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S60 II, S80 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8101-12 / MTK8135-12 / MTK2115-12 / MTK8120-12",
+    "oe": "",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8101-14L / MTK8135-14L / MTK2115-14L / MTK8120-14L",
+    "oe": "",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower LH",
+    "app": "",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8101-14R / MTK8135-14R / MTK2115-14R / MTK8120-14R",
+    "oe": "",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower RH",
+    "app": "",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8120",
+    "oe": "30648461 / 31658608 / 1377849 / 6G9N3B438BA",
+    "item": "Stabilizer Link",
+    "desc": "Front Axle, L/R",
+    "app": "VOLVO S60 II, S80 II, XC60 I, XC70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8101",
+    "oe": "1377416 / 1425853 / 30736875 / 30760678 6G915C486XAA 6G915C486XAB",
+    "item": "Stabilizer Link",
+    "desc": "Rear Axle, L/R",
+    "app": "VOLVO S60 II, S80 II, XC60 I, XC70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8103L",
+    "oe": "30639780 36012860 / 30645845 / 31201004 31304045",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC90 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8103R",
+    "oe": "30639781 36012861 30645846 / 31201005 31304046",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC90 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8110L",
+    "oe": "31360836 / 32395244",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper LH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8110R",
+    "oe": "31360837 / 32395245",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper RH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8111AL",
+    "oe": "31360831 / 32298147",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8111AR",
+    "oe": "31360832 / 32298148",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTQ8111",
+    "oe": "31360835 / 32221192",
+    "item": "Ball Joint",
+    "desc": "Front Axle, Lower L/R",
+    "app": "VOLVO S60 III, S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8104L",
+    "oe": "31360630",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper LH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8104R",
+    "oe": "31360633",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper RH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8104-10 / MTK8110-10 / MTK8155-10",
+    "oe": "31360632 / 31360630* / 31360633* / 31360836* / 31360837* / 31476301* / 31476302*",
+    "item": "Bushing",
+    "desc": "Front Axle, Upper",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8106L",
+    "oe": "31360644 / 31558893",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8106R",
+    "oe": "31360651 / 31658894",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8106-12 / MTK8111-12 / MTK8156-12",
+    "oe": "31451003",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8106-13 / MTK8111-13 / MTK8156-13",
+    "oe": "31360646",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8106-14 / MTK8111-14",
+    "oe": "32246808 / 32246809",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8140L",
+    "oe": "31406873",
+    "item": "Stabilizer Link",
+    "desc": "Front Axle, LH",
+    "app": "VOLVO S90/V90 II, XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8140R",
+    "oe": "31406874",
+    "item": "Stabilizer Link",
+    "desc": "Front Axle, RH",
+    "app": "VOLVO S90/V90 II, XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8140-01L",
+    "oe": "31476317 / 31476415",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, LH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8140-01R",
+    "oe": "31476318 / 31476416",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, RH",
+    "app": "VOLVO XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8110-01L",
+    "oe": "31476319 / 31658181",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, LH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8110-01R",
+    "oe": "31476320 / 31658182",
+    "item": "Tie Rod End",
+    "desc": "Front Axle, RH",
+    "app": "VOLVO S90/V90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTL8140-02",
+    "oe": "31429234 / 31658398 / 32268668",
+    "item": "Rack End",
+    "desc": "Front Axle, L/R",
+    "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8141L",
+    "oe": "31387674",
+    "item": "Stabilizer Link",
+    "desc": "Rear Axle, LH",
+    "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTP8141R",
+    "oe": "31387675",
+    "item": "Stabilizer Link",
+    "desc": "Rear Axle, RH",
+    "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8155L",
+    "oe": "31476301",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper LH",
+    "app": "VOLVO S60 III",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8155R",
+    "oe": "31476302",
+    "item": "Control Arm",
+    "desc": "Front Axle, Upper RH",
+    "app": "VOLVO S60 III",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8156L",
+    "oe": "32269627",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO S60 III",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8156R",
+    "oe": "32269628",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO S60 III",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8156-14",
+    "oe": "31360650 / 31451032 / 31658965",
+    "item": "Bushing",
+    "desc": "Front Axle, Lower",
+    "app": "VOLVO S60 III",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8115L",
+    "oe": "31340232",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO V40 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8115R",
+    "oe": "31340231",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO V40 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8116L",
+    "oe": "31277620",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO V40 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8116R",
+    "oe": "31277621",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO V40 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8160L",
+    "oe": "32221283",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC40 17-",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8160R",
+    "oe": "32221282",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC40 17-",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8120L",
+    "oe": "31277525 / 31317665 / 30681487 / 30881487",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC60 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8120R",
+    "oe": "31277526 / 31317666 / 30681488 / 30881488",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC60 I",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8125L",
+    "oe": "31277345 / 31202228 / 30683248 / 31317663",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8125R",
+    "oe": "31277346 / 31202229 / 30683249 / 31317664",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC70 II",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8126L",
+    "oe": "30635231 30736387 36012459 36051004 / 8623959 8646373 8649545",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower LH",
+    "app": "VOLVO XC70 CROSS COUNTRY",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  },
+  {
+    "mt": "MTK8126R",
+    "oe": "30635232 30736388 36012460 36051005 / 8623960 8646374 8649546",
+    "item": "Control Arm",
+    "desc": "Front Axle, Lower RH",
+    "app": "VOLVO XC70 CROSS COUNTRY",
+    "brand": "Volvo",
+    "slug": "volvo-suspension-parts"
+  }
+]
