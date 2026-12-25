@@ -17,6 +17,8 @@ TODAY = date.today().isoformat()
 
 with open(os.path.join(ROOT, "data", "images.json")) as f:
     IMG = json.load(f)
+with open(os.path.join(ROOT, "data", "images_meta.json")) as f:
+    IMG_META = json.load(f)
 with open(os.path.join(ROOT, "data", "catalog", "summary.json")) as f:
     CATALOG_SUMMARY = json.load(f)
 with open(os.path.join(ROOT, "data", "articles.json")) as f:
@@ -25,7 +27,74 @@ with open(os.path.join(ROOT, "data", "articles.json")) as f:
 TOTAL_SKUS = sum(x["count"] for x in CATALOG_SUMMARY)
 
 def img_src(key):
+    """Return WebP path for site images (PNG kept for favicon)."""
+    m = IMG_META.get(key)
+    if m:
+        return f"/assets/images/{m['webp']}"
     return f"/assets/images/{IMG[key]}"
+
+def img_og_src(key):
+    """Return JPEG/PNG fallback path suitable for Open Graph & Twitter scrapers."""
+    m = IMG_META.get(key)
+    if m:
+        return f"/assets/images/{m['og']}"
+    return f"/assets/images/{IMG[key]}"
+
+def img_tag(key, alt, *, cls="", lazy=True, fetch_high=False):
+    m = IMG_META.get(key, {})
+    w_attr = f' width="{int(m["w"])}"' if m.get("w") else ""
+    h_attr = f' height="{int(m["h"])}"' if m.get("h") else ""
+    cls_attr = f' class="{esc(cls)}"' if cls else ""
+    load_attr = ' fetchpriority="high" decoding="async"' if fetch_high else (' loading="lazy" decoding="async"' if lazy else ' decoding="async"')
+    return f'<img{cls_attr} src="{img_src(key)}" alt="{esc(alt)}"{w_attr}{h_attr}{load_attr} />'
+
+def yt_facade(vid, title, thumb_key):
+    """Lightweight privacy-enhanced YouTube click-to-play facade (zero third-party JS/cookies on initial paint)."""
+    return (
+        f'<div class="video-frame">'
+        f'<button type="button" class="yt-facade" data-yt-id="{esc(vid)}" data-yt-title="{esc(title)}" aria-label="Play video: {esc(title)}">'
+        f'{img_tag(thumb_key, title, cls="yt-facade-thumb", lazy=True)}'
+        f'<span class="yt-play-btn" aria-hidden="true">'
+        f'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+        f'</span>'
+        f'<span class="yt-play-label">Play Factory Video</span>'
+        f'</button>'
+        f'</div>'
+    )
+
+def make_breadcrumb_ld(crumbs):
+    """Build Schema.org BreadcrumbList from list of (name, path) tuples."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": f"{SITE_URL}{path}",
+            }
+            for idx, (name, path) in enumerate(crumbs, 1)
+        ],
+    }
+
+def minify_css(css_text):
+    """Strip CSS comments and redundant whitespace while preserving calc() and quoted strings."""
+    css_text = re.sub(r"/\*.*?\*/", "", css_text, flags=re.S)
+    css_text = re.sub(r"\s+", " ", css_text)
+    css_text = re.sub(r"\s*([{}:;,>~])\s*", r"\1", css_text)
+    css_text = css_text.replace(";}", "}")
+    return css_text.strip()
+
+def build_minified_css():
+    src_path = os.path.join(ROOT, "assets", "css", "styles.css")
+    out_path = os.path.join(ROOT, "assets", "css", "styles.min.css")
+    with open(src_path, encoding="utf-8") as fh:
+        raw = fh.read()
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(minify_css(raw))
+
+build_minified_css()
 
 def asset_url(rel):
     """Return /assets/... URL with a content-hash query string so browsers and CDN fetch fresh files after each change."""
@@ -184,9 +253,10 @@ def render_layout(
     og_image_alt=None,
     og_image_dims=None,
     noindex=False,
+    preload_image=None,
 ):
     canonical = f"{SITE_URL}{canonical_path}"
-    og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_src('hero-home')}"
+    og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_og_src('hero-home')}"
     og_img_alt = og_image_alt or title
     og_dim_tags = ""
     if og_image_dims:
@@ -195,15 +265,62 @@ def render_layout(
             f'\n  <meta property="og:image:height" content="{int(og_image_dims[1])}" />'
         )
     robots_tag = '\n  <meta name="robots" content="noindex, follow" />' if noindex else ""
+    preload_tag = (
+        f'\n  <link rel="preload" as="image" href="{esc(preload_image)}" fetchpriority="high" />'
+        if preload_image
+        else ""
+    )
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
         "alternateName": "MT Auto Parts",
         "url": SITE_URL,
-        "logo": f"{SITE_URL}{img_src('logo')}",
+        "logo": f"{SITE_URL}{img_og_src('logo')}",
+        "foundingDate": "2015",
+        "description": "IATF 16949:2016 certified forged aluminum control arm and automotive suspension parts manufacturer in Ruian, Zhejiang, China (30,000 m² facility, 650T–3,000T forging lines, 40+ sets of 4/5-axis CNC, 7,000+ SKUs).",
         "email": ["sarah@controlarmcn.com", "sarah@zjmingtu.com"],
         "telephone": "+86-577-66751198",
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "contactType": "sales",
+                "name": "Sarah Song — International Export Sales",
+                "email": "sarah@controlarmcn.com",
+                "telephone": "+86-135-8799-2001",
+                "areaServed": "Worldwide",
+                "availableLanguage": ["English", "Chinese"],
+            },
+            {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "name": "Zhejiang MingTu Factory Sales Desk",
+                "email": "sarah@zjmingtu.com",
+                "telephone": "+86-577-66751198",
+                "areaServed": "Worldwide",
+                "availableLanguage": ["English", "Chinese"],
+            },
+        ],
+        "hasCredential": [
+            {
+                "@type": "EducationalOccupationalCredential",
+                "name": "IATF 16949:2016 Quality Management System Certification",
+                "credentialCategory": "certification",
+                "identifier": "NQA #0559540",
+                "validUntil": "2027-12-19",
+                "recognizedBy": {"@type": "Organization", "name": "NQA"},
+            },
+            {
+                "@type": "EducationalOccupationalCredential",
+                "name": "ISO 14001 Environmental Management System",
+                "credentialCategory": "certification",
+            },
+            {
+                "@type": "EducationalOccupationalCredential",
+                "name": "ISO 45001:2018 Occupational Health and Safety Management",
+                "credentialCategory": "certification",
+            },
+        ],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "No.655, Dongyi Rd., Nanbing Street, Ruian City",
@@ -254,6 +371,8 @@ def render_layout(
     def nav_cls(key):
         return "nav-link active" if active_nav == key else "nav-link"
 
+    fonts_href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -274,14 +393,16 @@ def render_layout(
   <meta name="twitter:image" content="{esc(og_img_url)}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="{img_src('favicon')}" />
-  <link rel="apple-touch-icon" href="{img_src('favicon')}" />
+  <link rel="apple-touch-icon" href="{img_src('favicon')}" />{preload_tag}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{asset_url('/assets/css/styles.css')}" />
+  <link rel="preload" as="style" href="{fonts_href}" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="{fonts_href}" /></noscript>
+  <link rel="stylesheet" href="{asset_url('/assets/css/styles.min.css')}" />
   {''.join(ld_scripts)}
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-left">
@@ -302,7 +423,7 @@ def render_layout(
     <div class="container header-inner">
       <a class="brand-link" href="/" aria-label="Zhejiang MingTu Auto Parts Home">
         <span class="brand-logo-wrap">
-          <img src="{img_src('logo')}" alt="Zhejiang MingTu Auto Parts MT Logo" width="32" height="32" />
+          <img src="{img_src('logo')}" alt="Zhejiang MingTu Auto Parts MT Logo" width="32" height="23" decoding="async" />
         </span>
         <span class="brand-text">
           <span class="brand-name">Zhejiang MingTu (MT)</span>
@@ -378,7 +499,7 @@ def render_layout(
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     {body_html}
   </main>
 
@@ -388,14 +509,14 @@ def render_layout(
         <div>
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
             <span class="brand-logo-wrap">
-              <img src="{img_src('logo')}" alt="MT Logo" width="30" height="30" />
+              <img src="{img_src('logo')}" alt="MT Logo" width="30" height="22" loading="lazy" decoding="async" />
             </span>
             <div>
               <div style="font-family:var(--font-display); font-weight:800; color:#FFF; font-size:15.5px;">Zhejiang MingTu Auto Parts Co., Ltd.</div>
-              <div style="font-size:12.5px; color:rgba(255,255,255,0.6);">IATF 16949:2016 Certified Manufacturer</div>
+              <div style="font-size:12.5px; color:rgba(255,255,255,0.72);">IATF 16949:2016 Certified Manufacturer</div>
             </div>
           </div>
-          <p style="font-size:14px; color:rgba(255,255,255,0.72); max-width:340px;">
+          <p style="font-size:14px; color:rgba(255,255,255,0.78); max-width:340px;">
             Specializing in 7,000+ SKUs of precision forged aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings for global Tier-1 and aftermarket brands since 2015.
           </p>
         </div>
@@ -482,7 +603,7 @@ def render_layout(
     </div>
   </aside>
 
-  <script src="{asset_url('/assets/js/main.js')}"></script>
+  <script src="{asset_url('/assets/js/main.js')}" defer></script>
   {extra_scripts}
 </body>
 </html>
@@ -501,11 +622,16 @@ def render_brand_cards_grid():
         slug = b["slug"]
         meta = BRAND_CARDS_META[slug]
         icon_url = meta.get("catalog_icon")
+        grid_icon_url = icon_url
+        if icon_url and icon_url.endswith(".webp"):
+            cand = icon_url[:-5] + "-thumb.webp"
+            if os.path.exists(os.path.join(ROOT, cand.lstrip("/"))):
+                grid_icon_url = cand
         icon_alt = meta.get("catalog_icon_alt") or f"{b['brand']} Forged Suspension Parts Catalog"
         photo_count = count_brand_photos(slug)
         icon_html = (
-            f'<div class="brand-card-icon"><img src="{asset_url(icon_url)}" alt="{esc(icon_alt)}" loading="lazy" decoding="async" width="144" height="108" /></div>'
-            if icon_url
+            f'<div class="brand-card-icon"><img src="{asset_url(grid_icon_url)}" alt="{esc(icon_alt)}" loading="lazy" decoding="async" width="144" height="108" /></div>'
+            if grid_icon_url
             else ""
         )
         photo_badge = (
@@ -618,9 +744,11 @@ def build_home(canonical_path="/"):
             "query-input": "required name=search_term_string",
         },
     }
+    crumbs = [("Home", "/")] if canonical_path == "/" else [("Home", "/"), ("About Us", "/about-us/")]
+    home_ld = [website_ld, make_breadcrumb_ld(crumbs)]
     body = f"""
     <section class="hero">
-      <img class="hero-bg" src="{img_src('hero-home')}" alt="Forged aluminum suspension control arms, ball joints, tie rods and stabilizer links manufactured by Zhejiang MingTu" />
+      {img_tag('hero-home', 'Forged aluminum suspension control arms, ball joints, tie rods and stabilizer links manufactured by Zhejiang MingTu', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container hero-content">
         <span class="hero-kicker">IATF 16949:2016 Certified Factory &bull; Ruian, Zhejiang, China</span>
@@ -695,9 +823,7 @@ def build_home(canonical_path="/"):
             </div>
           </div>
           <div>
-            <div class="video-frame">
-              <iframe src="https://www.youtube.com/embed/Rp1GB4Ok1mE" title="Zhejiang MingTu Auto Parts Factory Tour" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
+            {yt_facade('Rp1GB4Ok1mE', 'Zhejiang MingTu Auto Parts Factory Tour', 'home-factory-1')}
             <div style="margin-top:12px; font-size:13px; color:var(--ink-500);">
               Inside Zhejiang MingTu: Forging lines, 5-axis CNC machining centers, and in-house quality lab.
             </div>
@@ -750,10 +876,10 @@ def build_home(canonical_path="/"):
         </div>
 
         <div class="photo-grid" style="margin-top:32px;">
-          <div class="photo-tile"><img src="{img_src('home-factory-1')}" alt="Forged control arm factory in China" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('home-quality-1')}" alt="Quality control inspection for forged aluminum control arms" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('home-supplier-1')}" alt="Forged control arm supplier production line" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('home-cert-1')}" alt="IATF 16949 certified automotive control arm supplier" loading="lazy" /></div>
+          <div class="photo-tile">{img_tag('home-factory-1', 'Forged control arm factory in China')}</div>
+          <div class="photo-tile">{img_tag('home-quality-1', 'Quality control inspection for forged aluminum control arms')}</div>
+          <div class="photo-tile">{img_tag('home-supplier-1', 'Forged control arm supplier production line')}</div>
+          <div class="photo-tile">{img_tag('home-cert-1', 'IATF 16949 certified automotive control arm supplier')}</div>
         </div>
       </div>
     </section>
@@ -805,7 +931,8 @@ def build_home(canonical_path="/"):
         canonical_path=canonical_path,
         active_nav="home",
         body_html=body,
-        json_ld=website_ld,
+        json_ld=home_ld,
+        preload_image=img_src("hero-home"),
     )
 
 # ==========================================================================
@@ -842,7 +969,7 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
     for num, stitle, action, edge, photo in steps:
         step_cards.append(f"""
         <article class="card">
-          <div class="card-media"><img src="{img_src(photo)}" alt="{esc(stitle)} at Zhejiang MingTu" loading="lazy" /></div>
+          <div class="card-media">{img_tag(photo, f'{stitle} at Zhejiang MingTu')}</div>
           <div class="card-body">
             <span class="step-num">STAGE {num}</span>
             <h3 style="margin-top:4px;">{esc(stitle)}</h3>
@@ -852,9 +979,14 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
         </article>
         """)
 
+    crumbs = (
+        [("Home", "/"), ("Visit MT Factory", "/visit-mt-factory/")]
+        if crumb_label == "Visit MT Factory"
+        else [("Home", "/"), ("Visit MT Factory", "/visit-mt-factory/"), (crumb_label, canonical_path)]
+    )
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('proc-4')}" alt="Zhejiang MingTu Forging & CNC Plant" />
+      {img_tag('proc-4', 'Zhejiang MingTu Forging & CNC Plant', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -892,10 +1024,10 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
           <h2>Forging, Machining &amp; Surface Finishing Gallery</h2>
         </div>
         <div class="photo-grid">
-          <div class="photo-tile"><img src="{img_src('proc-4')}" alt="Aluminum forging press line in Zhejiang China" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('proc-8')}" alt="Forged control arm anti-corrosion surface treatment" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('home-factory-1')}" alt="CNC machining center for control arms" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('home-supplier-1')}" alt="Finished forged suspension arms ready for export" loading="lazy" /></div>
+          <div class="photo-tile">{img_tag('proc-4', 'Aluminum forging press line in Zhejiang China')}</div>
+          <div class="photo-tile">{img_tag('proc-8', 'Forged control arm anti-corrosion surface treatment')}</div>
+          <div class="photo-tile">{img_tag('home-factory-1', 'CNC machining center for control arms')}</div>
+          <div class="photo-tile">{img_tag('home-supplier-1', 'Finished forged suspension arms ready for export')}</div>
         </div>
       </div>
     </section>
@@ -906,6 +1038,8 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
         canonical_path=canonical_path,
         active_nav="factory",
         body_html=body,
+        json_ld=make_breadcrumb_ld(crumbs),
+        preload_image=img_src("proc-4"),
     )
 
 # ==========================================================================
@@ -914,7 +1048,7 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
 def build_quality_gate():
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('qual-1')}" alt="Zhejiang MingTu Quality Testing Laboratory" />
+      {img_tag('qual-1', 'Zhejiang MingTu Quality Testing Laboratory', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -988,10 +1122,10 @@ def build_quality_gate():
         </div>
 
         <div class="photo-grid">
-          <div class="photo-tile"><img src="{img_src('qual-2')}" alt="Forged control arm inspection lab China" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('qual-3')}" alt="Dimensional quality inspection of forged control arm" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('qual-4')}" alt="Control arm factory quality testing equipment" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('qual-5')}" alt="IATF 16949 suspension lab testing" loading="lazy" /></div>
+          <div class="photo-tile">{img_tag('qual-2', 'Forged control arm inspection lab China')}</div>
+          <div class="photo-tile">{img_tag('qual-3', 'Dimensional quality inspection of forged control arm')}</div>
+          <div class="photo-tile">{img_tag('qual-4', 'Control arm factory quality testing equipment')}</div>
+          <div class="photo-tile">{img_tag('qual-5', 'IATF 16949 suspension lab testing')}</div>
         </div>
       </div>
     </section>
@@ -1014,6 +1148,8 @@ def build_quality_gate():
         canonical_path="/visit-mt-factory/quality-gate/",
         active_nav="factory",
         body_html=body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Visit MT Factory", "/visit-mt-factory/"), ("Quality Gate", "/visit-mt-factory/quality-gate/")]),
+        preload_image=img_src("qual-1"),
     )
 
 # ==========================================================================
@@ -1022,7 +1158,7 @@ def build_quality_gate():
 def build_products_index():
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('products-1')}" alt="MT Forged Aluminum Control Arm Macro" />
+      {img_tag('products-1', 'MT Forged Aluminum Control Arm Macro', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1095,7 +1231,9 @@ def build_products_index():
         canonical_path="/products/",
         active_nav="products",
         body_html=body,
-        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Products", "/products/")]),
+        preload_image=img_src("products-1"),
     )
 
 # ==========================================================================
@@ -1364,7 +1502,7 @@ def build_brand_page(b):
     banner_inner_cls = "container page-banner-inner page-banner-split" if icon_url else "container page-banner-inner"
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('hero-home')}" alt="{esc(title)}" />
+      {img_tag('hero-home', title, cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="{banner_inner_cls}">
         <div class="page-banner-copy">
@@ -1419,11 +1557,12 @@ def build_brand_page(b):
         canonical_path=f"/products/{slug}/",
         active_nav="products",
         body_html=body,
-        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
         json_ld=page_json_ld,
         og_image=og_icon,
         og_image_alt=icon_alt if og_icon else None,
         og_image_dims=(1200, 900) if og_icon else None,
+        preload_image=asset_url(icon_url) if icon_url else img_src("hero-home"),
     )
 
 # ==========================================================================
@@ -1437,7 +1576,7 @@ def build_faqs():
             ("Why is a forged aluminum control arm better than a cast or stamped steel one?",
              "Forging 6061-T6, 6082-T6, or 7075 aluminum under 650T–3,000T presses compresses the metal into a continuous directional grain flow that follows the arm's contour. Compared to cast aluminum or stamped steel, forged control arms offer significantly higher fatigue resistance, lower unsprung weight, and greater impact toughness."),
             ("What quality certifications does your factory hold?",
-             "Zhejiang MingTu Auto Parts Co., Ltd. is certified to IATF 16949:2016 and operates every production stage—from raw ingot spectroscopy to 3D CMM inspection—strictly under this automotive quality management standard."),
+             "Zhejiang MingTu Auto Parts Co., Ltd. is certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027) and operates every production stage—from raw ingot spectroscopy to 3D CMM inspection—strictly under this automotive quality management standard."),
             ("Are your control arms compatible with original (OEM) bushings and ball joints?",
              "Yes. Every arm is CNC-machined to ±0.02mm for 1:1 fitment with OEM bushings and ball joints. We can also supply complete assemblies pre-fitted with OE-spec rubber bushings, heavy-duty fleet bushings, or polyurethane/spherical bearings on request."),
         ]),
@@ -1493,11 +1632,14 @@ def build_faqs():
         </div>
         """)
 
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ld_entities}
+    faq_ld = [
+        make_breadcrumb_ld([("Home", "/"), ("FAQs", "/faqs/")]),
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ld_entities},
+    ]
 
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('hero-home')}" alt="Forged control arms FAQ" />
+      {img_tag('hero-home', 'Forged control arms FAQ', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>FAQs</span></nav>
@@ -1526,6 +1668,7 @@ def build_faqs():
         active_nav="faqs",
         body_html=body,
         json_ld=faq_ld,
+        preload_image=img_src("hero-home"),
     )
 
 # ==========================================================================
@@ -1560,9 +1703,9 @@ def build_industry_news():
     ]
     cards_html = "\n".join(f"""
     <article class="card">
-      <div class="card-media"><img src="{img_src(photo)}" alt="{esc(ntitle)}" loading="lazy" /></div>
+      <div class="card-media">{img_tag(photo, ntitle)}</div>
       <div class="card-body">
-        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand); margin-bottom:6px;">{esc(dt)} &bull; By Sarah Song</div>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand-text); margin-bottom:6px;">{esc(dt)} &bull; By Sarah Song</div>
         <h3 style="font-size:16.5px;"><a href="{href}" style="color:var(--ink-900);">{esc(ntitle)}</a></h3>
         <p style="font-size:14px; color:var(--ink-500);">{esc(excerpt)}</p>
         <a class="brand-card-cta" href="{href}">Read Full Article &rarr;</a>
@@ -1572,7 +1715,7 @@ def build_industry_news():
 
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('event-1')}" alt="Zhejiang MingTu Industry News and Trade Shows" />
+      {img_tag('event-1', 'Zhejiang MingTu Industry News and Trade Shows', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Industry News</span></nav>
@@ -1602,15 +1745,15 @@ def build_industry_news():
         </div>
         <div class="grid-3">
           <div>
-            <div class="video-frame"><iframe src="https://www.youtube.com/embed/UNOzJ2GWjQY" title="MingTu 3-Step Surface Treatment" loading="lazy" allowfullscreen></iframe></div>
+            {yt_facade('UNOzJ2GWjQY', 'MingTu 3-Step Surface Treatment', 'news-5')}
             <h3 style="margin-top:14px; font-size:15.5px;">3-Step Surface Treatment &amp; Anti-Corrosion Process</h3>
           </div>
           <div>
-            <div class="video-frame"><iframe src="https://www.youtube.com/embed/YfUblPBFch8" title="3,000 Suspension Control Arm Models Ready to Ship" loading="lazy" allowfullscreen></iframe></div>
+            {yt_facade('YfUblPBFch8', '3,000 Suspension Control Arm Models Ready to Ship', 'proc-4')}
             <h3 style="margin-top:14px; font-size:15.5px;">3,000+ Control Arm Models Ready to Ship (Video)</h3>
           </div>
           <div>
-            <div class="video-frame"><iframe src="https://www.youtube.com/embed/j_KMAcgF-sY" title="Inside Zhejiang MingTu Auto Parts" loading="lazy" allowfullscreen></iframe></div>
+            {yt_facade('j_KMAcgF-sY', 'Inside Zhejiang MingTu Auto Parts', 'news-3')}
             <h3 style="margin-top:14px; font-size:15.5px;">Inside Zhejiang MingTu: A Decade of Excellence</h3>
           </div>
         </div>
@@ -1623,29 +1766,31 @@ def build_industry_news():
         canonical_path="/industry-news/",
         active_nav="news",
         body_html=body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Industry News", "/industry-news/")]),
+        preload_image=img_src("event-1"),
     )
 
 def build_mt_events():
     events_structured = [
-        ("automechanika-shanghai-2026",
+        ("automechanika-shanghai-2026", "2026-12-06", "news-1",
          "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
          "December 6, 2026 • Booth Hall 3, K67",
          """<p>Following a high-energy week at <strong>Automechanika Shanghai 2026 (Hall 3, Booth K67)</strong>, Zhejiang MingTu saw surging international demand for precision forged aluminum EV suspension components—led by our heavy-duty <a href="/products/tesla-suspension-parts/">Tesla Model 3, Model Y, Model S, and Model X control arm catalog</a>.</p>
          <p>Distributors from Europe, North America, the Middle East, and Latin America highlighted two urgent priorities: solving premature upper/lower control arm ball-joint and bushing wear on heavy electric vehicles, and securing factory-direct stock with consistent IATF 16949 metallurgy.</p>"""),
-        ("automechanika-frankfurt-2026",
+        ("automechanika-frankfurt-2026", "2026-09-14", "news-2",
          "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
          "September 14, 2026 • Booth 10.1 E83",
          """<p>At <strong>Automechanika Frankfurt 2026 (Booth 10.1 E83)</strong>, our engineering and international business team met with long-standing European Tier-1 distributors and new aftermarket partners across five intense exhibition days.</p>
          <p>Key technical discussions centered on our specialized <strong>New Energy Vehicle (NEV) chassis portfolio</strong>—covering Tesla Model 3/Y/S/X as well as rapidly exporting Chinese EV brands including BYD, NIO, XPENG, and Geely/Zeekr—backed by our 650T&ndash;3,000T forging lines and &plusmn;0.02mm 5-axis CNC tolerance control.</p>"""),
-        ("decade-of-excellence",
+        ("decade-of-excellence", "2026-06-29", "news-3",
          "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
          "June 29, 2026 • Factory Feature",
          """<p>From our beginnings in 2015 to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 40+ sets of 4-axis and 5-axis CNC machining centers alongside 650T&ndash;3,000T forging lines and in-house T6 heat treatment.</p>"""),
-        ("ev-precision-forging",
+        ("ev-precision-forging", "2026-03-23", "news-4",
          "Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
          "March 23, 2026 • Engineering Insight",
          """<p>Heavy EV battery packs and instant electric motor torque place dramatically higher shear and fatigue loads on chassis arms. Precision hot-forged 6061-T6 / 6082-T6 aluminum aligns internal metal grain along stress paths, reducing unsprung mass while surviving million-cycle dynamic fatigue tests—driving our expanding new-mold roadmap for Tesla, BYD, and Xiaomi EV platforms.</p>"""),
-        ("three-step-surface-treatment",
+        ("three-step-surface-treatment", "2026-02-07", "news-5",
          "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
          "February 7, 2026 • Metallurgy & Coating",
          """<p>To prevent galvanic corrosion and winter road-salt pitting, MingTu engineered a standardized 3-step surface protocol on our 6082-T6 forged arms:</p>
@@ -1654,7 +1799,7 @@ def build_mt_events():
            <li><strong>Step 2 — Low-Stress Vibratory Finishing:</strong> Smooths micro-notches to protect 1,000,000+ cycle fatigue life.</li>
            <li><strong>Step 3 — Acid Passivation / Anodizing:</strong> Forms a uniform protective oxide barrier validated to 720&ndash;1,000+ hours of neutral salt-spray resistance.</li>
          </ul>"""),
-        ("new-launch-2026-nev",
+        ("new-launch-2026-nev", "2026-01-26", "event-1",
          "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
          "January 26, 2026 • Product Launch",
          """<p>To support surging global exports of Chinese luxury and NEV vehicles, MingTu released <strong>30+ newly developed forged control arm molds</strong> ready for international distributors:</p>
@@ -1664,7 +1809,7 @@ def build_mt_events():
            <li><strong>NIO ET5 / ES6:</strong> MTK8800, MTK8803.</li>
            <li><strong>Li Auto L6, Leapmotor C11/C12 &amp; GAC Trumpchi GS5:</strong> MTK8405, MTK8406 and full rear multi-link sets.</li>
          </ul>"""),
-        ("ten-years-automechanika",
+        ("ten-years-automechanika", "2026-01-18", "event-2",
          "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
          "January 18, 2026 • Trade Show Calendar",
          """<p>Showing up year after year across <strong>Automechanika Frankfurt, Automechanika Dubai, and Automechanika Shanghai</strong> reflects our commitment to transparency, long-term supply stability, and face-to-face technical partnership with distributors worldwide.</p>"""),
@@ -1674,17 +1819,44 @@ def build_mt_events():
     <details id="{esc(anchor)}" class="accordion-item"{' open' if i < 2 else ''}>
       <summary>
         <span>
-          <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand); margin-bottom:3px;">{esc(meta)}</span>
+          <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand-text); margin-bottom:3px;">{esc(meta)}</span>
           {esc(etitle)}
         </span>
       </summary>
       <div class="accordion-body">{content}</div>
     </details>
-    """ for i, (anchor, etitle, meta, content) in enumerate(events_structured))
+    """ for i, (anchor, iso_dt, photo_k, etitle, meta, content) in enumerate(events_structured))
+
+    events_articles_ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Zhejiang MingTu Events, Trade Shows & Product Launches",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "item": {
+                    "@type": "Article",
+                    "headline": etitle,
+                    "datePublished": iso_dt,
+                    "dateModified": iso_dt,
+                    "url": f"{SITE_URL}/industry-news/mt-events/#{anchor}",
+                    "image": f"{SITE_URL}{img_og_src(photo_k)}",
+                    "author": {"@type": "Person", "name": "Sarah Song", "jobTitle": "Export Manager"},
+                    "publisher": {
+                        "@type": "Organization",
+                        "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+                        "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{img_og_src('logo')}"},
+                    },
+                },
+            }
+            for i, (anchor, iso_dt, photo_k, etitle, meta, content) in enumerate(events_structured)
+        ],
+    }
 
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('event-1')}" alt="Zhejiang MingTu Events and Trade Shows" />
+      {img_tag('event-1', 'Zhejiang MingTu Events and Trade Shows', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1707,9 +1879,9 @@ def build_mt_events():
         <div class="accordion-list">{acc_html}</div>
 
         <div class="grid-3" style="margin-top:36px;">
-          <div class="photo-tile"><img src="{img_src('event-1')}" alt="Control arm factory trade show exhibit" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('event-2')}" alt="Zhejiang MingTu suspension arm display" loading="lazy" /></div>
-          <div class="photo-tile"><img src="{img_src('event-3')}" alt="Forged control arm manufacturer team" loading="lazy" /></div>
+          <div class="photo-tile">{img_tag('event-1', 'Control arm factory trade show exhibit')}</div>
+          <div class="photo-tile">{img_tag('event-2', 'Zhejiang MingTu suspension arm display')}</div>
+          <div class="photo-tile">{img_tag('event-3', 'Forged control arm manufacturer team')}</div>
         </div>
       </div>
     </section>
@@ -1720,13 +1892,34 @@ def build_mt_events():
         canonical_path="/industry-news/mt-events/",
         active_nav="news",
         body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Industry News", "/industry-news/"), ("MT Events", "/industry-news/mt-events/")]),
+            events_articles_ld,
+        ],
+        preload_image=img_src("event-1"),
     )
 
 def build_blog():
     blog_prose = format_prose_block(ARTICLES["blog_raw"], skip_first_lines=0)
+    blog_article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
+        "description": "Why mould maintenance prevents dimensional drift and guarantees consistent 1,000,000-cycle forged control arm quality at Zhejiang MingTu Auto Parts.",
+        "datePublished": "2026-01-23",
+        "dateModified": TODAY,
+        "mainEntityOfPage": f"{SITE_URL}/industry-news/blog/",
+        "image": f"{SITE_URL}{img_og_src('blog-1')}",
+        "author": {"@type": "Person", "name": "Sarah Song", "jobTitle": "Export Manager"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{img_og_src('logo')}"},
+        },
+    }
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('blog-1')}" alt="Control arm mould maintenance and engineering blog" />
+      {img_tag('blog-1', 'Control arm mould maintenance and engineering blog', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -1748,12 +1941,12 @@ def build_blog():
         </div>
         <div class="grid-2 grid-blog">
           <article class="prose">
-            <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, International Business Manager</div>
+            <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand-text); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, International Business Manager</div>
             {blog_prose}
           </article>
           <aside>
             <div class="card" style="margin-bottom:20px;">
-              <div class="card-media"><img src="{img_src('blog-1')}" alt="Exploded forged control arm assembly" loading="lazy" /></div>
+              <div class="card-media">{img_tag('blog-1', 'Exploded forged control arm assembly')}</div>
               <div class="card-body">
                 <h3>Search Our 7,000+ SKU Range</h3>
                 <p style="font-size:14px;">Covering control arms, stabilizer links, ball joints, tie rod ends, and bushings—every active forging die at MingTu follows strict cleaning, polishing, lubrication, and CMM re-qualification schedules.</p>
@@ -1761,7 +1954,7 @@ def build_blog():
               </div>
             </div>
             <div class="contact-card">
-              <h4 style="margin-bottom:8px;">Talk to Our Engineering Team</h4>
+              <h3 style="margin-bottom:8px; font-size:1.05rem;">Talk to Our Engineering Team</h3>
               <p style="font-size:13.5px; margin-bottom:14px;">Questions about alloy grades, tooling life, or private-label ODM development?</p>
               <a class="btn btn-secondary btn-sm" href="/contact-us-now/" style="width:100%;">Contact Us Now</a>
             </div>
@@ -1776,6 +1969,12 @@ def build_blog():
         canonical_path="/industry-news/blog/",
         active_nav="news",
         body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Industry News", "/industry-news/"), ("Engineering Blog", "/industry-news/blog/")]),
+            blog_article_ld,
+        ],
+        og_image=img_og_src("blog-1"),
+        preload_image=img_src("blog-1"),
     )
 
 # ==========================================================================
@@ -1784,7 +1983,7 @@ def build_blog():
 def build_contact():
     body = f"""
     <section class="page-banner">
-      <img class="hero-bg" src="{img_src('home-factory-1')}" alt="Zhejiang MingTu Forged Aluminum Control Arm Factory in Ruian, Zhejiang" />
+      {img_tag('home-factory-1', 'Zhejiang MingTu Forged Aluminum Control Arm Factory in Ruian, Zhejiang', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Contact Us Now</span></nav>
@@ -1852,7 +2051,7 @@ def build_contact():
           <div style="display:flex; flex-direction:column; gap:20px;">
             <div class="contact-card">
               <span class="section-eyebrow">Factory Headquarters</span>
-              <h3 style="margin-bottom:8px;">Zhejiang MingTu Auto Parts Co., Ltd.</h3>
+              <h2 style="margin-bottom:8px; font-size:1.25rem;">Zhejiang MingTu Auto Parts Co., Ltd.</h2>
               <div class="contact-row">
                 <span class="contact-label">Factory Address</span>
                 <span class="contact-val">No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</span>
@@ -1888,7 +2087,7 @@ def build_contact():
                   allowfullscreen></iframe>
               </div>
               <div class="card-body">
-                <h4 style="margin-bottom:4px;">Visit Our Factory in Ruian, Zhejiang</h4>
+                <h3 style="margin-bottom:4px; font-size:1.05rem;">Visit Our Factory in Ruian, Zhejiang</h3>
                 <p style="font-size:13.5px; margin:0;">No.655, Dongyi Rd., Nanbing Street, Ruian Hi-Tech Industrial Park (浙江名途汽车配件有限公司). We welcome on-site distributor audits, third-party SGS/TUV inspections, and live video walkthroughs.</p>
                 <div class="map-actions">
                   <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=27.683518,120.681785" target="_blank" rel="noopener">Open in Google Maps</a>
@@ -1907,6 +2106,8 @@ def build_contact():
         canonical_path="/contact-us-now/",
         active_nav="contact",
         body_html=body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Contact Us Now", "/contact-us-now/")]),
+        preload_image=img_src("home-factory-1"),
     )
 
 # ==========================================================================
@@ -1997,18 +2198,62 @@ def build_thank_you():
         canonical_path="/thank-you/",
         active_nav="contact",
         body_html=body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Contact Us Now", "/contact-us-now/"), ("Thank You", "/thank-you/")]),
         noindex=True,
     )
 
 # ==========================================================================
 # GENERATE ALL FILES
 # ==========================================================================
+def write_sitemaps(urls_for_sitemap, chunk_size=5000):
+    """Write sitemap.xml directly, or auto-split into a sitemap index + chunk files if > 5,000 URLs."""
+    if len(urls_for_sitemap) <= chunk_size:
+        url_entries = "\n".join(
+            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
+            for u in urls_for_sitemap
+        )
+        sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{url_entries}
+</urlset>
+"""
+        write_page("sitemap.xml", sitemap)
+        return 1
+
+    index_entries = []
+    num_chunks = (len(urls_for_sitemap) + chunk_size - 1) // chunk_size
+    for idx in range(num_chunks):
+        chunk = urls_for_sitemap[idx * chunk_size : (idx + 1) * chunk_size]
+        fname = f"sitemap-{idx + 1}.xml"
+        url_entries = "\n".join(
+            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
+            for u in chunk
+        )
+        chunk_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{url_entries}
+</urlset>
+"""
+        write_page(fname, chunk_xml)
+        index_entries.append(
+            f"  <sitemap>\n    <loc>{SITE_URL}/{fname}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </sitemap>"
+        )
+    index_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{chr(10).join(index_entries)}
+</sitemapindex>
+"""
+    write_page("sitemap.xml", index_xml)
+    return num_chunks
+
 def main():
     urls_for_sitemap = []
+    canonical_paths = []
 
     def emit(file_rel, canonical, content):
         write_page(file_rel, content)
         urls_for_sitemap.append(f"{SITE_URL}{canonical}")
+        canonical_paths.append(canonical)
 
     emit("index.html", "/", build_home("/"))
     emit("about-us/index.html", "/about-us/", build_home("/about-us/"))
@@ -2036,13 +2281,21 @@ def main():
     write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
 
-    # Cloudflare Pages / Workers Static Assets _redirects (preserve legacy typo URL with 301 SEO redirect)
-    redirects = """# Preserve legacy Google Sites URLs with permanent 301 redirects
-/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
-/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
-/home / 301
-"""
-    write_page("_redirects", redirects)
+    # Cloudflare Workers Static Assets _redirects:
+    # Explicit 301 permanent redirects for legacy Google Sites URLs & non-trailing-slash variants
+    # (overrides Cloudflare's default 307 temporary trailing-slash normalization)
+    redirect_lines = [
+        "# Preserve legacy Google Sites URLs & enforce trailing-slash canonicals with 301",
+        "/home / 301",
+        "/home/ / 301",
+        "/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301",
+        "/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301",
+    ]
+    for cp in canonical_paths + ["/thank-you/"]:
+        if cp != "/" and cp.endswith("/"):
+            no_slash = cp.rstrip("/")
+            redirect_lines.append(f"{no_slash} {cp} 301")
+    write_page("_redirects", "\n".join(redirect_lines) + "\n")
 
     # Cloudflare Pages / Workers Static Assets _headers (security headers, asset caching, UTF-8 text/plain)
     headers = """/*
@@ -2121,19 +2374,8 @@ Sitemap: {SITE_URL}/sitemap.xml
 """
     write_page("llms.txt", llms_txt)
 
-    # sitemap.xml
-    url_entries = "\n".join(
-        f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
-        for u in urls_for_sitemap
-    )
-    sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{url_entries}
-</urlset>
-"""
-    write_page("sitemap.xml", sitemap)
-
-    print(f"Built {len(urls_for_sitemap)} pages + 404.html + llms.txt + sitemap.xml + robots.txt + _redirects + _headers.")
+    sitemap_files = write_sitemaps(urls_for_sitemap)
+    print(f"Built {len(urls_for_sitemap)} pages + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
 
 if __name__ == "__main__":
     main()

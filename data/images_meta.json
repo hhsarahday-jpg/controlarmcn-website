@@ -1,0 +1,275 @@
+{
+  "blog-1": {
+    "file": "blog-1.jpg",
+    "webp": "blog-1.webp",
+    "og": "blog-1.jpg",
+    "w": 986,
+    "h": 1024
+  },
+  "contact-team": {
+    "file": "contact-team.jpg",
+    "webp": "contact-team.webp",
+    "og": "contact-team.jpg",
+    "w": 1155,
+    "h": 698
+  },
+  "event-1": {
+    "file": "event-1.jpg",
+    "webp": "event-1.webp",
+    "og": "event-1.jpg",
+    "w": 1200,
+    "h": 1200
+  },
+  "event-2": {
+    "file": "event-2.jpg",
+    "webp": "event-2.webp",
+    "og": "event-2.jpg",
+    "w": 1200,
+    "h": 1200
+  },
+  "event-3": {
+    "file": "event-3.jpg",
+    "webp": "event-3.webp",
+    "og": "event-3.jpg",
+    "w": 1200,
+    "h": 1200
+  },
+  "favicon": {
+    "file": "favicon.png",
+    "webp": "favicon.png",
+    "og": "favicon.png",
+    "w": 299,
+    "h": 299
+  },
+  "hero-home": {
+    "file": "hero-home.jpg",
+    "webp": "hero-home.webp",
+    "og": "hero-home.jpg",
+    "w": 1080,
+    "h": 1080
+  },
+  "home-cap-1": {
+    "file": "home-cap-1.jpg",
+    "webp": "home-cap-1.webp",
+    "og": "home-cap-1.jpg",
+    "w": 616,
+    "h": 388
+  },
+  "home-cap-2": {
+    "file": "home-cap-2.jpg",
+    "webp": "home-cap-2.webp",
+    "og": "home-cap-2.jpg",
+    "w": 617,
+    "h": 388
+  },
+  "home-cap-3": {
+    "file": "home-cap-3.jpg",
+    "webp": "home-cap-3.webp",
+    "og": "home-cap-3.jpg",
+    "w": 604,
+    "h": 420
+  },
+  "home-cap-4": {
+    "file": "home-cap-4.jpg",
+    "webp": "home-cap-4.webp",
+    "og": "home-cap-4.jpg",
+    "w": 655,
+    "h": 455
+  },
+  "home-cert-1": {
+    "file": "home-cert-1.jpg",
+    "webp": "home-cert-1.webp",
+    "og": "home-cert-1.jpg",
+    "w": 742,
+    "h": 357
+  },
+  "home-factory-1": {
+    "file": "home-factory-1.jpg",
+    "webp": "home-factory-1.webp",
+    "og": "home-factory-1.jpg",
+    "w": 1200,
+    "h": 431
+  },
+  "home-quality-1": {
+    "file": "home-quality-1.jpg",
+    "webp": "home-quality-1.webp",
+    "og": "home-quality-1.jpg",
+    "w": 798,
+    "h": 1200
+  },
+  "home-supplier-1": {
+    "file": "home-supplier-1.jpg",
+    "webp": "home-supplier-1.webp",
+    "og": "home-supplier-1.jpg",
+    "w": 798,
+    "h": 1200
+  },
+  "logo": {
+    "file": "logo.png",
+    "webp": "logo.webp",
+    "og": "logo.png",
+    "w": 128,
+    "h": 92
+  },
+  "news-1": {
+    "file": "news-1.jpg",
+    "webp": "news-1.webp",
+    "og": "news-1.jpg",
+    "w": 1200,
+    "h": 800
+  },
+  "news-2": {
+    "file": "news-2.jpg",
+    "webp": "news-2.webp",
+    "og": "news-2.jpg",
+    "w": 1200,
+    "h": 870
+  },
+  "news-3": {
+    "file": "news-3.jpg",
+    "webp": "news-3.webp",
+    "og": "news-3.jpg",
+    "w": 735,
+    "h": 533
+  },
+  "news-4": {
+    "file": "news-4.jpg",
+    "webp": "news-4.webp",
+    "og": "news-4.jpg",
+    "w": 877,
+    "h": 788
+  },
+  "news-5": {
+    "file": "news-5.jpg",
+    "webp": "news-5.webp",
+    "og": "news-5.jpg",
+    "w": 921,
+    "h": 788
+  },
+  "proc-1": {
+    "file": "proc-1.jpg",
+    "webp": "proc-1.webp",
+    "og": "proc-1.jpg",
+    "w": 742,
+    "h": 277
+  },
+  "proc-2": {
+    "file": "proc-2.jpg",
+    "webp": "proc-2.webp",
+    "og": "proc-2.jpg",
+    "w": 742,
+    "h": 277
+  },
+  "proc-3": {
+    "file": "proc-3.jpg",
+    "webp": "proc-3.webp",
+    "og": "proc-3.jpg",
+    "w": 808,
+    "h": 250
+  },
+  "proc-4": {
+    "file": "proc-4.jpg",
+    "webp": "proc-4.webp",
+    "og": "proc-4.jpg",
+    "w": 1181,
+    "h": 858
+  },
+  "proc-5": {
+    "file": "proc-5.jpg",
+    "webp": "proc-5.webp",
+    "og": "proc-5.jpg",
+    "w": 1015,
+    "h": 565
+  },
+  "proc-6": {
+    "file": "proc-6.jpg",
+    "webp": "proc-6.webp",
+    "og": "proc-6.jpg",
+    "w": 623,
+    "h": 316
+  },
+  "proc-7": {
+    "file": "proc-7.jpg",
+    "webp": "proc-7.webp",
+    "og": "proc-7.jpg",
+    "w": 1200,
+    "h": 730
+  },
+  "proc-8": {
+    "file": "proc-8.jpg",
+    "webp": "proc-8.webp",
+    "og": "proc-8.jpg",
+    "w": 918,
+    "h": 1200
+  },
+  "products-1": {
+    "file": "products-1.jpg",
+    "webp": "products-1.webp",
+    "og": "products-1.jpg",
+    "w": 925,
+    "h": 788
+  },
+  "products-2": {
+    "file": "products-2.jpg",
+    "webp": "products-2.webp",
+    "og": "products-2.jpg",
+    "w": 925,
+    "h": 788
+  },
+  "products-3": {
+    "file": "products-3.jpg",
+    "webp": "products-3.webp",
+    "og": "products-3.jpg",
+    "w": 1200,
+    "h": 665
+  },
+  "products-4": {
+    "file": "products-4.jpg",
+    "webp": "products-4.webp",
+    "og": "products-4.jpg",
+    "w": 808,
+    "h": 402
+  },
+  "qual-1": {
+    "file": "qual-1.jpg",
+    "webp": "qual-1.webp",
+    "og": "qual-1.jpg",
+    "w": 435,
+    "h": 391
+  },
+  "qual-2": {
+    "file": "qual-2.jpg",
+    "webp": "qual-2.webp",
+    "og": "qual-2.jpg",
+    "w": 432,
+    "h": 388
+  },
+  "qual-3": {
+    "file": "qual-3.jpg",
+    "webp": "qual-3.webp",
+    "og": "qual-3.jpg",
+    "w": 435,
+    "h": 287
+  },
+  "qual-4": {
+    "file": "qual-4.jpg",
+    "webp": "qual-4.webp",
+    "og": "qual-4.jpg",
+    "w": 1035,
+    "h": 726
+  },
+  "qual-5": {
+    "file": "qual-5.jpg",
+    "webp": "qual-5.webp",
+    "og": "qual-5.jpg",
+    "w": 329,
+    "h": 480
+  },
+  "qual-6": {
+    "file": "qual-6.jpg",
+    "webp": "qual-6.webp",
+    "og": "qual-6.jpg",
+    "w": 435,
+    "h": 410
+  }
+}
