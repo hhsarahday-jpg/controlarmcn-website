@@ -6,7 +6,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET CRUZE 09-16, BUICK VERANO 12-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4100l/"
   },
   {
     "mt": "MTK4100R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET CRUZE 09-16, BUICK VERANO 12-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4100r/"
   },
   {
     "mt": "MTK4101L",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET CRUZE 16-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4101l/"
   },
   {
     "mt": "MTK4101R",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET CRUZE 16-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4101r/"
   },
   {
     "mt": "MTK4110L",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET MALIBU 04-12",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4110l/"
   },
   {
     "mt": "MTK4110R",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET MALIBU 04-12",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4110r/"
   },
   {
     "mt": "MTK4000L",
@@ -60,7 +66,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET MALIBU 13-16, BUICK REGAL 11-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4000l/"
   },
   {
     "mt": "MTK4000R",
@@ -69,7 +76,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET MALIBU 13-16, BUICK REGAL 11-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4000r/"
   },
   {
     "mt": "MTK4111L",
@@ -78,7 +86,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET MALIBU 16-19, BUICK LACROSSE 17-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4111l/"
   },
   {
     "mt": "MTK4111R",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET MALIBU 16-19, BUICK LACROSSE 17-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4111r/"
   },
   {
     "mt": "MTK4010L",
@@ -96,7 +106,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "BUICK GL8 17-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4010l/"
   },
   {
     "mt": "MTK4010R",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "BUICK GL8 17-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4010r/"
   },
   {
     "mt": "MTK4015L",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "BUICK ENCORE 13-15, CHEVROLET TRAX 14-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4015l/"
   },
   {
     "mt": "MTK4015R",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "BUICK ENCORE 13-15, CHEVROLET TRAX 14-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4015r/"
   },
   {
     "mt": "MTZ4165L",
@@ -132,7 +146,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "CHEVROLET, EPICA 2006-2015",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtz4165l/"
   },
   {
     "mt": "MTZ4165R",
@@ -141,7 +156,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "CHEVROLET, EPICA 2006-2015",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtz4165r/"
   },
   {
     "mt": "MTK4146L",
@@ -150,7 +166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET TRAVERSE 18-22, BUICK ENCLAVE 18-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4146l/"
   },
   {
     "mt": "MTK4146R",
@@ -159,7 +176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET TRAVERSE 18-22, BUICK ENCLAVE 18-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4146r/"
   },
   {
     "mt": "MTK4200L",
@@ -168,7 +186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC SRX 10-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4200l/"
   },
   {
     "mt": "MTK4200R",
@@ -177,7 +196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC SRX 10-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4200r/"
   },
   {
     "mt": "MTK4210L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC XTS 13-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4210l/"
   },
   {
     "mt": "MTK4210R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC XTS 13-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4210r/"
   },
   {
     "mt": "MTK4220L",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ATS 13-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4220l/"
   },
   {
     "mt": "MTK4220R",
@@ -213,7 +236,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ATS 13-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4220r/"
   },
   {
     "mt": "MTK4221L",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ATS 13-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4221l/"
   },
   {
     "mt": "MTK4221R",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ATS 13-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4221r/"
   },
   {
     "mt": "MTK4201L",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC CTS 08-14 & AWD, CADILLAC SRX 04-09, CADILLAC STS 05-11 & AWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4201l/"
   },
   {
     "mt": "MTK4201R",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC CTS 08-14 & AWD, CADILLAC SRX 04-09, CADILLAC STS 05-11 & AWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4201r/"
   },
   {
     "mt": "MTK4230L",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC SLS 05-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4230l/"
   },
   {
     "mt": "MTK4230R",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC SLS 05-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4230r/"
   },
   {
     "mt": "MTK4231L",
@@ -276,7 +306,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC SLS 05-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4231l/"
   },
   {
     "mt": "MTK4231R",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC SLS 05-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4231r/"
   },
   {
     "mt": "MTK4244L",
@@ -294,7 +326,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC CTS 03-07",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4244l/"
   },
   {
     "mt": "MTK4244R",
@@ -303,7 +336,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC CTS 08-14",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4244r/"
   },
   {
     "mt": "MTK4240L",
@@ -312,7 +346,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC CTS 08-15 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4240l/"
   },
   {
     "mt": "MTK4240R",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC CTS 08-15 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4240r/"
   },
   {
     "mt": "MTK4241L",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC CTS 08-15 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4241l/"
   },
   {
     "mt": "MTK4241R",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC CTS 08-15 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4241r/"
   },
   {
     "mt": "MTK4242L",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "CADILLAC CTS 14-19 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4242l/"
   },
   {
     "mt": "MTK4242R",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "CADILLAC CTS 14-19 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4242r/"
   },
   {
     "mt": "MTK4243L",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CADILLAC CTS 14-19 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4243l/"
   },
   {
     "mt": "MTK4243R",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CADILLAC CTS 14-19 & RWD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4243r/"
   },
   {
     "mt": "MTK4216L",
@@ -384,7 +426,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC CT5 20-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4216l/"
   },
   {
     "mt": "MTK4216R",
@@ -393,7 +436,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC CT5 20-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4216r/"
   },
   {
     "mt": "MTK4215L",
@@ -402,7 +446,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC CT5 20-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4215l/"
   },
   {
     "mt": "MTK4215R",
@@ -411,7 +456,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC CT5 20-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4215r/"
   },
   {
     "mt": "MTK4227L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4227l/"
   },
   {
     "mt": "MTK4227R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4227r/"
   },
   {
     "mt": "MTK4226L",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4226l/"
   },
   {
     "mt": "MTK4226R",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4226r/"
   },
   {
     "mt": "MTK4225L",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4225l/"
   },
   {
     "mt": "MTK4225R",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "CADILLAC CT6 16-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4225r/"
   },
   {
     "mt": "MTK4250L",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC XT4 18-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4250l/"
   },
   {
     "mt": "MTK4250R",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC XT4 18-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4250r/"
   },
   {
     "mt": "MTK4150",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "CADILLAC ESCALADE 02-06, CHEVROLET TAHOE 00-06, SILVERADO 1500 99-06 & RWD, SUBURBAN 1500 00-06",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4150/"
   },
   {
     "mt": "MTK4151",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "CHEVROLET SILVERADO 1500 01-06 & 4WD, SILVERADO 2500 99-10 & 4WD",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4151/"
   },
   {
     "mt": "",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ESCALADE 02-06, CHEVROLET TAHOE 00-06, SILVERADO 1500 99-06 & 4WD, SUBURBAN 1500 00-06",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/rk620381/"
   },
   {
     "mt": "",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ESCALADE 02-06, CHEVROLET TAHOE 00-06, SILVERADO 1500 99-06 & 4WD, SUBURBAN 1500 00-06",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/rk620380/"
   },
   {
     "mt": "MTK4255L",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC ESCALADE 07-14, CHEVROLET SILVERADO 1500 07-13, GMC SIERRA 1500 07-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4255l/"
   },
   {
     "mt": "MTK4255R",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC ESCALADE 07-14, CHEVROLET SILVERADO 1500 07-13, GMC SIERRA 1500 07-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4255r/"
   },
   {
     "mt": "MTK4256L",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ESCALADE 07-14, CHEVROLET SILVERADO 1500 07-13, GMC SIERRA 1500 07-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4256l/"
   },
   {
     "mt": "MTK4256R",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ESCALADE 07-14, CHEVROLET SILVERADO 1500 07-13, GMC SIERRA 1500 07-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4256r/"
   },
   {
     "mt": "MTZ4255",
@@ -564,7 +626,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "CADILLAC ESCALADE 02-14, CHEVROLET AVALANCHE 07-13, SUBURBAN 1500, TAHOE 00-14",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtz4255/"
   },
   {
     "mt": "MTK4267L",
@@ -573,7 +636,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4267l/"
   },
   {
     "mt": "MTK4267R",
@@ -582,7 +646,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4267r/"
   },
   {
     "mt": "MTK4257L",
@@ -591,7 +656,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC ESCALADE 15-16, CHEVROLET SILVERADO 1500 14-16 & 4WD, GMC SIERRA 1500 14-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4257l/"
   },
   {
     "mt": "MTK4257R",
@@ -600,7 +666,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC ESCALADE 15-16, CHEVROLET SILVERADO 1500 14-16 & 4WD, GMC SIERRA 1500 14-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4257r/"
   },
   {
     "mt": "MTK4259L",
@@ -609,7 +676,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19 & 4WD, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4259l/"
   },
   {
     "mt": "MTK4259R",
@@ -618,7 +686,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19 & 4WD, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4259r/"
   },
   {
     "mt": "MTK4268L",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19 & 4WD, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4268l/"
   },
   {
     "mt": "MTK4268R",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ESCALADE 15-20, CHEVROLET SILVERADO 1500 14-19 & 4WD, GMC SIERRA 1500 14-18",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4268r/"
   },
   {
     "mt": "MTK4265L",
@@ -645,7 +716,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CADILLAC ESCALADE 21-22, CHEVROLET SILVERADO 1500 19-22, GMC SIERRA 1500 19-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4265l/"
   },
   {
     "mt": "MTK4265R",
@@ -654,7 +726,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CADILLAC ESCALADE 21-22, CHEVROLET SILVERADO 1500 19-22, GMC SIERRA 1500 19-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4265r/"
   },
   {
     "mt": "MTK4266L",
@@ -663,7 +736,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CADILLAC ESCALADE 21-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4266l/"
   },
   {
     "mt": "MTK4266R",
@@ -672,7 +746,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CADILLAC ESCALADE 21-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4266r/"
   },
   {
     "mt": "MTK4130L",
@@ -681,7 +756,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET IMPALA 14-20",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4130l/"
   },
   {
     "mt": "MTK4130R",
@@ -690,7 +766,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET IMPALA 14-20",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4130r/"
   },
   {
     "mt": "MTK4127L",
@@ -699,7 +776,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "CHEVROLET CAPRICE 11-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4127l/"
   },
   {
     "mt": "MTK4127R",
@@ -708,7 +786,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "CHEVROLET CAPRICE 11-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4127r/"
   },
   {
     "mt": "MTK4128L",
@@ -717,7 +796,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CHEVROLET CAPRICE 11-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4128l/"
   },
   {
     "mt": "MTK4128R",
@@ -726,7 +806,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CHEVROLET CAPRICE 11-13",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4128r/"
   },
   {
     "mt": "MTK4125L",
@@ -735,7 +816,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "CHEVROLET CAPRICE 14-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4125l/"
   },
   {
     "mt": "MTK4125R",
@@ -744,7 +826,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "CHEVROLET CAPRICE 14-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4125r/"
   },
   {
     "mt": "MTK4126L",
@@ -753,7 +836,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CHEVROLET CAPRICE 14-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4126l/"
   },
   {
     "mt": "MTK4126R",
@@ -762,7 +846,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CHEVROLET CAPRICE 14-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4126r/"
   },
   {
     "mt": "MTK4310L",
@@ -771,7 +856,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "PONTIAC G8 08-09",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4310l/"
   },
   {
     "mt": "MTK4310R",
@@ -780,7 +866,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "PONTIAC G8 08-09",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4310r/"
   },
   {
     "mt": "MTK4136L",
@@ -789,7 +876,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "CHEVROLET CAMARO 10-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4136l/"
   },
   {
     "mt": "MTK4136R",
@@ -798,7 +886,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "CHEVROLET CAMARO 10-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4136r/"
   },
   {
     "mt": "MTK4135L",
@@ -807,7 +896,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CHEVROLET CAMARO 10-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4135l/"
   },
   {
     "mt": "MTK4135R",
@@ -816,7 +906,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CHEVROLET CAMARO 10-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4135r/"
   },
   {
     "mt": "MTK4138L",
@@ -825,7 +916,8 @@
     "desc": "Front Axle, Lower Rearward LH",
     "app": "CHEVROLET, CAMARO 2016-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4138l/"
   },
   {
     "mt": "MTK4138R",
@@ -834,7 +926,8 @@
     "desc": "Front Axle, Lower Rearward RH",
     "app": "CHEVROLET, CAMARO 2016-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4138r/"
   },
   {
     "mt": "MTK4137L",
@@ -843,7 +936,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "CHEVROLET, CAMARO 2016-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4137l/"
   },
   {
     "mt": "MTK4137R",
@@ -852,7 +946,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "CHEVROLET, CAMARO 2016-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4137r/"
   },
   {
     "mt": "MTK4156L",
@@ -861,7 +956,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET EQUINOX 05-09, PONTIAC TORRENT 06-09, SATURN VUE 02-07",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4156l/"
   },
   {
     "mt": "MTK4156R",
@@ -870,7 +966,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET EQUINOX 05-09, PONTIAC TORRENT 06-09, SATURN VUE 02-07",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4156r/"
   },
   {
     "mt": "MTK4155L",
@@ -879,7 +976,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET EQUINOX 10-17, GMC TERRAIN 10-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4155l/"
   },
   {
     "mt": "MTK4155R",
@@ -888,7 +986,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET EQUINOX 10-17, GMC TERRAIN 10-17",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4155r/"
   },
   {
     "mt": "MTK4157L",
@@ -897,7 +996,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET EQUINOX 18-20, GMC TERRAIN 18-20",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4157l/"
   },
   {
     "mt": "MTK4157R",
@@ -906,7 +1006,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET EQUINOX 18-20, GMC TERRAIN 18-20",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4157r/"
   },
   {
     "mt": "MTK4141L",
@@ -915,7 +1016,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET AVEO T250 05-11, PONTIAC G3 07-10, DAEWOO KALOS 02-11",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4141l/"
   },
   {
     "mt": "MTK4141R",
@@ -924,7 +1026,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET AVEO T250 05-11, PONTIAC G3 07-10, DAEWOO KALOS 02-11",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4141r/"
   },
   {
     "mt": "MTK4170L",
@@ -933,7 +1036,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET, CAPTIVA 2006-2018, CAPTIVA SPORT 2012-2018, OPEL, ANTARA 2006-2015",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4170l/"
   },
   {
     "mt": "MTK4170R",
@@ -942,7 +1046,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET, CAPTIVA 2006-2018, CAPTIVA SPORT 2012-2018, OPEL, ANTARA 2006-2015",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4170r/"
   },
   {
     "mt": "MTK4005L",
@@ -951,7 +1056,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET, LACETTI 2004-, DAEWOO, NUBIRA 2003-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4005l/"
   },
   {
     "mt": "MTK4005R",
@@ -960,7 +1066,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET, LACETTI 2004-, DAEWOO, NUBIRA 2003-",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4005r/"
   },
   {
     "mt": "MTK4160L",
@@ -969,7 +1076,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET SPARK 13-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4160l/"
   },
   {
     "mt": "MTK4160R",
@@ -978,7 +1086,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET SPARK 13-15",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4160r/"
   },
   {
     "mt": "MTK4161L",
@@ -987,7 +1096,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHEVROLET SPARK 16-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4161l/"
   },
   {
     "mt": "MTK4161R",
@@ -996,7 +1106,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHEVROLET SPARK 16-22",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4161r/"
   },
   {
     "mt": "MTK4175",
@@ -1005,7 +1116,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "CHEVROLET SILVERADO 2500 11-19, GMC SIERRA 2500 11-19",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4175/"
   },
   {
     "mt": "MTK4145L",
@@ -1014,7 +1126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "GMC ACADIA 07-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4145l/"
   },
   {
     "mt": "MTK4145R",
@@ -1023,6 +1136,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "GMC ACADIA 07-16",
     "brand": "Chevrolet, Buick, Cadillac & GMC",
-    "slug": "chevrolet-suspension-parts"
+    "slug": "chevrolet-suspension-parts",
+    "part_url": "/parts/chevrolet/mtk4145r/"
   }
 ]

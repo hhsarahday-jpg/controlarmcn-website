@@ -162,6 +162,7 @@
         );
         return;
       }
+      if (e.target.closest('a')) return;
       const seoCard = e.target.closest('[data-seo-mt]');
       if (!seoCard) return;
       const mt = seoCard.dataset.seoMt;
@@ -288,15 +289,19 @@
                </button>`
             : `<span class="sku-thumb-empty">Factory<br/>on file</span>`;
           const hasMt = Boolean(String(row.mt || '').trim());
+          const partUrl = row.part_url || '';
           const mtCellHtml = hasMt
-            ? `<td class="code-cell">${esc(row.mt)}</td>`
+            ? `<td class="code-cell">${partUrl ? `<a class="sku-part-link" href="${esc(partUrl)}">${esc(row.mt)}</a>` : esc(row.mt)}</td>`
             : `<td class="code-cell"><button type="button" class="mt-on-request-btn" data-add-idx="${absIdx}" title="Add OE ${esc(row.oe)} to your RFQ quote list">On request &ndash; send RFQ</button></td>`;
+          const oeCellHtml = partUrl
+            ? `<td class="oe-cell"><a class="sku-oe-link" href="${esc(partUrl)}">${esc(row.oe)}</a></td>`
+            : `<td class="oe-cell">${esc(row.oe)}</td>`;
           const quoteLabel = added ? 'In Quote ✓' : hasMt ? '+ Quote' : '+ Add to RFQ';
           return `
             <tr>
               <td class="sku-photo-cell">${photoHtml}</td>
               ${mtCellHtml}
-              <td class="oe-cell">${esc(row.oe)}</td>
+              ${oeCellHtml}
               ${isGlobal ? `<td><a href="/products/${esc(row.slug)}/" style="font-weight:600;">${esc(row.brand)}</a></td>` : ''}
               <td>${esc(row.item)}</td>
               <td>${esc(row.desc)}</td>

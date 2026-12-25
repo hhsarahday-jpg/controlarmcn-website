@@ -6,7 +6,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S60 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8100l/"
   },
   {
     "mt": "MTK8100R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S60 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8100r/"
   },
   {
     "mt": "MTK8100-12 / MTK8102-12",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO S60 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8100-12-mtk8102-12/"
   },
   {
     "mt": "MTK8100-14 / MTK8102-14",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO S60 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8100-14-mtk8102-14/"
   },
   {
     "mt": "MTK8102L",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S80 I (TS, XY)",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8102l/"
   },
   {
     "mt": "MTK8102R",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S80 I (TS, XY)",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8102r/"
   },
   {
     "mt": "MTP8103",
@@ -60,7 +66,8 @@
     "desc": "Front Axle, L/R",
     "app": "VOLVO S60 I, S80 I, XC90 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8103/"
   },
   {
     "mt": "",
@@ -69,7 +76,8 @@
     "desc": "Front Axle, LH",
     "app": "VOLVO S60 I, S80 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/30761719/"
   },
   {
     "mt": "",
@@ -78,7 +86,8 @@
     "desc": "Front Axle, RH",
     "app": "VOLVO S60 I, S80 I, V70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/30761718/"
   },
   {
     "mt": "MTL8104-02",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, L/R",
     "app": "VOLVO S60 I, S80 I, XC90 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8104-02/"
   },
   {
     "mt": "MTP8104",
@@ -96,7 +106,8 @@
     "desc": "Rear Axle, L/R",
     "app": "VOLVO S60 I, S80 I, XC90 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8104/"
   },
   {
     "mt": "MTK8135L",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S60 II, S80 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8135l/"
   },
   {
     "mt": "MTK8135R",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S60 II, S80 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8135r/"
   },
   {
     "mt": "MTK8101L",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S60 II, S80 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8101l/"
   },
   {
     "mt": "MTK8101R",
@@ -132,7 +146,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S60 II, S80 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8101r/"
   },
   {
     "mt": "MTK8101-12 / MTK8135-12 / MTK2115-12 / MTK8120-12",
@@ -141,7 +156,8 @@
     "desc": "Front Axle, Lower",
     "app": "",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8101-12-mtk8135-12-mtk2115-12-mtk8120-12/"
   },
   {
     "mt": "MTK8101-14L / MTK8135-14L / MTK2115-14L / MTK8120-14L",
@@ -150,7 +166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8101-14l-mtk8135-14l-mtk2115-14l-mtk8120-14l/"
   },
   {
     "mt": "MTK8101-14R / MTK8135-14R / MTK2115-14R / MTK8120-14R",
@@ -159,7 +176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8101-14r-mtk8135-14r-mtk2115-14r-mtk8120-14r/"
   },
   {
     "mt": "MTP8120",
@@ -168,7 +186,8 @@
     "desc": "Front Axle, L/R",
     "app": "VOLVO S60 II, S80 II, XC60 I, XC70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8120/"
   },
   {
     "mt": "MTP8101",
@@ -177,7 +196,8 @@
     "desc": "Rear Axle, L/R",
     "app": "VOLVO S60 II, S80 II, XC60 I, XC70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8101/"
   },
   {
     "mt": "MTK8103L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC90 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8103l/"
   },
   {
     "mt": "MTK8103R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC90 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8103r/"
   },
   {
     "mt": "MTK8110L",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8110l/"
   },
   {
     "mt": "MTK8110R",
@@ -213,7 +236,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8110r/"
   },
   {
     "mt": "MTK8111AL",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8111al/"
   },
   {
     "mt": "MTK8111AR",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8111ar/"
   },
   {
     "mt": "MTQ8111",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VOLVO S60 III, S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtq8111/"
   },
   {
     "mt": "MTK8104L",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8104l/"
   },
   {
     "mt": "MTK8104R",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8104r/"
   },
   {
     "mt": "MTK8104-10 / MTK8110-10 / MTK8155-10",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Upper",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8104-10-mtk8110-10-mtk8155-10/"
   },
   {
     "mt": "MTK8106L",
@@ -276,7 +306,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8106l/"
   },
   {
     "mt": "MTK8106R",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8106r/"
   },
   {
     "mt": "MTK8106-12 / MTK8111-12 / MTK8156-12",
@@ -294,7 +326,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8106-12-mtk8111-12-mtk8156-12/"
   },
   {
     "mt": "MTK8106-13 / MTK8111-13 / MTK8156-13",
@@ -303,7 +336,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8106-13-mtk8111-13-mtk8156-13/"
   },
   {
     "mt": "MTK8106-14 / MTK8111-14",
@@ -312,7 +346,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8106-14-mtk8111-14/"
   },
   {
     "mt": "MTP8140L",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, LH",
     "app": "VOLVO S90/V90 II, XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8140l/"
   },
   {
     "mt": "MTP8140R",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, RH",
     "app": "VOLVO S90/V90 II, XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8140r/"
   },
   {
     "mt": "MTL8140-01L",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, LH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8140-01l/"
   },
   {
     "mt": "MTL8140-01R",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, RH",
     "app": "VOLVO XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8140-01r/"
   },
   {
     "mt": "MTL8110-01L",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, LH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8110-01l/"
   },
   {
     "mt": "MTL8110-01R",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, RH",
     "app": "VOLVO S90/V90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8110-01r/"
   },
   {
     "mt": "MTL8140-02",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, L/R",
     "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtl8140-02/"
   },
   {
     "mt": "MTP8141L",
@@ -384,7 +426,8 @@
     "desc": "Rear Axle, LH",
     "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8141l/"
   },
   {
     "mt": "MTP8141R",
@@ -393,7 +436,8 @@
     "desc": "Rear Axle, RH",
     "app": "VOLVO S60 III, S90/V90 II, XC60 II, XC90 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtp8141r/"
   },
   {
     "mt": "MTK8155L",
@@ -402,7 +446,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "VOLVO S60 III",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8155l/"
   },
   {
     "mt": "MTK8155R",
@@ -411,7 +456,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "VOLVO S60 III",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8155r/"
   },
   {
     "mt": "MTK8156L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO S60 III",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8156l/"
   },
   {
     "mt": "MTK8156R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO S60 III",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8156r/"
   },
   {
     "mt": "MTK8156-14",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower",
     "app": "VOLVO S60 III",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8156-14/"
   },
   {
     "mt": "MTK8115L",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO V40 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8115l/"
   },
   {
     "mt": "MTK8115R",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO V40 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8115r/"
   },
   {
     "mt": "MTK8116L",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO V40 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8116l/"
   },
   {
     "mt": "MTK8116R",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO V40 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8116r/"
   },
   {
     "mt": "MTK8160L",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC40 17-",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8160l/"
   },
   {
     "mt": "MTK8160R",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC40 17-",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8160r/"
   },
   {
     "mt": "MTK8120L",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC60 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8120l/"
   },
   {
     "mt": "MTK8120R",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC60 I",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8120r/"
   },
   {
     "mt": "MTK8125L",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8125l/"
   },
   {
     "mt": "MTK8125R",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC70 II",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8125r/"
   },
   {
     "mt": "MTK8126L",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLVO XC70 CROSS COUNTRY",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8126l/"
   },
   {
     "mt": "MTK8126R",
@@ -546,6 +606,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLVO XC70 CROSS COUNTRY",
     "brand": "Volvo",
-    "slug": "volvo-suspension-parts"
+    "slug": "volvo-suspension-parts",
+    "part_url": "/parts/volvo/mtk8126r/"
   }
 ]

@@ -1,6 +1,6 @@
 # Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
-> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs (1,837 searchable online with OE cross-references), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs (1,837 dedicated static SKU pages online covering 5,083 OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
 ## Verified Factory Facts
 - **Legal Entity:** Zhejiang MingTu Auto Parts Co., Ltd. (MT Auto Parts)
@@ -13,6 +13,8 @@
 ## Key Website Pages
 - [Homepage & Global OE Search](https://www.controlarmcn.com/)
 - [Full Searchable Suspension Catalog (1,837 Online SKUs)](https://www.controlarmcn.com/products/)
+- [No-JS OE Number Cross-Reference Index (5,083 OE Numbers)](https://www.controlarmcn.com/oe-index/)
+- [Individual Part Specification Pages (1,837 Static SKU Pages)](https://www.controlarmcn.com/parts/tesla/mtk4702l/)
 - [Visit MT Factory & Manufacturing Process](https://www.controlarmcn.com/visit-mt-factory/)
 - [Quality Gate & In-House Testing Lab](https://www.controlarmcn.com/visit-mt-factory/quality-gate/)
 - [Wholesale & Technical FAQs](https://www.controlarmcn.com/faqs/)

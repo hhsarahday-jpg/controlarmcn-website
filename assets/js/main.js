@@ -593,8 +593,46 @@
       }
     }
 
-    // Delegated tracking for WhatsApp and Email clicks + YouTube click-to-play facade
+    // Delegated tracking for WhatsApp and Email clicks + YouTube facade + static Part Page controls
+    function syncPartPageButtons() {
+      const list = getQuoteList();
+      document.querySelectorAll('[data-part-add-rfq]').forEach((btn) => {
+        const mt = btn.dataset.mt || '';
+        const oe = btn.dataset.oe || '';
+        const added = list.some((x) => x.mt === mt && x.oe === oe);
+        btn.classList.toggle('added', added);
+        btn.textContent = added ? 'In RFQ Quote List ✓' : '+ Add to RFQ';
+      });
+    }
+    syncPartPageButtons();
+    window.addEventListener('mt:quote-updated', syncPartPageButtons);
+
     document.addEventListener('click', (e) => {
+      const partThumb = e.target.closest('[data-part-thumb]');
+      if (partThumb) {
+        const mainImg = document.getElementById('part-main-img');
+        if (mainImg && partThumb.dataset.partThumb) {
+          mainImg.src = partThumb.dataset.partThumb;
+          if (partThumb.dataset.partAlt) mainImg.alt = partThumb.dataset.partAlt;
+          document.querySelectorAll('[data-part-thumb]').forEach((b) => b.classList.remove('active'));
+          partThumb.classList.add('active');
+        }
+        return;
+      }
+
+      const partAddBtn = e.target.closest('[data-part-add-rfq]');
+      if (partAddBtn) {
+        addToQuote({
+          mt: partAddBtn.dataset.mt || '',
+          oe: partAddBtn.dataset.oe || '',
+          item: partAddBtn.dataset.item || 'Suspension Part',
+          app: partAddBtn.dataset.app || '',
+          brand: partAddBtn.dataset.brand || '',
+        });
+        syncPartPageButtons();
+        return;
+      }
+
       const ytBtn = e.target.closest('[data-yt-id]');
       if (ytBtn) {
         const vid = ytBtn.dataset.ytId;

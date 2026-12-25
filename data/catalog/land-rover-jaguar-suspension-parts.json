@@ -6,7 +6,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER EVOQUE (L538), DISCOVERY SPORT (L550) & 2WD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2100l/"
   },
   {
     "mt": "MTK2100R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER EVOQUE (L538), DISCOVERY SPORT (L550) & 2WD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2100r/"
   },
   {
     "mt": "MTK2100-12 / MTK2135-12",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER EVOQUE (L538), DISCOVERY SPORT (L550), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2100-12-mtk2135-12/"
   },
   {
     "mt": "MTK2100-14 / MTK2135-14",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER EVOQUE (L538), DISCOVERY SPORT (L550), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2100-14-mtk2135-14/"
   },
   {
     "mt": "MTK2101L",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2101l/"
   },
   {
     "mt": "MTK2101R",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2101r/"
   },
   {
     "mt": "MTK2101-12",
@@ -60,7 +66,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2101-12/"
   },
   {
     "mt": "MTK2101-14L",
@@ -69,7 +76,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2101-14l/"
   },
   {
     "mt": "MTK2101-14R",
@@ -78,7 +86,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2101-14r/"
   },
   {
     "mt": "MTK2135L",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "DISCOVERY SPORT (L550) & 4WD, RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2135l/"
   },
   {
     "mt": "MTK2135R",
@@ -96,7 +106,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "DISCOVERY SPORT (L550) & 4WD, RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2135r/"
   },
   {
     "mt": "MTK2115L",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2115l/"
   },
   {
     "mt": "MTK2115R",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2115r/"
   },
   {
     "mt": "MTZ2135L",
@@ -123,7 +136,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L551), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2135l/"
   },
   {
     "mt": "MTZ2135R",
@@ -132,7 +146,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L551), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2135r/"
   },
   {
     "mt": "MTZ2115L",
@@ -141,7 +156,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "FREELANDER II (FA_), RANGE ROVER EVOQUE (L538)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2115l/"
   },
   {
     "mt": "MTZ2115R",
@@ -150,7 +166,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "FREELANDER II (FA_), RANGE ROVER EVOQUE (L538)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2115r/"
   },
   {
     "mt": "MTZ2116",
@@ -159,7 +176,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "FREELANDER II (FA_), RANGE ROVER EVOQUE (L538)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2116/"
   },
   {
     "mt": "MTZ2117",
@@ -168,7 +186,8 @@
     "desc": "Rear Axle, Lower rearward L/R",
     "app": "FREELANDER II (FA_), RANGE ROVER EVOQUE (L538)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2117/"
   },
   {
     "mt": "MTP2100",
@@ -177,7 +196,8 @@
     "desc": "Front Axle, L/R",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2100/"
   },
   {
     "mt": "MTL2100-01L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, LH",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2100-01l/"
   },
   {
     "mt": "MTL2100-01R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, RH",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2100-01r/"
   },
   {
     "mt": "MTL2100-02",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, L/R",
     "app": "DISCOVERY SPORT (L550), RANGE ROVER EVOQUE (L538), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2100-02/"
   },
   {
     "mt": "MTP2116",
@@ -213,7 +236,8 @@
     "desc": "Rear Axle, L/R",
     "app": "FREELANDER II (FA_), RANGE ROVER EVOQUE (L538)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2116/"
   },
   {
     "mt": "MTP2101",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2101/"
   },
   {
     "mt": "MTL2101-01",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2101-01/"
   },
   {
     "mt": "MTL2101-02",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER EVOQUE (L551)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2101-02/"
   },
   {
     "mt": "MTP2102L",
@@ -249,7 +276,8 @@
     "desc": "Rear Axle, LH",
     "app": "RANGE ROVER EVOQUE (L551), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2102l/"
   },
   {
     "mt": "MTP2102R",
@@ -258,7 +286,8 @@
     "desc": "Rear Axle, RH",
     "app": "RANGE ROVER EVOQUE (L551), JAGUAR E-PACE (X540)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2102r/"
   },
   {
     "mt": "MTP2135L",
@@ -267,7 +296,8 @@
     "desc": "Rear Axle, LH",
     "app": "DISCOVERY SPORT (L550)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2135l/"
   },
   {
     "mt": "MTP2135R",
@@ -276,7 +306,8 @@
     "desc": "Rear Axle, RH",
     "app": "DISCOVERY SPORT (L550)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2135r/"
   },
   {
     "mt": "MTL2115-01L",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, LH",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2115-01l/"
   },
   {
     "mt": "MTL2115-01R",
@@ -294,7 +326,8 @@
     "desc": "Front Axle, RH",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2115-01r/"
   },
   {
     "mt": "MTL2115-02",
@@ -303,7 +336,8 @@
     "desc": "Front Axle, L/R",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2115-02/"
   },
   {
     "mt": "MTP2115",
@@ -312,7 +346,8 @@
     "desc": "Front Axle, L/R",
     "app": "FREELANDER II (FA_)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2115/"
   },
   {
     "mt": "MTK2111",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2111/"
   },
   {
     "mt": "MTK2111-10",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2111-10/"
   },
   {
     "mt": "MTK2110L",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2110l/"
   },
   {
     "mt": "MTK2110R",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2110r/"
   },
   {
     "mt": "MTK2110-10",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2110-10/"
   },
   {
     "mt": "MTQ2110",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2110/"
   },
   {
     "mt": "MTP2110",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, L/R, M12*1.5",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2110/"
   },
   {
     "mt": "MTL2110-01",
@@ -384,7 +426,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2110-01/"
   },
   {
     "mt": "MTL2110-02",
@@ -393,7 +436,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2110-02/"
   },
   {
     "mt": "MTZ2110",
@@ -402,7 +446,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2110/"
   },
   {
     "mt": "MTP2111",
@@ -411,7 +456,8 @@
     "desc": "Rear Axle, L/R",
     "app": "RANGE ROVER III (LM, L322)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2111/"
   },
   {
     "mt": "MTK2112L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "RANGE ROVER IV (LG)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2112l/"
   },
   {
     "mt": "MTK2112R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "RANGE ROVER IV (LG)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2112r/"
   },
   {
     "mt": "MTK2112-10",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Upper",
     "app": "RANGE ROVER IV (LG)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2112-10/"
   },
   {
     "mt": "MTK2130L",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "DISCOVERY V (L462), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2130l/"
   },
   {
     "mt": "MTK2130R",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "DISCOVERY V (L462), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2130r/"
   },
   {
     "mt": "MTK2113L",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113l/"
   },
   {
     "mt": "MTK2113R",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113r/"
   },
   {
     "mt": "MTK2113-12 / MTK2162-12 / MTK2131-12",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Lower, inner",
     "app": "RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113-12-mtk2162-12-mtk2131-12/"
   },
   {
     "mt": "MTK2113-14 / MTK2131-14",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower, outer",
     "app": "RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113-14-mtk2131-14/"
   },
   {
     "mt": "MTK2113L",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "RANGE ROVER IV (LG)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113l-lr034218/"
   },
   {
     "mt": "MTK2113R",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "RANGE ROVER IV (LG)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2113r-lr034217/"
   },
   {
     "mt": "MTK2131L",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "DISCOVERY V (L462)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2131l/"
   },
   {
     "mt": "MTK2131R",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "DISCOVERY V (L462)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2131r/"
   },
   {
     "mt": "MTK2114L",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2114l/"
   },
   {
     "mt": "MTK2114R",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2114r/"
   },
   {
     "mt": "MTK2114-10 / MTK2160-10",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (L405), RANGE ROVER SPORT (L494)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2114-10-mtk2160-10/"
   },
   {
     "mt": "MTP2143",
@@ -564,7 +626,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER IV (LG), RANGE ROVER SPORT (LW), DISCOVERY V (L462), DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2143/"
   },
   {
     "mt": "MTL2113-01",
@@ -573,7 +636,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2113-01/"
   },
   {
     "mt": "MTL2113-02",
@@ -582,7 +646,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2113-02/"
   },
   {
     "mt": "MTP2113L",
@@ -591,7 +656,8 @@
     "desc": "Rear Axle, LH",
     "app": "RANGE ROVER IV (LG), DISCOVERY V (L462), DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2113l/"
   },
   {
     "mt": "MTP2113R",
@@ -600,7 +666,8 @@
     "desc": "Rear Axle, RH",
     "app": "RANGE ROVER IV (LG), DISCOVERY V (L462), DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2113r/"
   },
   {
     "mt": "MTP2140L",
@@ -609,7 +676,8 @@
     "desc": "Rear Axle, LH",
     "app": "RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2140l/"
   },
   {
     "mt": "MTP2140R",
@@ -618,7 +686,8 @@
     "desc": "Rear Axle, RH",
     "app": "RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2140r/"
   },
   {
     "mt": "MTK2165L",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2165l/"
   },
   {
     "mt": "MTK2165R",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2165r/"
   },
   {
     "mt": "MTK2166L",
@@ -645,7 +716,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2166l/"
   },
   {
     "mt": "MTK2166R",
@@ -654,7 +726,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2166r/"
   },
   {
     "mt": "MTK2167L",
@@ -663,7 +736,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2167l/"
   },
   {
     "mt": "MTK2167R",
@@ -672,7 +746,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER (L460/L461) 22-",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2167r/"
   },
   {
     "mt": "MTK2142L",
@@ -681,7 +756,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2142l/"
   },
   {
     "mt": "MTK2142R",
@@ -690,7 +766,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2142r/"
   },
   {
     "mt": "MTQ2121",
@@ -699,7 +776,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA), RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2121/"
   },
   {
     "mt": "MTK2143L",
@@ -708,7 +786,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2143l/"
   },
   {
     "mt": "MTK2143R",
@@ -717,7 +796,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2143r/"
   },
   {
     "mt": "MTK2143-12",
@@ -726,7 +806,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2143-12/"
   },
   {
     "mt": "MTK2140L",
@@ -735,7 +816,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2140l/"
   },
   {
     "mt": "MTK2140R",
@@ -744,7 +826,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2140r/"
   },
   {
     "mt": "MTK2141L",
@@ -753,7 +836,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2141l/"
   },
   {
     "mt": "MTK2141R",
@@ -762,7 +846,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2141r/"
   },
   {
     "mt": "MTK2121L",
@@ -771,7 +856,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "DISCOVERY III (TAA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2121l/"
   },
   {
     "mt": "MTK2121R",
@@ -780,7 +866,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "DISCOVERY III (TAA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2121r/"
   },
   {
     "mt": "MTQ2122",
@@ -789,7 +876,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "DISCOVERY III (TAA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2122/"
   },
   {
     "mt": "MTK2120L",
@@ -798,7 +886,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2120l/"
   },
   {
     "mt": "MTK2120R",
@@ -807,7 +896,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2120r/"
   },
   {
     "mt": "MTK2120-12",
@@ -816,7 +906,8 @@
     "desc": "Front Axle, Lower",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2120-12/"
   },
   {
     "mt": "MTK2120-14 / MTK2143-14",
@@ -825,7 +916,8 @@
     "desc": "Front Axle, Lower",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2120-14-mtk2143-14/"
   },
   {
     "mt": "MTQ2120",
@@ -834,7 +926,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA), RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2120/"
   },
   {
     "mt": "MTK2122L",
@@ -843,7 +936,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2122l/"
   },
   {
     "mt": "MTK2122R",
@@ -852,7 +946,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2122r/"
   },
   {
     "mt": "MTP2142L",
@@ -861,7 +956,8 @@
     "desc": "Front Axle, LH",
     "app": "DISCOVERY III (TAA)VERSION, RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2142l/"
   },
   {
     "mt": "MTP2142R",
@@ -870,7 +966,8 @@
     "desc": "Front Axle, RH",
     "app": "DISCOVERY III (TAA)VERSION, RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2142r/"
   },
   {
     "mt": "MTP2121",
@@ -879,7 +976,8 @@
     "desc": "Front Axle, L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2121/"
   },
   {
     "mt": "MTL2120-01",
@@ -888,7 +986,8 @@
     "desc": "Front Axle, L/R",
     "app": "DISCOVERY III (TAA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2120-01/"
   },
   {
     "mt": "MTL2121-01",
@@ -897,7 +996,8 @@
     "desc": "Front Axle, L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2121-01/"
   },
   {
     "mt": "MTL2120-02",
@@ -906,7 +1006,8 @@
     "desc": "Front Axle, LH",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2120-02/"
   },
   {
     "mt": "MTL2121-02",
@@ -915,7 +1016,8 @@
     "desc": "Front Axle, RH",
     "app": "DISCOVERY III (TAA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2121-02/"
   },
   {
     "mt": "MTL2140-01",
@@ -924,7 +1026,8 @@
     "desc": "Front Axle, L/R, M12*1.75",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2140-01/"
   },
   {
     "mt": "MTL2141-01",
@@ -933,7 +1036,8 @@
     "desc": "Front Axle, L/R, M14*2",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2141-01/"
   },
   {
     "mt": "MTL2141-02",
@@ -942,7 +1046,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2141-02/"
   },
   {
     "mt": "MTP2120",
@@ -951,7 +1056,8 @@
     "desc": "Rear Axle, L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2120/"
   },
   {
     "mt": "MTP2141",
@@ -960,7 +1066,8 @@
     "desc": "Rear Axle, L/R",
     "app": "RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2141/"
   },
   {
     "mt": "MTL2122",
@@ -969,7 +1076,8 @@
     "desc": "Rear Axle, L/R",
     "app": "DISCOVERY III (TAA), DISCOVERY IV (LA), RANGE ROVER SPORT (LS, L320)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2122/"
   },
   {
     "mt": "MTZ2112",
@@ -978,7 +1086,8 @@
     "desc": "Rear Axle, Upper L/R, Steel",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2112/"
   },
   {
     "mt": "MTZ2113L",
@@ -987,7 +1096,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2113l/"
   },
   {
     "mt": "MTZ2113R",
@@ -996,7 +1106,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "DISCOVERY V (L462), RANGE ROVER IV (LG), RANGE ROVER SPORT (LW)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2113r/"
   },
   {
     "mt": "MTK2015L",
@@ -1005,7 +1116,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2015l/"
   },
   {
     "mt": "MTK2015R",
@@ -1014,7 +1126,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2015r/"
   },
   {
     "mt": "MTK2016",
@@ -1023,7 +1136,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2016/"
   },
   {
     "mt": "MTK2016-10",
@@ -1032,7 +1146,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2016-10/"
   },
   {
     "mt": "MTK2017L",
@@ -1041,7 +1156,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2017l/"
   },
   {
     "mt": "MTK2017R",
@@ -1050,7 +1166,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2017r/"
   },
   {
     "mt": "MTK2008-24 / MTK2017-24",
@@ -1059,7 +1176,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2008-24-mtk2017-24/"
   },
   {
     "mt": "MTK2017-14",
@@ -1068,7 +1186,8 @@
     "desc": "Front Axle, Lower",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2017-14/"
   },
   {
     "mt": "MTZ2015",
@@ -1077,7 +1196,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2015/"
   },
   {
     "mt": "MTZ2016L",
@@ -1086,7 +1206,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "RANGE ROVER EVOQUE (L551), RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2016l/"
   },
   {
     "mt": "MTZ2016R",
@@ -1095,7 +1216,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "RANGE ROVER EVOQUE (L551), RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2016r/"
   },
   {
     "mt": "MTP2015",
@@ -1104,7 +1226,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2015/"
   },
   {
     "mt": "MTL2015-01",
@@ -1113,7 +1236,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2015-01/"
   },
   {
     "mt": "MTL2015-02",
@@ -1122,7 +1246,8 @@
     "desc": "Front Axle, L/R",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2015-02/"
   },
   {
     "mt": "MTP2016",
@@ -1131,7 +1256,8 @@
     "desc": "Rear Axle, L/R",
     "app": "RANGE ROVER VELAR (L560), JAGUAR F-PACE (X761)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2016/"
   },
   {
     "mt": "MTK2161L",
@@ -1140,7 +1266,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2161l/"
   },
   {
     "mt": "MTK2161R",
@@ -1149,7 +1276,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2161r/"
   },
   {
     "mt": "MTK2160L",
@@ -1158,7 +1286,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2160l/"
   },
   {
     "mt": "MTK2160R",
@@ -1167,7 +1296,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2160r/"
   },
   {
     "mt": "MTK2162L",
@@ -1176,7 +1306,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2162l/"
   },
   {
     "mt": "MTK2162R",
@@ -1185,7 +1316,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2162r/"
   },
   {
     "mt": "MTL2060-01",
@@ -1194,7 +1326,8 @@
     "desc": "Front Axle, L/R",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2060-01/"
   },
   {
     "mt": "MTL2060-02",
@@ -1203,7 +1336,8 @@
     "desc": "Front Axle, L/R",
     "app": "DEFENDER (L663)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2060-02/"
   },
   {
     "mt": "MTK2002L",
@@ -1212,7 +1346,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JAGUAR XF (X250)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2002l/"
   },
   {
     "mt": "MTK2002R",
@@ -1221,7 +1356,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JAGUAR XF (X250)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2002r/"
   },
   {
     "mt": "MTK2002-10 / MTK2010-10",
@@ -1230,7 +1366,8 @@
     "desc": "Front Axle, Upper",
     "app": "JAGUAR XF (X250)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2002-10-mtk2010-10/"
   },
   {
     "mt": "MTK2001",
@@ -1239,7 +1376,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "JAGUAR XF (X250), XJ (X350, X358)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2001/"
   },
   {
     "mt": "MTK2001-10",
@@ -1248,7 +1386,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR S-TYPE (X200), XF (X250), XJ (X350, X358)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2001-10/"
   },
   {
     "mt": "MTQ2000",
@@ -1257,7 +1396,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "JAGUAR S-TYPE (X200), XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2000/"
   },
   {
     "mt": "MTK2000L",
@@ -1266,7 +1406,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "JAGUAR XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2000l/"
   },
   {
     "mt": "MTK2000R",
@@ -1275,7 +1416,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "JAGUAR XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2000r/"
   },
   {
     "mt": "MTK1551-24 / MTK2000-24 / MTK2011-24",
@@ -1284,7 +1426,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk1551-24-mtk2000-24-mtk2011-24/"
   },
   {
     "mt": "MTK2000-10 / MTK2011-10 / MTK2008-10",
@@ -1293,7 +1436,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2000-10-mtk2011-10-mtk2008-10/"
   },
   {
     "mt": "MTK2000-14 / MTK2011-14",
@@ -1302,7 +1446,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR XF (X250), XJ (X350, X358), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2000-14-mtk2011-14/"
   },
   {
     "mt": "MTK2004L",
@@ -1311,7 +1456,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "JAGUAR XF (X250), XJ (X351), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2004l/"
   },
   {
     "mt": "MTK2004R",
@@ -1320,7 +1466,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "JAGUAR XF (X250), XJ (X351), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2004r/"
   },
   {
     "mt": "MTK2003AL",
@@ -1329,7 +1476,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JAGUAR XJ (X351), XF (X250)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2003al/"
   },
   {
     "mt": "MTK2003AR",
@@ -1338,7 +1486,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JAGUAR XJ (X351), XF (X250)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2003ar/"
   },
   {
     "mt": "MTZ2000",
@@ -1347,7 +1496,8 @@
     "desc": "Front Axle, L/R",
     "app": "JAGUAR XE (X760), XF (X250) (X260), XJ (X350, X358) (X351), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2000/"
   },
   {
     "mt": "MTL2001-01L",
@@ -1356,7 +1506,8 @@
     "desc": "Front Axle, LH",
     "app": "JAGUAR XF (X250), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2001-01l/"
   },
   {
     "mt": "MTL2001-01R",
@@ -1365,7 +1516,8 @@
     "desc": "Front Axle, RH",
     "app": "JAGUAR XF (X250), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2001-01r/"
   },
   {
     "mt": "MTL2001-02",
@@ -1374,7 +1526,8 @@
     "desc": "Front Axle, L/R",
     "app": "JAGUAR XJ (X351), XF (X250), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2001-02/"
   },
   {
     "mt": "MTP2000L",
@@ -1383,7 +1536,8 @@
     "desc": "Rear Axle, LH",
     "app": "JAGUAR XF (X250), XJ (X350, X358) (X351), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2000l/"
   },
   {
     "mt": "MTP2000R",
@@ -1392,7 +1546,8 @@
     "desc": "Rear Axle, RH",
     "app": "JAGUAR XF (X250), XJ (X350, X358) (X351), XK (X150)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2000r/"
   },
   {
     "mt": "MTL2000",
@@ -1401,7 +1556,8 @@
     "desc": "Rear Axle, L/R",
     "app": "JAGUAR XF (X250), XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2000/"
   },
   {
     "mt": "MTK2009L",
@@ -1410,7 +1566,8 @@
     "desc": "Front Axle, Upper LH Ø15",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2009l/"
   },
   {
     "mt": "MTK2009R",
@@ -1419,7 +1576,8 @@
     "desc": "Front Axle, Upper RH Ø15",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2009r/"
   },
   {
     "mt": "MTK2006L",
@@ -1428,7 +1586,8 @@
     "desc": "Front Axle, Upper LH Ø17",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2006l/"
   },
   {
     "mt": "MTK2006R",
@@ -1437,7 +1596,8 @@
     "desc": "Front Axle, Upper RH Ø17",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2006r/"
   },
   {
     "mt": "MTK2008L",
@@ -1446,7 +1606,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2008l/"
   },
   {
     "mt": "MTK2008R",
@@ -1455,7 +1616,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2008r/"
   },
   {
     "mt": "MTK2008-14",
@@ -1464,7 +1626,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2008-14/"
   },
   {
     "mt": "MTK2007",
@@ -1473,7 +1636,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2007/"
   },
   {
     "mt": "MTK2007-10",
@@ -1482,7 +1646,8 @@
     "desc": "Front Axle, Lower",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2007-10/"
   },
   {
     "mt": "MTL2005-01L",
@@ -1491,7 +1656,8 @@
     "desc": "Front Axle, LH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2005-01l/"
   },
   {
     "mt": "MTL2005-01R",
@@ -1500,7 +1666,8 @@
     "desc": "Front Axle, RH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2005-01r/"
   },
   {
     "mt": "MTL2005-02",
@@ -1509,7 +1676,8 @@
     "desc": "Front Axle, L/R",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2005-02/"
   },
   {
     "mt": "MTP2006L",
@@ -1518,7 +1686,8 @@
     "desc": "Rear Axle, LH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2006l/"
   },
   {
     "mt": "MTP2006R",
@@ -1527,7 +1696,8 @@
     "desc": "Rear Axle, RH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtp2006r/"
   },
   {
     "mt": "MTZ2001L",
@@ -1536,7 +1706,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2001l/"
   },
   {
     "mt": "MTZ2001R",
@@ -1545,7 +1716,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2001r/"
   },
   {
     "mt": "MTZ2002",
@@ -1554,7 +1726,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JAGUAR XE (X760), XF (X260)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtz2002/"
   },
   {
     "mt": "MTK2010L",
@@ -1563,7 +1736,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JAGUAR S-TYPE (X200), XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2010l/"
   },
   {
     "mt": "MTK2010R",
@@ -1572,7 +1746,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JAGUAR S-TYPE (X200), XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2010r/"
   },
   {
     "mt": "MTK2011L",
@@ -1581,7 +1756,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2011l/"
   },
   {
     "mt": "MTK2011R",
@@ -1590,7 +1766,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2011r/"
   },
   {
     "mt": "MTQ2010",
@@ -1599,7 +1776,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtq2010/"
   },
   {
     "mt": "MTK2012",
@@ -1608,7 +1786,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2012/"
   },
   {
     "mt": "MTK2012-10",
@@ -1617,7 +1796,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2012-10/"
   },
   {
     "mt": "MTK2030L",
@@ -1626,7 +1806,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JAGUAR XJ & AWD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2030l/"
   },
   {
     "mt": "MTK2030R",
@@ -1635,7 +1816,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JAGUAR XJ & AWD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2030r/"
   },
   {
     "mt": "MTK2031L",
@@ -1644,7 +1826,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "JAGUAR XJ & AWD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2031l/"
   },
   {
     "mt": "MTK2031R",
@@ -1653,7 +1836,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "JAGUAR XJ & AWD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2031r/"
   },
   {
     "mt": "MTK2032",
@@ -1662,7 +1846,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "JAGUAR XJ & AWD",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtk2032/"
   },
   {
     "mt": "MTL2010-01L",
@@ -1671,7 +1856,8 @@
     "desc": "Front Axle, LH",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2010-01l/"
   },
   {
     "mt": "MTL2010-01R",
@@ -1680,6 +1866,7 @@
     "desc": "Front Axle, RH",
     "app": "JAGUAR XJ (X351)",
     "brand": "Land Rover & Jaguar",
-    "slug": "land-rover-jaguar-suspension-parts"
+    "slug": "land-rover-jaguar-suspension-parts",
+    "part_url": "/parts/land-rover-jaguar/mtl2010-01r/"
   }
 ]

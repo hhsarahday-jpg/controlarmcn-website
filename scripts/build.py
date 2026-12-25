@@ -9,6 +9,8 @@ import html
 import json
 import os
 import re
+import sys
+import urllib.parse
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -163,6 +165,105 @@ BRAND_CARDS_META = {
         "photo": "products-2",
     },
 }
+
+BRAND_SHORT = {
+    "audi-suspension-parts": "audi",
+    "bmw-suspension-parts": "bmw",
+    "chevrolet-suspension-parts": "chevrolet",
+    "tesla-suspension-parts": "tesla",
+    "chrysler-dodge-jeep": "chrysler-dodge-jeep",
+    "ford-lincoln-suspension-parts": "ford-lincoln",
+    "mercedes-suspension-parts": "mercedes",
+    "japanese-car-suspension-parts": "japanese",
+    "hyundai-and-kia-suspension-parts": "hyundai-kia",
+    "land-rover-jaguar-suspension-parts": "land-rover-jaguar",
+    "volvo-suspension-parts": "volvo",
+}
+
+def slugify(s):
+    return re.sub(r"[^a-z0-9]+", "-", str(s or "").lower()).strip("-")
+
+def split_oes(oe_str):
+    parts = [p.strip() for p in re.split(r"[/,;\n]+", str(oe_str or "")) if p.strip()]
+    out = []
+    for p in parts:
+        tokens = p.split()
+        if len(tokens) > 1 and all(len(t) >= 5 and re.match(r"^[A-Z0-9-]+$", t, re.I) for t in tokens):
+            out.extend(tokens)
+        else:
+            out.append(p)
+    seen = set()
+    uniq = []
+    for oe in out:
+        k = oe.upper()
+        if k not in seen:
+            seen.add(k)
+            uniq.append(oe)
+    return uniq
+
+def parse_position_and_side(desc):
+    raw = str(desc or "").strip()
+    side = "Standard Fit"
+    if re.search(r"\bL/R\b", raw, re.I):
+        side = "Left & Right (L/R)"
+    elif re.search(r"\bLH\b", raw, re.I):
+        side = "Left Hand (LH)"
+    elif re.search(r"\bRH\b", raw, re.I):
+        side = "Right Hand (RH)"
+    pos = re.sub(r"\s*\b(L/R|LH|RH)\b\.?", "", raw, flags=re.I)
+    pos = re.sub(r"\s*,\s*$", "", pos).strip()
+    pos = re.sub(r" {2,}", " ", pos)
+    return (pos or raw or "Chassis / Suspension"), side
+
+def load_and_enrich_catalogs():
+    """Assign deterministic collision-free /parts/{brand}/{slug}/ URLs to all 1,837 SKUs and persist to JSON."""
+    by_slug = {}
+    all_rows = []
+    used_urls = set()
+
+    for b in CATALOG_SUMMARY:
+        cslug = b["slug"]
+        bshort = BRAND_SHORT[cslug]
+        cat_path = os.path.join(ROOT, "data", "catalog", f"{cslug}.json")
+        with open(cat_path, encoding="utf-8") as cf:
+            rows = json.load(cf)
+
+        changed = False
+        for idx, r in enumerate(rows):
+            oes = split_oes(r.get("oe", ""))
+            primary_oe = oes[0] if oes else f"sku-{idx + 1}"
+            mt_clean = str(r.get("mt") or "").strip()
+            base_slug = slugify(mt_clean) or slugify(primary_oe) or f"sku-{idx + 1}"
+            url = f"/parts/{bshort}/{base_slug}/"
+            if url in used_urls:
+                alt_slug = f"{base_slug}-{slugify(primary_oe)}"
+                url = f"/parts/{bshort}/{alt_slug}/"
+                n = 2
+                while url in used_urls:
+                    url = f"/parts/{bshort}/{alt_slug}-{n}/"
+                    n += 1
+            used_urls.add(url)
+            if r.get("part_url") != url:
+                r["part_url"] = url
+                changed = True
+            all_rows.append(r)
+
+        if changed:
+            with open(cat_path, "w", encoding="utf-8") as cf:
+                json.dump(rows, cf, ensure_ascii=False, indent=2)
+                cf.write("\n")
+        by_slug[cslug] = rows
+
+    all_path = os.path.join(ROOT, "data", "catalog", "all-parts.json")
+    new_all_json = json.dumps(all_rows, ensure_ascii=False, separators=(",", ":"))
+    existing_all = open(all_path, encoding="utf-8").read() if os.path.exists(all_path) else ""
+    if existing_all != new_all_json:
+        with open(all_path, "w", encoding="utf-8") as af:
+            af.write(new_all_json)
+
+    return by_slug, all_rows
+
+BRAND_CATALOGS, ALL_CATALOG_ROWS = load_and_enrich_catalogs()
 
 def format_prose_block(raw_text, skip_first_lines=2):
     """Turn extracted plain-text engineering articles into clean semantic HTML."""
@@ -525,6 +626,7 @@ def render_layout(
           <div class="footer-heading">Product Lines</div>
           <ul class="footer-links">
             <li><a href="/products/">All Suspension &amp; Steering Parts</a></li>
+            <li><a href="/oe-index/">OE Number Index (0&ndash;9 &amp; A&ndash;Z)</a></li>
             <li><a href="/products/audi-suspension-parts/">Audi / VW / Porsche</a></li>
             <li><a href="/products/bmw-suspension-parts/">BMW Suspension Parts</a></li>
             <li><a href="/products/mercedes-suspension-parts/">Mercedes-Benz Parts</a></li>
@@ -690,8 +792,15 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
             <option value="100">100 / page</option>
           </select>
           <button type="button" id="catalog-export-csv" class="btn btn-outline btn-sm">Export CSV</button>
+          <a href="/oe-index/" class="btn btn-outline btn-sm">A&ndash;Z OE Index</a>
         </div>
       </div>
+
+      <noscript>
+        <div class="rfq-status show info" style="margin-bottom:16px;">
+          JavaScript is disabled. Browse all <strong>5,086 OE cross-reference numbers</strong> and dedicated part specification pages without JavaScript in our <a href="/oe-index/"><strong>0&ndash;9 &amp; A&ndash;Z OE Number Index &rarr;</strong></a>
+        </div>
+      </noscript>
 
       <div class="table-wrap">
         <table>
@@ -1296,6 +1405,7 @@ def build_brand_page(b):
             oe_primary = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
             w_attr = f' width="{int(r["w"])}"' if r.get("w") else ""
             h_attr = f' height="{int(r["h"])}"' if r.get("h") else ""
+            part_url = r.get("part_url") or f"/products/{slug}/?q={r['mt']}"
             cards_html.append(
                 f"""<figure class="sku-seo-card" data-seo-mt="{esc(r['mt'])}">
                   <div class="sku-seo-img-wrap">
@@ -1305,6 +1415,7 @@ def build_brand_page(b):
                     <span class="sku-seo-mt">{esc(r['mt'])} &middot; {esc(r['item'])}</span>
                     <span class="sku-seo-oe">OE: {esc(oe_primary)}</span>
                     <span class="sku-seo-app">{esc(r['app'])}</span>
+                    <a class="sku-seo-link" href="{esc(part_url)}">View Full Specs &rarr;</a>
                   </figcaption>
                 </figure>"""
             )
@@ -1317,11 +1428,11 @@ def build_brand_page(b):
                         "name": f"{r['mt']} {r['item']} ({r['desc']}) for {r['app']}",
                         "sku": r["mt"],
                         "mpn": oe_primary or r["mt"],
-                        "url": f"{SITE_URL}/products/{slug}/?q={r['mt']}",
+                        "url": f"{SITE_URL}{part_url}",
                         "material": "Forged 6061-T6 / 6082-T6 Aluminum Alloy",
                         "description": r.get("alt") or f"{r['item']} {r['desc']} — OE {r['oe']}",
                         "image": f"{SITE_URL}{r['img']}",
-                        "brand": {"@type": "Brand", "name": "Zhejiang MingTu (MT)"},
+                        "brand": {"@type": "Brand", "name": "MingTu"},
                         "manufacturer": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
                         "additionalProperty": [
                             {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016"},
@@ -2203,6 +2314,475 @@ def build_thank_you():
     )
 
 # ==========================================================================
+# 10. STATIC SKU PART PAGES (/parts/{brand}/{mt-no-or-oe-slug}/)
+# ==========================================================================
+def pick_related_parts(row, brand_rows, limit=6):
+    """Select 6 relevant related parts from the same brand (opposite L/R pair first, then shared model/type/photo)."""
+    target_url = row["part_url"]
+    mt = str(row.get("mt") or "").strip().upper()
+    pair_mt = ""
+    if mt.endswith("L"):
+        pair_mt = mt[:-1] + "R"
+    elif mt.endswith("R"):
+        pair_mt = mt[:-1] + "L"
+    app_tokens = set(re.findall(r"[A-Z0-9]{2,}", str(row.get("app") or "").upper()))
+    stop = {"THE", "AND", "FOR", "ALL", "RWD", "AWD", "4WD", "2WD", "MODEL"}
+    app_tokens -= stop
+    item_type = str(row.get("item") or "").strip().lower()
+
+    scored = []
+    for idx, cand in enumerate(brand_rows):
+        if cand["part_url"] == target_url:
+            continue
+        score = 0
+        cmt = str(cand.get("mt") or "").strip().upper()
+        if pair_mt and cmt == pair_mt:
+            score += 100
+        cand_tokens = set(re.findall(r"[A-Z0-9]{2,}", str(cand.get("app") or "").upper())) - stop
+        overlap = len(app_tokens & cand_tokens)
+        score += min(overlap, 5) * 10
+        if str(cand.get("item") or "").strip().lower() == item_type:
+            score += 15
+        if cand.get("img"):
+            score += 12
+        scored.append((-score, idx, cand))
+    scored.sort(key=lambda x: (x[0], x[1]))
+    return [c for _, _, c in scored[:limit]]
+
+def build_part_page(row, brand_info, related_rows):
+    slug = brand_info["slug"]
+    brand = brand_info["brand"]
+    meta = BRAND_CARDS_META[slug]
+    part_url = row["part_url"]
+    mt = str(row.get("mt") or "").strip()
+    oes = split_oes(row.get("oe", ""))
+    primary_oe = oes[0] if oes else (mt or "Custom OE")
+    item_name = str(row.get("item") or "Control Arm").strip()
+    desc_raw = str(row.get("desc") or "").strip()
+    app_raw = str(row.get("app") or brand).strip()
+    pos_text, side_text = parse_position_and_side(desc_raw)
+
+    mt_display = mt if mt else "On Request"
+    h1_text = f"{brand} {desc_raw} {item_name} – OE {primary_oe} | MT {mt_display}" if desc_raw else f"{brand} {item_name} – OE {primary_oe} | MT {mt_display}"
+    page_title = f"{brand} {item_name} OE {primary_oe} (MT {mt_display}) | Zhejiang MingTu"
+    app_short = app_raw if len(app_raw) <= 44 else (app_raw[:44].rsplit(" ", 1)[0].rstrip(",;/- ") + "...")
+    mt_part = f" / MT {mt}" if mt else ""
+    raw_meta = (
+        f"Factory-direct {brand} {item_name} ({desc_raw or 'OEM Fit'}) — OE {primary_oe}{mt_part} "
+        f"for {app_short}. IATF 16949 forged aluminum, MOQ 1 carton, 24-month warranty."
+    )
+    if len(raw_meta) <= 160:
+        meta_desc = raw_meta
+    else:
+        meta_desc = raw_meta[:159].rsplit(" ", 1)[0].rstrip(".,;:-— ") + "."
+
+    is_control_arm = "control arm" in item_name.lower() or "wishbone" in item_name.lower()
+    material_text = (
+        "Forged 6061-T6 / 6082-T6 Aluminum Alloy (In-House T6 Heat Treated)"
+        if is_control_arm
+        else "OEM-Grade Forged Aluminum / Alloy Steel with Heavy-Duty Ball Joint & Bushing"
+    )
+    process_text = "650T–3,000T Hot Forging, In-House T6 Heat Treatment, ±0.02mm 4/5-Axis CNC Machining, 3D CMM Verified, 1,000h+ Salt-Spray Tested"
+
+    # Photo gallery or clean branded technical placeholder
+    imgs = row.get("imgs") if isinstance(row.get("imgs"), list) and row.get("imgs") else (
+        [{"src": row["img"], "alt": row.get("alt") or h1_text}] if row.get("img") else []
+    )
+    preload_img = None
+    og_img_rel = None
+    og_img_dims = None
+    schema_img_url = f"{SITE_URL}{img_og_src(meta['photo'])}"
+
+    if imgs:
+        main_img = imgs[0]
+        w_attr = f' width="{int(row["w"])}"' if row.get("w") else ' width="900"'
+        h_attr = f' height="{int(row["h"])}"' if row.get("h") else ' height="675"'
+        preload_img = main_img["src"]
+        schema_img_url = f"{SITE_URL}{main_img['src']}"
+        og_img_rel = meta.get("catalog_icon_og") or img_og_src(meta["photo"])
+        if meta.get("catalog_icon_og"):
+            og_img_dims = (1200, 900)
+        thumbs_html = ""
+        if len(imgs) > 1:
+            tbtns = []
+            for tidx, g in enumerate(imgs):
+                tbtns.append(
+                    f'<button type="button" class="part-thumb-btn{" active" if tidx == 0 else ""}" '
+                    f'data-part-thumb="{esc(g["src"])}" data-part-alt="{esc(g.get("alt") or h1_text)}" '
+                    f'aria-label="View factory photo angle {tidx + 1}">'
+                    f'<img src="{esc(g["src"])}" alt="{esc(g.get("alt") or h1_text)}" width="72" height="54" loading="lazy" decoding="async" />'
+                    f'</button>'
+                )
+            thumbs_html = f'<div class="part-thumbs">{"".join(tbtns)}</div>'
+        gallery_html = f"""
+        <div class="part-gallery-card">
+          <div class="part-main-stage">
+            <img id="part-main-img" src="{esc(main_img['src'])}" alt="{esc(main_img.get('alt') or h1_text)}"{w_attr}{h_attr} fetchpriority="high" decoding="async" />
+          </div>
+          {thumbs_html}
+        </div>
+        """
+    else:
+        og_img_rel = meta.get("catalog_icon_og") or img_og_src(meta["photo"])
+        if meta.get("catalog_icon_og"):
+            og_img_dims = (1200, 900)
+        gallery_html = f"""
+        <div class="part-gallery-card">
+          <div class="part-main-stage">
+            <div class="part-placeholder">
+              <span class="part-placeholder-badge">IATF 16949:2016 &bull; Factory Spec On File</span>
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="margin-bottom:14px; opacity:0.9;">
+                <rect x="6" y="14" width="52" height="36" rx="6" stroke="#FF8A54" stroke-width="2.2" />
+                <circle cx="22" cy="32" r="7" stroke="#FFFFFF" stroke-width="2.2" />
+                <circle cx="44" cy="32" r="5" stroke="#FFFFFF" stroke-width="2.2" />
+                <path d="M29 32H39" stroke="#FF8A54" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <div class="part-placeholder-code">MT: {esc(mt_display)}</div>
+              <div class="part-placeholder-oe">OE: {esc(primary_oe)}</div>
+              <p class="part-placeholder-note">HD factory inspection photos, 3D CMM reports, and sample units are available on request via RFQ or WhatsApp.</p>
+            </div>
+          </div>
+        </div>
+        """
+
+    oe_chips_html = "".join(f'<span class="part-oe-chip">{esc(oe)}</span>' for oe in oes) or f'<span class="part-oe-chip">{esc(row.get("oe") or "On request")}</span>'
+    oe_plain_text = " / ".join(oes) if oes else str(row.get("oe") or "")
+
+    wa_msg = urllib.parse.quote(
+        f"Hello MingTu Team, I would like factory pricing for:\n"
+        f"MT No: {mt_display}\nOE No: {oe_plain_text}\nPart: {item_name} ({desc_raw})\nVehicle: {app_raw}"
+    )
+    wa_href = f"https://wa.me/8613587992001?text={wa_msg}"
+    mail_subj = urllib.parse.quote(f"RFQ: {brand} {item_name} OE {primary_oe} (MT {mt_display}) - controlarmcn.com")
+    mail_body = urllib.parse.quote(
+        f"Hello Sarah & MingTu Export Team,\n\nPlease quote FOB/DDP pricing, stock status, and lead time for:\n"
+        f"- MT No: {mt_display}\n- OE Reference: {oe_plain_text}\n- Part: {item_name} ({desc_raw})\n- Vehicle: {app_raw}\n- Target Quantity: \n- Destination Country/Port: \n"
+    )
+    mail_href = f"mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com&subject={mail_subj}&body={mail_body}"
+
+    # Related 6 parts cards
+    rel_cards = []
+    for r in related_rows:
+        rmt = str(r.get("mt") or "").strip() or "On request"
+        roes = split_oes(r.get("oe", ""))
+        roe1 = roes[0] if roes else str(r.get("oe") or "")
+        if r.get("img"):
+            rw = int(r["w"]) if r.get("w") else 900
+            rh = int(r["h"]) if r.get("h") else 675
+            rthumb = f'<div class="part-related-thumb"><img src="{esc(r["img"])}" alt="{esc(r.get("alt") or rmt)}" width="{rw}" height="{rh}" loading="lazy" decoding="async" /></div>'
+        else:
+            rthumb = ""
+        rel_cards.append(f"""
+        <a class="part-related-card" href="{esc(r['part_url'])}">
+          <div>
+            {rthumb}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="sku-badge">MT {esc(rmt)}</span>
+              <span style="font-size:12px; color:var(--ink-500);">{esc(r.get('item'))}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:12.5px; font-weight:600; color:var(--ink-900); margin-bottom:4px; word-break:break-word;">OE: {esc(roe1)}</div>
+            <div style="font-size:13px; color:var(--ink-700); margin-bottom:6px;">{esc(r.get('desc'))}</div>
+            <div style="font-size:12.5px; color:var(--ink-500); margin-bottom:10px;">{esc(r.get('app'))}</div>
+          </div>
+          <span class="brand-card-cta">View Part Specs &rarr;</span>
+        </a>
+        """)
+
+    # Product JSON-LD (STRICTLY NO prices / offers!)
+    extra_props = [
+        {"@type": "PropertyValue", "name": "Cross-Reference OE Number", "value": oe}
+        for oe in oes
+    ] + [
+        {"@type": "PropertyValue", "name": "Mounting Position", "value": desc_raw or pos_text},
+        {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016 (NQA #0559540)"},
+        {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
+        {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 60,000 km"},
+        {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked) / 200 pcs (ODM)"},
+    ]
+    product_ld = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": h1_text,
+        "sku": mt if mt else primary_oe,
+        "mpn": primary_oe,
+        "url": f"{SITE_URL}{part_url}",
+        "material": material_text,
+        "description": meta_desc,
+        "image": schema_img_url,
+        "brand": {"@type": "Brand", "name": "MingTu"},
+        "manufacturer": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+        "isAccessoryOrSparePartFor": {
+            "@type": "Vehicle",
+            "name": app_raw,
+        },
+        "additionalProperty": extra_props,
+    }
+    crumb_ld = make_breadcrumb_ld([
+        ("Home", "/"),
+        ("Products", "/products/"),
+        (brand, f"/products/{slug}/"),
+        (f"MT {mt}" if mt else f"OE {primary_oe}", part_url),
+    ])
+
+    body = f"""
+    <section class="section" style="padding:32px 0 48px; background:var(--surface-1); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb" style="color:var(--ink-500); margin-bottom:14px;">
+          <a href="/" style="color:var(--brand-text);">Home</a><span>/</span>
+          <a href="/products/" style="color:var(--brand-text);">Products</a><span>/</span>
+          <a href="/products/{slug}/" style="color:var(--brand-text);">{esc(brand)}</a><span>/</span>
+          <span style="color:var(--ink-900); font-weight:600;">{esc(f'MT {mt}' if mt else f'OE {primary_oe}')}</span>
+        </nav>
+        <h1 style="font-size:clamp(1.5rem, 2.8vw, 2.25rem); margin-bottom:18px;">{esc(h1_text)}</h1>
+
+        <div class="part-hero-grid">
+          {gallery_html}
+          <div class="part-summary-card">
+            <div class="part-badge-row">
+              <span class="sku-badge">MT No: {esc(mt_display)}</span>
+              <span class="photo-count-badge">IATF 16949:2016 Certified</span>
+              <span class="sku-badge" style="background:var(--surface-2); color:var(--ink-800);">{esc(item_name)}</span>
+            </div>
+
+            <div style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-500);">Cross-Reference OE Numbers</div>
+            <div class="part-oe-chips">{oe_chips_html}</div>
+
+            <p style="font-size:14.5px; margin-bottom:10px;">
+              <strong>Vehicle Fitment:</strong> {esc(app_raw)}
+            </p>
+            <p style="font-size:14px; color:var(--ink-500); margin-bottom:0;">
+              <strong>Position &amp; Side:</strong> {esc(pos_text)} &bull; {esc(side_text)}
+            </p>
+
+            <div class="part-cta-group">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-part-add-rfq
+                data-mt="{esc(mt)}"
+                data-oe="{esc(oe_plain_text)}"
+                data-item="{esc(item_name)}"
+                data-app="{esc(app_raw)}"
+                data-brand="{esc(brand)}"
+              >+ Add to RFQ</button>
+              <a class="btn btn-whatsapp" href="{esc(wa_href)}" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+              <a class="btn btn-outline" href="{esc(mail_href)}">Email Inquiry</a>
+            </div>
+
+            <div class="part-guarantees">
+              <div><strong>Warranty:</strong> 24 Months / 60,000 km</div>
+              <div><strong>MOQ:</strong> 1 Carton (Stocked) / 200 pcs ODM</div>
+              <div><strong>Lead Time:</strong> 7&ndash;45 Days (FOB / CIF / DDP / EXW)</div>
+              <div><strong>Precision:</strong> &plusmn;0.02mm 5-Axis CNC &amp; 3D CMM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <span class="section-eyebrow">Engineering &amp; Cross-Reference Specifications</span>
+          <h2>Technical Specification Sheet &mdash; {esc(f'MT {mt}' if mt else f'OE {primary_oe}')}</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="part-spec-table">
+            <tbody>
+              <tr><th scope="row">MT Part Number</th><td class="code-cell">{esc(mt if mt else 'On request – send RFQ')}</td></tr>
+              <tr><th scope="row">All Cross-Reference OE Numbers</th><td class="oe-cell">{esc(oe_plain_text)}</td></tr>
+              <tr><th scope="row">Part Type</th><td>{esc(item_name)}</td></tr>
+              <tr><th scope="row">Mounting Position</th><td>{esc(pos_text)}</td></tr>
+              <tr><th scope="row">Side / Orientation</th><td>{esc(side_text)}</td></tr>
+              <tr><th scope="row">Material Grade</th><td>{esc(material_text)}</td></tr>
+              <tr><th scope="row">Manufacturing Process</th><td>{esc(process_text)}</td></tr>
+              <tr><th scope="row">Vehicle Fitment (Models &amp; Years)</th><td>{esc(app_raw)}</td></tr>
+              <tr><th scope="row">Quality Certification</th><td>IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 &amp; ISO 45001:2018</td></tr>
+              <tr><th scope="row">Product Warranty</th><td>24 Months or 60,000 km against manufacturing defects</td></tr>
+              <tr><th scope="row">MOQ, Lead Time &amp; Incoterms</th><td>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM production) &bull; 7&ndash;45 days lead time &bull; FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW</td></tr>
+              <tr><th scope="row">Factory Direct Contact</th><td>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a> / <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a> &bull; WhatsApp <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">+86-13587992001</a> &bull; Tel <a href="tel:+8657766751198">+86-577-66751198 / 66751197</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Related {esc(brand)} Parts</span>
+            <h2>Other {esc(brand)} Suspension Components</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/products/{slug}/">View All {brand_info['count']} {esc(brand)} SKUs &rarr;</a>
+        </div>
+        <div class="grid-3">
+          {''.join(rel_cards)}
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=page_title,
+        description=meta_desc,
+        canonical_path=part_url,
+        active_nav="products",
+        body_html=body,
+        json_ld=[crumb_ld, product_ld],
+        og_image=og_img_rel,
+        og_image_alt=h1_text,
+        og_image_dims=og_img_dims,
+        preload_image=preload_img,
+    )
+
+# ==========================================================================
+# 11. NO-JS A–Z / 0–9 OE CROSS-REFERENCE INDEX (/oe-index/ & /oe-index/{k}/)
+# ==========================================================================
+def build_oe_index_pages(all_rows):
+    buckets = {}
+    total_oe_entries = 0
+    for r in all_rows:
+        for oe in split_oes(r.get("oe", "")):
+            ch = oe[0].lower() if oe else "0"
+            bkey = ch if (ch.isdigit() or ("a" <= ch <= "z")) else "0"
+            buckets.setdefault(bkey, []).append((oe, r))
+            total_oe_entries += 1
+
+    sorted_keys = sorted(buckets.keys(), key=lambda k: (0 if k.isdigit() else 1, k))
+    for k in sorted_keys:
+        buckets[k].sort(key=lambda pair: (pair[0].upper(), str(pair[1].get("mt") or "")))
+
+    def render_bucket_nav(active_key=""):
+        pills = [
+            f'<a class="oe-bucket-pill{" active" if active_key == "" else ""}" href="/oe-index/">All</a>'
+        ]
+        for k in sorted_keys:
+            pills.append(
+                f'<a class="oe-bucket-pill{" active" if active_key == k else ""}" href="/oe-index/{k}/" title="{len(buckets[k])} OE numbers starting with {k.upper()}">{k.upper()}</a>'
+            )
+        return f'<nav class="oe-index-nav" aria-label="OE Number Index Navigation">{"".join(pills)}</nav>'
+
+    pages = []
+
+    # Hub page: /oe-index/
+    bucket_cards = []
+    for k in sorted_keys:
+        samples = ", ".join(pair[0] for pair in buckets[k][:4])
+        bucket_cards.append(f"""
+        <a class="brand-card" href="/oe-index/{k}/" style="padding:18px;">
+          <div class="brand-card-top" style="margin-bottom:6px;">
+            <h3 style="margin:0; font-size:1.1rem;">OE Starting With &ldquo;{k.upper()}&rdquo;</h3>
+            <span class="sku-badge">{len(buckets[k])} OEs</span>
+          </div>
+          <p style="font-family:var(--font-mono); font-size:12px; margin-bottom:10px; word-break:break-word;">{esc(samples)}&hellip;</p>
+          <span class="brand-card-cta">Browse {len(buckets[k])} OE Numbers &rarr;</span>
+        </a>
+        """)
+
+    hub_body = f"""
+    <section class="page-banner">
+      {img_tag('products-1', 'OE Number Cross-Reference Directory', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span>OE Index</span></nav>
+        <h1>OE Number Cross-Reference Index (0&ndash;9 &amp; A&ndash;Z)</h1>
+        <p>Browse all <strong>{total_oe_entries:,} cross-reference OE numbers</strong> across <strong>{len(all_rows):,} online forged suspension SKUs</strong> directly in plain HTML&mdash;no JavaScript required.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:16px;">
+          <div>
+            <span class="section-eyebrow">Crawler &amp; Buyer Directory</span>
+            <h2>Select Starting Digit or Letter</h2>
+          </div>
+          <a class="btn btn-primary btn-sm" href="/products/">Interactive Live Search &rarr;</a>
+        </div>
+        {render_bucket_nav("")}
+        <div class="grid-3">
+          {''.join(bucket_cards)}
+        </div>
+      </div>
+    </section>
+    """
+    hub_html = render_layout(
+        title=f"OE Number Cross-Reference Index ({total_oe_entries:,} OEs) | Zhejiang MingTu",
+        description=f"Complete A-Z & 0-9 OE cross-reference index of {total_oe_entries:,} OEM suspension numbers across {len(all_rows):,} forged aluminum control arms, links & bushings.",
+        canonical_path="/oe-index/",
+        active_nav="products",
+        body_html=hub_body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Products", "/products/"), ("OE Number Index", "/oe-index/")]),
+        preload_image=img_src("products-1"),
+    )
+    pages.append(("oe-index/index.html", "/oe-index/", hub_html))
+
+    # Bucket subpages: /oe-index/{k}/
+    for k in sorted_keys:
+        items = buckets[k]
+        tr_html = []
+        for oe, r in items:
+            mt = str(r.get("mt") or "").strip() or "On request"
+            tr_html.append(
+                f'<tr>'
+                f'<td class="oe-cell"><a class="sku-part-link" href="{esc(r["part_url"])}">{esc(oe)}</a></td>'
+                f'<td class="code-cell"><a class="sku-oe-link" href="{esc(r["part_url"])}">{esc(mt)}</a></td>'
+                f'<td><a href="/products/{esc(r["slug"])}/">{esc(r["brand"])}</a></td>'
+                f'<td>{esc(r["item"])}</td>'
+                f'<td>{esc(r["desc"])}</td>'
+                f'<td>{esc(r["app"])}</td>'
+                f'</tr>'
+            )
+        b_body = f"""
+        <section class="section" style="padding:36px 0 64px;">
+          <div class="container">
+            <nav class="breadcrumbs" aria-label="Breadcrumb" style="color:var(--ink-500); margin-bottom:12px;">
+              <a href="/" style="color:var(--brand-text);">Home</a><span>/</span>
+              <a href="/products/" style="color:var(--brand-text);">Products</a><span>/</span>
+              <a href="/oe-index/" style="color:var(--brand-text);">OE Index</a><span>/</span>
+              <span style="color:var(--ink-900); font-weight:600;">{k.upper()}</span>
+            </nav>
+            <h1>OE Numbers Starting With &ldquo;{k.upper()}&rdquo; ({len(items):,} Cross-References)</h1>
+            <p>Click any OE or MT number below to open its full engineering specification page, cross-reference list, and instant RFQ quote button.</p>
+            {render_bucket_nav(k)}
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>OE Number</th>
+                    <th>MT No.</th>
+                    <th>Brand</th>
+                    <th>Part Type</th>
+                    <th>Position</th>
+                    <th>Vehicle Application</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {''.join(tr_html)}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        """
+        b_html = render_layout(
+            title=f"OE Numbers Starting With {k.upper()} ({len(items)} Parts) | Zhejiang MingTu",
+            description=f"Browse {len(items)} forged aluminum control arm and suspension OE cross-reference numbers starting with {k.upper()} manufactured by Zhejiang MingTu (IATF 16949).",
+            canonical_path=f"/oe-index/{k}/",
+            active_nav="products",
+            body_html=b_body,
+            json_ld=make_breadcrumb_ld([
+                ("Home", "/"),
+                ("Products", "/products/"),
+                ("OE Number Index", "/oe-index/"),
+                (f"OE {k.upper()}", f"/oe-index/{k}/"),
+            ]),
+        )
+        pages.append((f"oe-index/{k}/index.html", f"/oe-index/{k}/", b_html))
+
+    return pages, total_oe_entries
+
+# ==========================================================================
 # GENERATE ALL FILES
 # ==========================================================================
 def write_sitemaps(urls_for_sitemap, chunk_size=5000):
@@ -2247,13 +2827,15 @@ def write_sitemaps(urls_for_sitemap, chunk_size=5000):
     return num_chunks
 
 def main():
+    pilot_only = "--pilot" in sys.argv
     urls_for_sitemap = []
-    canonical_paths = []
+    top_canonical_paths = []
 
-    def emit(file_rel, canonical, content):
+    def emit(file_rel, canonical, content, add_redirect=True):
         write_page(file_rel, content)
         urls_for_sitemap.append(f"{SITE_URL}{canonical}")
-        canonical_paths.append(canonical)
+        if add_redirect:
+            top_canonical_paths.append(canonical)
 
     emit("index.html", "/", build_home("/"))
     emit("about-us/index.html", "/about-us/", build_home("/about-us/"))
@@ -2281,9 +2863,29 @@ def main():
     write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
 
-    # Cloudflare Workers Static Assets _redirects:
-    # Explicit 301 permanent redirects for legacy Google Sites URLs & non-trailing-slash variants
-    # (overrides Cloudflare's default 307 temporary trailing-slash normalization)
+    # Generate static SKU part pages (/parts/{brand}/{slug}/)
+    # Note: pilot_only builds Tesla (all 31) + photographed Audi/BMW/Mercedes (198) = 229 SKUs
+    parts_built = 0
+    pilot_brands_photo = {"audi-suspension-parts", "bmw-suspension-parts", "mercedes-suspension-parts"}
+    for b in CATALOG_SUMMARY:
+        cslug = b["slug"]
+        brand_rows = BRAND_CATALOGS[cslug]
+        for row in brand_rows:
+            if pilot_only:
+                if cslug != "tesla-suspension-parts" and not (cslug in pilot_brands_photo and row.get("img")):
+                    continue
+            related = pick_related_parts(row, brand_rows, limit=6)
+            rel_file = row["part_url"].lstrip("/") + "index.html"
+            emit(rel_file, row["part_url"], build_part_page(row, b, related), add_redirect=False)
+            parts_built += 1
+
+    # Generate No-JS A–Z / 0–9 OE Cross-Reference Index pages
+    oe_pages, total_oe_entries = build_oe_index_pages(ALL_CATALOG_ROWS)
+    for rel_file, canonical, content in oe_pages:
+        emit(rel_file, canonical, content, add_redirect=True)
+
+    # Cloudflare Workers Static Assets _redirects (keep well below 2,000 static rule limit):
+    # Explicit 301 permanent redirects for legacy Google Sites URLs, top pages & OE index pages
     redirect_lines = [
         "# Preserve legacy Google Sites URLs & enforce trailing-slash canonicals with 301",
         "/home / 301",
@@ -2291,7 +2893,7 @@ def main():
         "/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301",
         "/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301",
     ]
-    for cp in canonical_paths + ["/thank-you/"]:
+    for cp in top_canonical_paths + ["/thank-you/"]:
         if cp != "/" and cp.endswith("/"):
             no_slash = cp.rstrip("/")
             redirect_lines.append(f"{no_slash} {cp} 301")
@@ -2331,11 +2933,8 @@ Sitemap: {SITE_URL}/sitemap.xml
     # llms.txt (GEO — structured machine-readable summary for ChatGPT, Perplexity, Claude & Google AI Overviews)
     brand_lines = []
     for b in CATALOG_SUMMARY:
-        cat_file = os.path.join(ROOT, "data", "catalog", f"{b['slug']}.json")
-        photo_cnt = 0
-        if os.path.exists(cat_file):
-            with open(cat_file, encoding="utf-8") as cf:
-                photo_cnt = sum(1 for r in json.load(cf) if r.get("img"))
+        rows = BRAND_CATALOGS[b["slug"]]
+        photo_cnt = sum(1 for r in rows if r.get("img"))
         has_showcase = bool(BRAND_CARDS_META[b["slug"]].get("catalog_icon"))
         if photo_cnt and has_showcase:
             photo_str = f" ({photo_cnt} verified factory WebP SKU photos + series kit showcase)"
@@ -2351,7 +2950,7 @@ Sitemap: {SITE_URL}/sitemap.xml
 
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
-> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} searchable online with OE cross-references), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
 ## Verified Factory Facts
 - **Legal Entity:** Zhejiang MingTu Auto Parts Co., Ltd. (MT Auto Parts)
@@ -2364,6 +2963,8 @@ Sitemap: {SITE_URL}/sitemap.xml
 ## Key Website Pages
 - [Homepage & Global OE Search]({SITE_URL}/)
 - [Full Searchable Suspension Catalog ({TOTAL_SKUS:,} Online SKUs)]({SITE_URL}/products/)
+- [No-JS OE Number Cross-Reference Index ({total_oe_entries:,} OE Numbers)]({SITE_URL}/oe-index/)
+- [Individual Part Specification Pages ({parts_built:,} Static SKU Pages)]({SITE_URL}/parts/tesla/mtk4702l/)
 - [Visit MT Factory & Manufacturing Process]({SITE_URL}/visit-mt-factory/)
 - [Quality Gate & In-House Testing Lab]({SITE_URL}/visit-mt-factory/quality-gate/)
 - [Wholesale & Technical FAQs]({SITE_URL}/faqs/)
@@ -2375,7 +2976,8 @@ Sitemap: {SITE_URL}/sitemap.xml
     write_page("llms.txt", llms_txt)
 
     sitemap_files = write_sitemaps(urls_for_sitemap)
-    print(f"Built {len(urls_for_sitemap)} pages + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
+    mode_lbl = "PILOT" if pilot_only else "FULL"
+    print(f"[{mode_lbl}] Built {len(urls_for_sitemap)} indexable pages ({parts_built} SKU part pages + {len(oe_pages)} OE index pages) + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
 
 if __name__ == "__main__":
     main()

@@ -10,7 +10,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e46-control-arm-31126777851-mtk1310l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower LH) for BMW 3 (E46) — OE 31126777851 | MTK1310L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1310l/"
   },
   {
     "mt": "MTK1310R",
@@ -23,7 +24,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e46-control-arm-31126777852-mtk1310r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower RH) for BMW 3 (E46) — OE 31126777852 | MTK1310R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1310r/"
   },
   {
     "mt": "MTK1310-14L",
@@ -36,7 +38,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e46-bushing-31126757623-mtk1310-14l.webp",
     "alt": "Forged Bushing (Front Axle, Lower LH) for BMW 3 (E46) — OE 31126757623 | MTK1310-14L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1310-14l/"
   },
   {
     "mt": "MTK1310-14R",
@@ -49,7 +52,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e46-bushing-31126757624-mtk1310-14r.webp",
     "alt": "Forged Bushing (Front Axle, Lower RH) for BMW 3 (E46) — OE 31126757624 | MTK1310-14R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1310-14r/"
   },
   {
     "mt": "MTK1310-14-1",
@@ -58,7 +62,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 3 (E46)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1310-14-1/"
   },
   {
     "mt": "MTP1311",
@@ -67,7 +72,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 3 (E46)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1311/"
   },
   {
     "mt": "MTL1310L",
@@ -76,7 +82,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 3 (E46)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1310l/"
   },
   {
     "mt": "MTL1310R",
@@ -85,7 +92,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 3 (E46)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1310r/"
   },
   {
     "mt": "MTP1310",
@@ -94,7 +102,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 3 (E46)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1310/"
   },
   {
     "mt": "MTK1345L",
@@ -107,7 +116,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-e81-e82-control-arm-31126769797-mtk1345l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 1 (E81,E82,E87,E88), 3 (E90,E91,E92,E93), X1 (E84) Sdrive — OE 31126769797 | MTK1345L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1345l/"
   },
   {
     "mt": "MTK1345R",
@@ -120,7 +130,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-e81-e82-control-arm-31126769798-mtk1345r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 1 (E81,E82,E87,E88), 3 (E90,E91,E92,E93), X1 (E84) Sdrive — OE 31126769798 | MTK1345R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1345r/"
   },
   {
     "mt": "MTK1345-10",
@@ -129,7 +140,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1345-10/"
   },
   {
     "mt": "MTK1346L",
@@ -142,7 +154,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-e81-e82-control-arm-31126770849-mtk1346l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 1 (E81,E82,E87,E88), 3 (E90,E91,E92,E93), X1 (E84) Sdrive — OE 31126770849 | MTK1346L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1346l/"
   },
   {
     "mt": "MTK1346R",
@@ -155,7 +168,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-e81-e82-control-arm-31126770850-mtk1346r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 1 (E81,E82,E87,E88), 3 (E90,E91,E92,E93), X1 (E84) Sdrive — OE 31126770850 | MTK1346R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1346r/"
   },
   {
     "mt": "MTK1346-10",
@@ -164,7 +178,8 @@
     "desc": "Front Axle, Lower rearward",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1346-10/"
   },
   {
     "mt": "MTK1340",
@@ -177,7 +192,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e90-e91-control-arm-31126768989-mtk1340.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward L/R) for BMW 3 (E90,E91,E92,E93) &Xdrive, X1 (E84) &Xdrive — OE 31126768989 | MTK1340 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1340/"
   },
   {
     "mt": "MTK1340-24",
@@ -186,7 +202,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1340-24/"
   },
   {
     "mt": "MTK1341L",
@@ -199,7 +216,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e90-e91-control-arm-31126768983-mtk1341l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 3 (E90,E91,E92,E93) &Xdrive, X1 (E84) &Xdrive — OE 31126768983 | MTK1341L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1341l/"
   },
   {
     "mt": "MTK1341R",
@@ -212,7 +230,8 @@
     "img": "/assets/images/skus/bmw/bmw-3-e90-e91-control-arm-31126768984-mtk1341r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 3 (E90,E91,E92,E93) &Xdrive, X1 (E84) &Xdrive — OE 31126768984 | MTK1341R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1341r/"
   },
   {
     "mt": "MTK1341-10",
@@ -221,7 +240,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1341-10/"
   },
   {
     "mt": "MTQ1340",
@@ -230,7 +250,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1340/"
   },
   {
     "mt": "MTP1346L",
@@ -239,7 +260,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) & Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1346l/"
   },
   {
     "mt": "MTP1346R",
@@ -248,7 +270,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) & Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1346r/"
   },
   {
     "mt": "MTL1346L",
@@ -257,7 +280,8 @@
     "desc": "Front Axle, LH, TRW steering",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1346l/"
   },
   {
     "mt": "MTL1346R",
@@ -266,7 +290,8 @@
     "desc": "Front Axle, RH, TRW steering",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1346r/"
   },
   {
     "mt": "MTL1345L",
@@ -275,7 +300,8 @@
     "desc": "Front Axle, LH, ZF steering",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1345l/"
   },
   {
     "mt": "MTL1345R",
@@ -284,7 +310,8 @@
     "desc": "Front Axle, RH, ZF steering",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84) Sdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1345r/"
   },
   {
     "mt": "MTP1345L",
@@ -293,7 +320,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1345l/"
   },
   {
     "mt": "MTP1345R",
@@ -302,7 +330,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1345r/"
   },
   {
     "mt": "MTL1347L",
@@ -311,7 +340,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1347l/"
   },
   {
     "mt": "MTL1347R",
@@ -320,7 +350,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 3 (E90, E91, E92, E93) & Xdrive, X1 (E84) & Xdrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1347r/"
   },
   {
     "mt": "MTP1347",
@@ -329,7 +360,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1347/"
   },
   {
     "mt": "MTZ1345",
@@ -338,7 +370,8 @@
     "desc": "Rear Axle, Lower rearward L/R",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93), X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1345/"
   },
   {
     "mt": "MTZ1346",
@@ -347,7 +380,8 @@
     "desc": "Rear Axle, Upper rearward L/R",
     "app": "BMW 1 (E81, E82, E87, E88), 3 (E90, E91, E92, E93)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1346/"
   },
   {
     "mt": "MTZ1340",
@@ -356,7 +390,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "BMW 1 (E81, E82, E87, E88) 04-09, 3 (E90, E91, E92, E93) 05-09",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1340/"
   },
   {
     "mt": "MTZ1347L",
@@ -365,7 +400,8 @@
     "desc": "Rear Axle, Upper forward LH",
     "app": "BMW 1 (E81, E82, E87, E88) 09-12, 3 (E90, E91, E92, E93) 09-11, X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1347l/"
   },
   {
     "mt": "MTZ1347R",
@@ -374,7 +410,8 @@
     "desc": "Rear Axle, Upper forward RH",
     "app": "BMW 1 (E81, E82, E87, E88) 09-12, 3 (E90, E91, E92, E93) 09-11, X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1347r/"
   },
   {
     "mt": "MTZ1341",
@@ -383,7 +420,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "BMW X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1341/"
   },
   {
     "mt": "MTK1375L",
@@ -396,7 +434,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126852991-mtk1375l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 1 (F20,F21), 2 (F22,F23), 3 (F30,F31), 4 (F32,F33) — OE 31126852991 | MTK1375L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1375l/"
   },
   {
     "mt": "MTK1375R",
@@ -405,7 +444,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1375r/"
   },
   {
     "mt": "MTK1376L",
@@ -418,7 +458,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126855741-mtk1376l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 1 (F20,F21), 2 (F22,F23), 3 (F30,F31), 4 (F32,F33) — OE 31126855741 | MTK1376L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1376l/"
   },
   {
     "mt": "MTK1376R",
@@ -431,7 +472,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126855742-mtk1376r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 1 (F20,F21), 2 (F22,F23), 3 (F30,F31), 4 (F32,F33) — OE 31126855742 | MTK1376R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1376r/"
   },
   {
     "mt": "MTK1376-10",
@@ -440,7 +482,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1376-10/"
   },
   {
     "mt": "MTK1377L",
@@ -453,7 +496,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126854727-mtk1377l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 1 (F20,F21) &xDrive, 2 (F22,F23) &xDrive, 3 (F30,F31,F34) &xDrive, 4 (F32,F33) &xDrive — OE 31126854727 | MTK1377L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1377l/"
   },
   {
     "mt": "MTK1377R",
@@ -466,7 +510,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126854728-mtk1377r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 1 (F20,F21) &xDrive, 2 (F22,F23) &xDrive, 3 (F30,F31,F34) &xDrive, 4 (F32,F33) &xDrive — OE 31126854728 | MTK1377R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1377r/"
   },
   {
     "mt": "MTK1378L",
@@ -479,7 +524,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126854723-mtk1378l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 1 (F20,F21) &xDrive, 2 (F22,F23) &xDrive, 3 (F30,F31) &xDrive, 4 (F32,F33) &xDrive — OE 31126854723 | MTK1378L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1378l/"
   },
   {
     "mt": "MTK1378R",
@@ -492,7 +538,8 @@
     "img": "/assets/images/skus/bmw/bmw-1-f20-f21-control-arm-31126854724-mtk1378r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 1 (F20,F21) &xDrive, 2 (F22,F23) &xDrive, 3 (F30,F31) &xDrive, 4 (F32,F33) &xDrive — OE 31126854724 | MTK1378R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1378r/"
   },
   {
     "mt": "MTK1378-10 / MTK1455-10",
@@ -501,7 +548,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 1 (F20, F21) & xDrive, 2 (F22, F23) & xDrive, 3 (F30, F31, F34) & xDrive, 4 (F32, F33) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1378-10-mtk1455-10/"
   },
   {
     "mt": "MTK1455L",
@@ -510,7 +558,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 3 GT (F34) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1455l/"
   },
   {
     "mt": "MTK1455R",
@@ -519,7 +568,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 3 GT (F34) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1455r/"
   },
   {
     "mt": "MTP1375",
@@ -528,7 +578,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1375/"
   },
   {
     "mt": "MTP1375R",
@@ -537,7 +588,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 1 (F20, F21) & xDrive, 2 (F22, F23) & xDrive, 3 (F30, F31) & xDrive, 4 (F32, F33) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1375r/"
   },
   {
     "mt": "MTL1375L",
@@ -546,7 +598,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1375l/"
   },
   {
     "mt": "MTL1375R",
@@ -555,7 +608,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1375r/"
   },
   {
     "mt": "MTP1340L",
@@ -564,7 +618,8 @@
     "desc": "Rear Axle, LH",
     "app": "BMW 1 (F20, F21), 3 (F30, F31) (G20, G21), 4 (F32, F33), X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1340l/"
   },
   {
     "mt": "MTP1340R",
@@ -573,7 +628,8 @@
     "desc": "Rear Axle, RH",
     "app": "BMW 1 (F20, F21), 3 (F30, F31) (G20, G21), 4 (F32, F33), X1 (E84)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1340r/"
   },
   {
     "mt": "MTZ1375",
@@ -582,7 +638,8 @@
     "desc": "Rear Axle, Center L/R",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1375/"
   },
   {
     "mt": "MTZ1376L",
@@ -591,7 +648,8 @@
     "desc": "Rear Axle, Upper forward LH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1376l/"
   },
   {
     "mt": "MTZ1376R",
@@ -600,7 +658,8 @@
     "desc": "Rear Axle, Upper forward RH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1376r/"
   },
   {
     "mt": "MTZ1377L",
@@ -609,7 +668,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1377l/"
   },
   {
     "mt": "MTZ1377R",
@@ -618,7 +678,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1377r/"
   },
   {
     "mt": "MTZ1378",
@@ -627,7 +688,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1378/"
   },
   {
     "mt": "MTZ1379",
@@ -636,7 +698,8 @@
     "desc": "Rear Axle, Lower rearward L/R",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1379/"
   },
   {
     "mt": "MTK1439L",
@@ -645,7 +708,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 3 (G20, G21, G28) 18-21",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1439l/"
   },
   {
     "mt": "MTK1439R",
@@ -654,7 +718,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 3 (G20, G21, G28) 18-21",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1439r/"
   },
   {
     "mt": "MTK1435L",
@@ -663,7 +728,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 3 (G20, G21, G28) 18-21, 3 (G20, G21, G28) & xDrive 18-21",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1435l/"
   },
   {
     "mt": "MTK1435R",
@@ -672,7 +738,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 3 (G20, G21, G28) 18-21, 3 (G20, G21, G28) & xDrive 18-21",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1435r/"
   },
   {
     "mt": "MTK1435-10 / MTK1438-10",
@@ -681,7 +748,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 3 (G20, G21, G28) 18-21, 3 (G20, G21, G28) & xDrive 18-21",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1435-10-mtk1438-10/"
   },
   {
     "mt": "MTK1436L",
@@ -690,7 +758,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 3 (G20, G21, G28) 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1436l/"
   },
   {
     "mt": "MTK1436R",
@@ -699,7 +768,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 3 (G20, G21, G28) 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1436r/"
   },
   {
     "mt": "MTK1436-10 / MTK1437-10 / MTK1439-10",
@@ -708,7 +778,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 3 (G20, G21, G28)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1436-10-mtk1437-10-mtk1439-10/"
   },
   {
     "mt": "MTK1438L",
@@ -717,7 +788,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 3 (G20, G21, G28) 21-, 3 (G20, G21, G28) & xDrive 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1438l/"
   },
   {
     "mt": "MTK1438R",
@@ -726,7 +798,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 3 (G20, G21, G28) 21-, 3 (G20, G21, G28) & xDrive 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1438r/"
   },
   {
     "mt": "MTK1437L",
@@ -735,7 +808,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 3 (G20, G21, G28) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1437l/"
   },
   {
     "mt": "MTK1437R",
@@ -744,7 +818,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 3 (G20, G21, G28) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1437r/"
   },
   {
     "mt": "MTP1435L",
@@ -753,7 +828,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 3 (G20, G21)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1435l/"
   },
   {
     "mt": "MTP1435R",
@@ -762,7 +838,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 3 (G20, G21)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1435r/"
   },
   {
     "mt": "MTL1435L",
@@ -771,7 +848,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 3 (G20, G21)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1435l/"
   },
   {
     "mt": "MTL1435R",
@@ -780,7 +858,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 3 (G20, G21)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1435r/"
   },
   {
     "mt": "MTK1460L",
@@ -789,7 +868,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW G80 M3 Competition Coupe 21-, G82 M4 Competition Coupe 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1460l/"
   },
   {
     "mt": "MTK1460R",
@@ -798,7 +878,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW G80 M3 Competition Coupe 21-, G82 M4 Competition Coupe 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1460r/"
   },
   {
     "mt": "MTK1461L",
@@ -807,7 +888,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW G80 M3 Competition Coupe 21-, G82 M4 Competition Coupe 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1461l/"
   },
   {
     "mt": "MTK1461R",
@@ -816,7 +898,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW G80 M3 Competition Coupe 21-, G82 M4 Competition Coupe 21-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1461r/"
   },
   {
     "mt": "MTK1465L",
@@ -825,7 +908,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 2 F87 M2, 3 F80 M3, 4 F82/F83 M4",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1465l/"
   },
   {
     "mt": "MTK1465R",
@@ -834,7 +918,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 2 F87 M2, 3 F80 M3, 4 F82/F83 M4",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1465r/"
   },
   {
     "mt": "MTK1466L",
@@ -843,7 +928,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 2 F87 M2, 3 F80 M3, 4 F82/F83 M4",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1466l/"
   },
   {
     "mt": "MTK1466R",
@@ -852,7 +938,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 2 F87 M2, 3 F80 M3, 4 F82/F83 M4",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1466r/"
   },
   {
     "mt": "MTK1305L",
@@ -865,7 +952,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e39-523i-control-arm-31121141717-mtk1305l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 5 (E39) &523i/528i — OE 31121141717 | MTK1305L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1305l/"
   },
   {
     "mt": "MTK1305R",
@@ -878,7 +966,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e39-523i-control-arm-31121141718-mtk1305r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 5 (E39) &523i/528i — OE 31121141718 | MTK1305R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1305r/"
   },
   {
     "mt": "MTK1305-10",
@@ -887,7 +976,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1305-10/"
   },
   {
     "mt": "MTK1306L",
@@ -900,7 +990,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e39-523i-control-arm-31121094233-mtk1306l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 5 (E39) &523i/528i — OE 31121094233 | MTK1306L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1306l/"
   },
   {
     "mt": "MTK1306R",
@@ -913,7 +1004,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e39-523i-control-arm-31121094234-mtk1306r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 5 (E39) &523i/528i — OE 31121094234 | MTK1306R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1306r/"
   },
   {
     "mt": "MTP1305L",
@@ -922,7 +1014,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1305l/"
   },
   {
     "mt": "MTP1305R",
@@ -931,7 +1024,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1305r/"
   },
   {
     "mt": "MTL1305L",
@@ -940,7 +1034,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1305l/"
   },
   {
     "mt": "MTL1305R",
@@ -949,7 +1044,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1305r/"
   },
   {
     "mt": "MTP1306",
@@ -958,7 +1054,8 @@
     "desc": "Front Axle L/R",
     "app": "BMW 5 (E39) & 535i/540i/M5",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1306/"
   },
   {
     "mt": "MTP1307",
@@ -967,7 +1064,8 @@
     "desc": "Rear Axle, L/R, Steel",
     "app": "BMW 5 (E39)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1307/"
   },
   {
     "mt": "MTP1308",
@@ -976,7 +1074,8 @@
     "desc": "Rear Axle, L/R, Aluminum",
     "app": "BMW 5 (E39) & 523i/528i",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1308/"
   },
   {
     "mt": "MTP1309",
@@ -985,7 +1084,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (E39) (E60, E61), 6 (E63, E64), 7 (E38) (E65, E66, E67), X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1309/"
   },
   {
     "mt": "MTZ1301",
@@ -994,7 +1094,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "BMW 5 (E39) 95-01, 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1301/"
   },
   {
     "mt": "MTZ1324",
@@ -1003,7 +1104,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "BMW 5 (E39) (E60, E61), 6 (E63, E64), 7 (E65, E66, E67) 01-06",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1324/"
   },
   {
     "mt": "MTZ1305L",
@@ -1012,7 +1114,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "BMW 5 (E39)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1305l/"
   },
   {
     "mt": "MTZ1305R",
@@ -1021,7 +1124,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "BMW 5 (E39)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1305r/"
   },
   {
     "mt": "MTK1320L",
@@ -1054,7 +1158,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/bmw/mtk1320l/"
   },
   {
     "mt": "MTK1320R",
@@ -1067,7 +1172,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e60-e61-control-arm-31126760182-mtk1320r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 5 (E60,E61) — OE 31126760182 | MTK1320R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1320r/"
   },
   {
     "mt": "MTK1321L",
@@ -1080,7 +1186,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e60-e61-control-arm-31126774825-mtk1321l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 5 (E60,E61) — OE 31126774825 | MTK1321L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1321l/"
   },
   {
     "mt": "MTK1321R",
@@ -1093,7 +1200,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-e60-e61-control-arm-31126774826-mtk1321r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 5 (E60,E61) — OE 31126774826 | MTK1321R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1321r/"
   },
   {
     "mt": "MTK1321-10",
@@ -1102,7 +1210,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW 5 (E60, E61)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1321-10/"
   },
   {
     "mt": "MTK1322L",
@@ -1111,7 +1220,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 5 (E60, E61) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1322l/"
   },
   {
     "mt": "MTK1322R",
@@ -1120,7 +1230,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 5 (E60, E61) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1322r/"
   },
   {
     "mt": "MTK1322-10",
@@ -1129,7 +1240,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 5 (E60, E61) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1322-10/"
   },
   {
     "mt": "MTK1323L",
@@ -1138,7 +1250,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (E60, E61) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1323l/"
   },
   {
     "mt": "MTK1323R",
@@ -1147,7 +1260,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (E60, E61) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1323r/"
   },
   {
     "mt": "MTP1320L",
@@ -1156,7 +1270,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 5 (E60, E61)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1320l/"
   },
   {
     "mt": "MTP1320R",
@@ -1165,7 +1280,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 5 (E60, E61)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1320r/"
   },
   {
     "mt": "MTL1320",
@@ -1174,7 +1290,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 5 (E60, E61)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1320/"
   },
   {
     "mt": "MTP1321",
@@ -1183,7 +1300,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (E60, E61), 6 (E63, E64)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1321/"
   },
   {
     "mt": "MTP1322",
@@ -1192,7 +1310,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (E60, E61), 6 (E63, E64) & DYNAMIC DRIVE",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1322/"
   },
   {
     "mt": "MTZ1321L",
@@ -1201,7 +1320,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "BMW 5 (E60, E61) 01-05",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1321l/"
   },
   {
     "mt": "MTZ1321R",
@@ -1210,7 +1330,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "BMW 5 (E60, E61) 01-05",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1321r/"
   },
   {
     "mt": "MTZ1320L",
@@ -1219,7 +1340,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "BMW 5 (E60, E61) 06-10, 6 (E63, E64), 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1320l/"
   },
   {
     "mt": "MTZ1320R",
@@ -1228,7 +1350,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "BMW 5 (E60, E61) 06-10, 6 (E63, E64), 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1320r/"
   },
   {
     "mt": "MTK1302L",
@@ -1237,7 +1360,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1302l/"
   },
   {
     "mt": "MTK1302R",
@@ -1246,7 +1370,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1302r/"
   },
   {
     "mt": "MTK1300L",
@@ -1255,7 +1380,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1300l/"
   },
   {
     "mt": "MTK1300R",
@@ -1264,7 +1390,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1300r/"
   },
   {
     "mt": "MTK1300-10 / MTK1306-10 / MTK1320-10 / MTK1323-10 / MTK1325-10 / MTK1315-10 / MTK1335-10",
@@ -1273,7 +1400,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW E60 E39 E38 E65 E83 E53",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1300-10-mtk1306-10-mtk1320-10-mtk1323-10-mtk1325-10-mtk1315-10-mtk1335-10/"
   },
   {
     "mt": "MTP1300",
@@ -1282,7 +1410,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1300/"
   },
   {
     "mt": "MTP1301",
@@ -1291,7 +1420,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 7 (E38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1301/"
   },
   {
     "mt": "MTK1326L",
@@ -1300,7 +1430,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1326l/"
   },
   {
     "mt": "MTK1326R",
@@ -1309,7 +1440,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1326r/"
   },
   {
     "mt": "MTK1326-10",
@@ -1318,7 +1450,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1326-10/"
   },
   {
     "mt": "MTK1325L",
@@ -1327,7 +1460,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 6 (E63, E64), 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1325l/"
   },
   {
     "mt": "MTK1325R",
@@ -1336,7 +1470,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 6 (E63, E64), 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1325r/"
   },
   {
     "mt": "MTP1325L",
@@ -1345,7 +1480,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1325l/"
   },
   {
     "mt": "MTP1325R",
@@ -1354,7 +1490,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1325r/"
   },
   {
     "mt": "MTP1326",
@@ -1363,7 +1500,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1326/"
   },
   {
     "mt": "MTP1327",
@@ -1372,7 +1510,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1327/"
   },
   {
     "mt": "MTL1325",
@@ -1381,7 +1520,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 7 (E65, E66)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1325/"
   },
   {
     "mt": "MTK1361",
@@ -1394,7 +1534,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f07-f10-control-arm-31126775967-mtk1361.webp",
     "alt": "Forged Control Arm (Front Axle,Upper L/R) for BMW 5 (F07,F10,F11), 6 (F06,F12,F13), 7 (F01,F02,F04) — OE 31126775967 | MTK1361 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1361/"
   },
   {
     "mt": "MTK1361-10",
@@ -1403,7 +1544,8 @@
     "desc": "Front Axle, Upper",
     "app": "BMW 5 (F07, F10, F11), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1361-10/"
   },
   {
     "mt": "MTK1360L",
@@ -1416,7 +1558,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126775971-mtk1360l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 5 (F10,F11), 6 (F06,F12,F13) — OE 31126775971 | MTK1360L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1360l/"
   },
   {
     "mt": "MTK1360R",
@@ -1429,7 +1572,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126775972-mtk1360r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 5 (F10,F11), 6 (F06,F12,F13) — OE 31126775972 | MTK1360R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1360r/"
   },
   {
     "mt": "MTK1360-10",
@@ -1438,7 +1582,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW 5 (F10, F11), 6 (F06, F12, F13)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1360-10/"
   },
   {
     "mt": "MTK1362L",
@@ -1451,7 +1596,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126794203-mtk1362l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW 5 (F10,F11), 6 (F06,F12,F13) — OE 31126794203 | MTK1362L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1362l/"
   },
   {
     "mt": "MTK1362R",
@@ -1464,7 +1610,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126794204-mtk1362r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW 5 (F10,F11), 6 (F06,F12,F13) — OE 31126794204 | MTK1362R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1362r/"
   },
   {
     "mt": "MTK1362-14",
@@ -1473,7 +1620,8 @@
     "desc": "Front Axle, Lower rearward, Rear",
     "app": "BMW 5 (F10, F11), 6 (F06, F12, F13)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1362-14/"
   },
   {
     "mt": "MTK1350L",
@@ -1482,7 +1630,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1350l/"
   },
   {
     "mt": "MTK1350R",
@@ -1491,7 +1640,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1350r/"
   },
   {
     "mt": "MTK1350-10",
@@ -1500,7 +1650,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1350-10/"
   },
   {
     "mt": "MTK1351L",
@@ -1509,7 +1660,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1351l/"
   },
   {
     "mt": "MTK1351R",
@@ -1518,7 +1670,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1351r/"
   },
   {
     "mt": "MTK1351-12 / MTK1362-12 / MTK1357-12 / MTK1380-12 / MTK1392-12 / MTK1363-12 / MTK1383-12 / MTK1393-12",
@@ -1527,7 +1680,8 @@
     "desc": "Front Axle, Lower rearward, Inner",
     "app": "BMW 5 (F07) (F10, F11), 5 SERIES (G30, G31), 6 (F06, F12, F13) (G32), 7 (F01, F02, F04) (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1351-12-mtk1362-12-mtk1357-12-mtk1380-12-mtk1392-12-mtk1363-12-mtk1383-12-mtk1393-12/"
   },
   {
     "mt": "MTK1351-14",
@@ -1536,7 +1690,8 @@
     "desc": "Front Axle, Lower rearward, Rear",
     "app": "BMW 5 (F07), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1351-14/"
   },
   {
     "mt": "MTK1364L",
@@ -1549,7 +1704,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126777733-mtk1364l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW 5 (F10,F11) &xDrive, 6 (F06,F12,F13) &xDrive — OE 31126777733 | MTK1364L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1364l/"
   },
   {
     "mt": "MTK1364R",
@@ -1562,7 +1718,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-f11-control-arm-31126777734-mtk1364r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW 5 (F10,F11) &xDrive, 6 (F06,F12,F13) &xDrive — OE 31126777734 | MTK1364R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1364r/"
   },
   {
     "mt": "MTK1363L",
@@ -1571,7 +1728,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (F10, F11) & xDrive, 6 (F06, F12, F13) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1363l/"
   },
   {
     "mt": "MTK1363R",
@@ -1580,7 +1738,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (F10, F11) & xDrive, 6 (F06, F12, F13) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1363r/"
   },
   {
     "mt": "MTK1357L",
@@ -1589,7 +1748,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1357l/"
   },
   {
     "mt": "MTK1357R",
@@ -1598,7 +1758,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1357r/"
   },
   {
     "mt": "MTK1357-14 / MTK1365-14 / MTK1363-14",
@@ -1607,7 +1768,8 @@
     "desc": "Front Axle, Lower rearward, Rear",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive, X5 (F15, F85), X6 (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1357-14-mtk1365-14-mtk1363-14/"
   },
   {
     "mt": "MTQ1360",
@@ -1616,7 +1778,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "BMW 5 (F07, F10, F11) & xDrive, 6 (F06, F12, F13) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1360/"
   },
   {
     "mt": "MTK1356L",
@@ -1625,7 +1788,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1356l/"
   },
   {
     "mt": "MTK1356R",
@@ -1634,7 +1798,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1356r/"
   },
   {
     "mt": "MTK1356-10 / MTK1364-10",
@@ -1643,7 +1808,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 5 (F07) & xDrive, 7 (F01, F02, F04) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1356-10-mtk1364-10/"
   },
   {
     "mt": "MTP1360",
@@ -1652,7 +1818,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 5 (F07, F10, F11), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1360/"
   },
   {
     "mt": "MTL1360L",
@@ -1661,7 +1828,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 5 (F07, F10, F11), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1360l/"
   },
   {
     "mt": "MTL1360R",
@@ -1670,7 +1838,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 5 (F07, F10, F11), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1360r/"
   },
   {
     "mt": "MTP1361",
@@ -1679,7 +1848,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (F10), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1361/"
   },
   {
     "mt": "MTP1350",
@@ -1688,7 +1858,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (F10) & DYNAMIC DRIVE, 6 (F06, F12, F13) & DYNAMIC DRIVE, 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1350/"
   },
   {
     "mt": "MTZ1350L",
@@ -1701,7 +1872,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-6-control-arm-33324069283-mtz1350l.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper forward LH) for BMW 5 (F10), 6 (F06,F12,F13), 7 (F01,F02,F04) — OE 33324069283 | MTZ1350L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1350l/"
   },
   {
     "mt": "MTZ1350R",
@@ -1714,7 +1886,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-6-control-arm-33324069284-mtz1350r.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper forward RH) for BMW 5 (F10), 6 (F06,F12,F13), 7 (F01,F02,F04) — OE 33324069284 | MTZ1350R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1350r/"
   },
   {
     "mt": "MTZ1351L",
@@ -1727,7 +1900,8 @@
     "img": "/assets/images/skus/bmw/bmw-7-f01-f02-control-arm-33326782131-mtz1351l.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper forward LH) for BMW 7 (F01,F02,F04) — OE 33326782131 | MTZ1351L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1351l/"
   },
   {
     "mt": "MTZ1351R",
@@ -1740,7 +1914,8 @@
     "img": "/assets/images/skus/bmw/bmw-7-f01-f02-control-arm-33326782132-mtz1351r.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper forward RH) for BMW 7 (F01,F02,F04) — OE 33326782132 | MTZ1351R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1351r/"
   },
   {
     "mt": "MTZ1352",
@@ -1753,7 +1928,8 @@
     "img": "/assets/images/skus/bmw/bmw-5-f10-6-control-arm-33326775902-mtz1352.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper rearward L/R) for BMW 5 (F10), 6 (F06,F12,F13), 7 (F01,F02,F04) — OE 33326775902 | MTZ1352 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1352/"
   },
   {
     "mt": "MTP1351",
@@ -1762,7 +1938,8 @@
     "desc": "Rear Axle, forward L/R",
     "app": "BMW 5 (F07, F10, F11), 6 (F06, F12, F13), 7 (F01, F02, F04)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1351/"
   },
   {
     "mt": "MTK1382",
@@ -1771,7 +1948,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "BMW 5 (G30, G31, G38), 6 (G32) & STANDARD SUSP",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1382/"
   },
   {
     "mt": "MTK1382-10 / MTK1390-10 / MTK1442-10",
@@ -1780,7 +1958,8 @@
     "desc": "Front Axle, Upper",
     "app": "BMW 5 (G30, G31, G38), 6 (G32) & STANDARD SUSP, 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1382-10-mtk1390-10-mtk1442-10/"
   },
   {
     "mt": "MTK1380L",
@@ -1789,7 +1968,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (G30, G31, G38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1380l/"
   },
   {
     "mt": "MTK1380R",
@@ -1798,7 +1978,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (G30, G31, G38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1380r/"
   },
   {
     "mt": "MTK1380-14 / MTK1383-14 / MTK1392-14",
@@ -1807,7 +1988,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 5 (G30, G31, G38), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1380-14-mtk1383-14-mtk1392-14/"
   },
   {
     "mt": "MTK1381L",
@@ -1816,7 +1998,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 5 (G30, G31, G38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1381l/"
   },
   {
     "mt": "MTK1381R",
@@ -1825,7 +2008,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 5 (G30, G31, G38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1381r/"
   },
   {
     "mt": "MTK1381-10 / MTK1384-10",
@@ -1834,7 +2018,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 5 (G30, G31, G38)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1381-10-mtk1384-10/"
   },
   {
     "mt": "MTK1384L",
@@ -1843,7 +2028,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 5 (G30, G31) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1384l/"
   },
   {
     "mt": "MTK1384R",
@@ -1852,7 +2038,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 5 (G30, G31) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1384r/"
   },
   {
     "mt": "MTK1383L",
@@ -1861,7 +2048,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 5 (G30, G31) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1383l/"
   },
   {
     "mt": "MTK1383R",
@@ -1870,7 +2058,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 5 (G30, G31) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1383r/"
   },
   {
     "mt": "MTQ1415",
@@ -1879,7 +2068,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "BMW 5 (G30, G31) & xDrive, 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1415/"
   },
   {
     "mt": "MTK1390",
@@ -1888,7 +2078,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "BMW 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1390/"
   },
   {
     "mt": "MTK1391L",
@@ -1897,7 +2088,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1391l/"
   },
   {
     "mt": "MTK1391R",
@@ -1906,7 +2098,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1391r/"
   },
   {
     "mt": "MTK1391-10 / MTK1394-10",
@@ -1915,7 +2108,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1391-10-mtk1394-10/"
   },
   {
     "mt": "MTK1392L",
@@ -1924,7 +2118,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1392l/"
   },
   {
     "mt": "MTK1392R",
@@ -1933,7 +2128,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1392r/"
   },
   {
     "mt": "MTK1394L",
@@ -1942,7 +2138,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1394l/"
   },
   {
     "mt": "MTK1394R",
@@ -1951,7 +2148,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1394r/"
   },
   {
     "mt": "MTK1393L",
@@ -1960,7 +2158,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1393l/"
   },
   {
     "mt": "MTK1393R",
@@ -1969,7 +2168,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1393r/"
   },
   {
     "mt": "MTK1393-14",
@@ -1978,7 +2178,8 @@
     "desc": "Front Axle, Lower rearward rear",
     "app": "BMW 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1393-14/"
   },
   {
     "mt": "MTP1416",
@@ -1987,7 +2188,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 5 (G30, G31), 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1416/"
   },
   {
     "mt": "MTP1415",
@@ -1996,7 +2198,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW 5 (G30, G31) & xDrive, 6 (G32) & xDrive, 7 (G11, G12) & xDrive",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1415/"
   },
   {
     "mt": "MTL1415L",
@@ -2005,7 +2208,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW 5 (G30, G31), 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1415l/"
   },
   {
     "mt": "MTL1415R",
@@ -2014,7 +2218,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW 5 (G30, G31), 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1415r/"
   },
   {
     "mt": "MTZ1415",
@@ -2023,7 +2228,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW 5 (G30, G31), 6 (G32), 7 (G11, G12)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1415/"
   },
   {
     "mt": "MTK1445AL",
@@ -2036,7 +2242,8 @@
     "img": "/assets/images/skus/bmw/bmw-f40-f45-f48-control-arm-31126871301-mtk1445al.webp",
     "alt": "Forged Control Arm (Front Axle,Lower LH) for BMW F40 F45 F48 F39, MINI F60 F54 — OE 31126871301 | MTK1445AL | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1445al/"
   },
   {
     "mt": "MTK1445AR",
@@ -2049,7 +2256,8 @@
     "img": "/assets/images/skus/bmw/bmw-f40-f45-f48-control-arm-31126871302-mtk1445ar.webp",
     "alt": "Forged Control Arm (Front Axle,Lower RH) for BMW F40 F45 F48 F39, MINI F60 F54 — OE 31126871302 | MTK1445AR | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1445ar/"
   },
   {
     "mt": "MTK1445-12",
@@ -2058,7 +2266,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW F40 F45 F48 F39, MINI F60 F54",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1445-12/"
   },
   {
     "mt": "MTK1445-14L",
@@ -2067,7 +2276,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "BMW F40 F45 F48 F39, MINI F60 F54 F55 F56",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1445-14l/"
   },
   {
     "mt": "MTK1445-14R",
@@ -2076,7 +2286,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "BMW F40 F45 F48 F39, MINI F60 F54 F55 F56",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1445-14r/"
   },
   {
     "mt": "MTK1450AL",
@@ -2085,7 +2296,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "MINI COOPER (F55, F56)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1450al/"
   },
   {
     "mt": "MTK1450AR",
@@ -2094,7 +2306,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "MINI COOPER (F55, F56)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1450ar/"
   },
   {
     "mt": "MTP1391",
@@ -2103,7 +2316,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW F40 F45 F48 F39",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1391/"
   },
   {
     "mt": "MTL1390L",
@@ -2112,7 +2326,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW F40 F45 F48 F39",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1390l/"
   },
   {
     "mt": "MTL1390R",
@@ -2121,7 +2336,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW F40 F45 F48 F39",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1390r/"
   },
   {
     "mt": "MTZ1390",
@@ -2130,7 +2346,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW F40 F45 F48 F39",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1390/"
   },
   {
     "mt": "MTK1335L",
@@ -2143,7 +2360,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-e83-control-arm-31103451881-mtk1335l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW X3 (E83) — OE 31103451881 | MTK1335L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1335l/"
   },
   {
     "mt": "MTK1335R",
@@ -2156,7 +2374,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-e83-control-arm-31103451882-mtk1335r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW X3 (E83) — OE 31103451882 | MTK1335R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1335r/"
   },
   {
     "mt": "MTK1336L",
@@ -2169,7 +2388,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-e83-control-arm-31103412137-mtk1336l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW X3 (E83) — OE 31103412137 | MTK1336L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1336l/"
   },
   {
     "mt": "MTK1336R",
@@ -2182,7 +2402,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-e83-control-arm-31103412138-mtk1336r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW X3 (E83) — OE 31103412138 | MTK1336R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1336r/"
   },
   {
     "mt": "MTQ1335",
@@ -2191,7 +2412,8 @@
     "desc": "Front Axle, Lower L/R, Cone Size Φ17.7",
     "app": "BMW X3 (E83) 04-06",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1335/"
   },
   {
     "mt": "MTP1335L",
@@ -2200,7 +2422,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X3 (E83)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1335l/"
   },
   {
     "mt": "MTP1335R",
@@ -2209,7 +2432,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X3 (E83)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1335r/"
   },
   {
     "mt": "MTL1335",
@@ -2218,7 +2442,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW X3 (E83)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1335/"
   },
   {
     "mt": "MTP1336",
@@ -2227,7 +2452,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW X3 (E83)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1336/"
   },
   {
     "mt": "MTK1370L",
@@ -2240,7 +2466,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-f25-x4-control-arm-31126787669-mtk1370l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW X3 (F25), X4 (F26) — OE 31126787669 | MTK1370L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1370l/"
   },
   {
     "mt": "MTK1370R",
@@ -2253,7 +2480,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-f25-x4-control-arm-31126787670-mtk1370r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW X3 (F25), X4 (F26) — OE 31126787670 | MTK1370R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1370r/"
   },
   {
     "mt": "MTK1370-10 / MTK1375-10 / MTK1377-10",
@@ -2262,7 +2490,8 @@
     "desc": "Front Axle, Lower rearward",
     "app": "BMW 1 (F20, F21), 2 (F22, F23), 3 (F30, F31), 4 (F32, F33), X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1370-10-mtk1375-10-mtk1377-10/"
   },
   {
     "mt": "MTK1371L",
@@ -2271,7 +2500,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1371l/"
   },
   {
     "mt": "MTK1371R",
@@ -2284,7 +2514,8 @@
     "img": "/assets/images/skus/bmw/bmw-x3-f25-x4-control-arm-31106787674-mtk1371r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW X3 (F25), X4 (F26) — OE 31106787674 | MTK1371R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1371r/"
   },
   {
     "mt": "MTK1371-10",
@@ -2293,7 +2524,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1371-10/"
   },
   {
     "mt": "MTQ1370",
@@ -2302,7 +2534,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1370/"
   },
   {
     "mt": "MTP1370L",
@@ -2311,7 +2544,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1370l/"
   },
   {
     "mt": "MTP1370R",
@@ -2320,7 +2554,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1370r/"
   },
   {
     "mt": "MTL1370",
@@ -2329,7 +2564,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1370/"
   },
   {
     "mt": "MTP1371",
@@ -2338,7 +2574,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW X3 (F25), X4 (F26)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1371/"
   },
   {
     "mt": "MTK1430L",
@@ -2347,7 +2584,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW X3 (G01, G08), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1430l/"
   },
   {
     "mt": "MTK1430R",
@@ -2356,7 +2594,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW X3 (G01, G08), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1430r/"
   },
   {
     "mt": "MTK1431L",
@@ -2365,7 +2604,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW X3 (G01, G08), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1431l/"
   },
   {
     "mt": "MTK1431R",
@@ -2374,7 +2614,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW X3 (G01, G08), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1431r/"
   },
   {
     "mt": "MTK1431-10",
@@ -2383,7 +2624,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW X3 (G01, G08), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1431-10/"
   },
   {
     "mt": "MTP1430L",
@@ -2392,7 +2634,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X3 (G01), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1430l/"
   },
   {
     "mt": "MTP1430R",
@@ -2401,7 +2644,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X3 (G01), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1430r/"
   },
   {
     "mt": "MTL1430L",
@@ -2410,7 +2654,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW, X3 (G01), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1430l/"
   },
   {
     "mt": "MTL1430R",
@@ -2419,7 +2664,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X3 (G01), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1430r/"
   },
   {
     "mt": "MTP1431",
@@ -2428,7 +2674,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW X3 (G01), X4 (G02)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1431/"
   },
   {
     "mt": "MTK1315L",
@@ -2441,7 +2688,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e53-control-arm-31126760275-mtk1315l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW X5 (E53) — OE 31126760275 | MTK1315L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1315l/"
   },
   {
     "mt": "MTK1315R",
@@ -2454,7 +2702,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e53-control-arm-31126760276-mtk1315r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW X5 (E53) — OE 31126760276 | MTK1315R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1315r/"
   },
   {
     "mt": "MTK1316L",
@@ -2467,7 +2716,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e53-control-arm-31126769717-mtk1316l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW X5 (E53) — OE 31126769717 | MTK1316L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1316l/"
   },
   {
     "mt": "MTK1316R",
@@ -2480,7 +2730,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e53-control-arm-31126769718-mtk1316r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW X5 (E53) — OE 31126769718 | MTK1316R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1316r/"
   },
   {
     "mt": "MTK1316-10 / MTK1336-10",
@@ -2489,7 +2740,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW X3 (E83), X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1316-10-mtk1336-10/"
   },
   {
     "mt": "MTQ1315",
@@ -2498,7 +2750,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtq1315/"
   },
   {
     "mt": "MTP1316L",
@@ -2507,7 +2760,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1316l/"
   },
   {
     "mt": "MTP1316R",
@@ -2516,7 +2770,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1316r/"
   },
   {
     "mt": "MTL1316",
@@ -2525,7 +2780,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW X5 (E53) 03-07",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1316/"
   },
   {
     "mt": "MTL1315",
@@ -2534,7 +2790,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW X5 (E53) 00-03",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1315/"
   },
   {
     "mt": "MTP1315",
@@ -2543,7 +2800,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1315/"
   },
   {
     "mt": "MTZ1315L",
@@ -2552,7 +2810,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1315l/"
   },
   {
     "mt": "MTZ1315R",
@@ -2561,7 +2820,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "BMW X5 (E53)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1315r/"
   },
   {
     "mt": "MTZ1316",
@@ -2574,7 +2834,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e53-control-arm-33326770742-mtz1316.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper forward L/R) for BMW X5 (E53) — OE 33326770742 | MTZ1316 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1316/"
   },
   {
     "mt": "MTK1330L",
@@ -2587,7 +2848,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-f15-control-arm-31126863785-mtk1330l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper LH) for BMW X5 (E70)(F15,F85), X6 (E71,E72)(F16,F86) — OE 31126863785 | MTK1330L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1330l/"
   },
   {
     "mt": "MTK1330R",
@@ -2600,7 +2862,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-f15-control-arm-31126863786-mtk1330r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper RH) for BMW X5 (E70)(F15,F85), X6 (E71,E72)(F16,F86) — OE 31126863786 | MTK1330R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1330r/"
   },
   {
     "mt": "MTK1330-10",
@@ -2609,7 +2872,8 @@
     "desc": "Front Axle, Upper",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1330-10/"
   },
   {
     "mt": "MTK1365L",
@@ -2622,7 +2886,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-f15-f85-control-arm-31126864821-mtk1365l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW X5 (F15,F85), X6 (F16,F86) — OE 31126864821 | MTK1365L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1365l/"
   },
   {
     "mt": "MTK1365R",
@@ -2635,7 +2900,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-f15-f85-control-arm-31126864822-mtk1365r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW X5 (F15,F85), X6 (F16,F86) — OE 31126864822 | MTK1365R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1365r/"
   },
   {
     "mt": "MTK1366L",
@@ -2648,7 +2914,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-f15-f85-control-arm-31126851691-mtk1366l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW X5 (F15,F85), X6 (F16,F86) — OE 31126851691 | MTK1366L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1366l/"
   },
   {
     "mt": "MTK1366R",
@@ -2661,7 +2928,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-f15-f85-control-arm-31126851692-mtk1366r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW X5 (F15,F85), X6 (F16,F86) — OE 31126851692 | MTK1366R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1366r/"
   },
   {
     "mt": "MTK1366-10",
@@ -2670,7 +2938,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW X5 (F15, F85), X6 (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1366-10/"
   },
   {
     "mt": "MTK1332L",
@@ -2683,7 +2952,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-31126771893-mtk1332l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward LH) for BMW X5 (E70), X6 (E71,E72) — OE 31126771893 | MTK1332L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1332l/"
   },
   {
     "mt": "MTK1332R",
@@ -2696,7 +2966,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-31126771894-mtk1332r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower rearward RH) for BMW X5 (E70), X6 (E71,E72) — OE 31126771894 | MTK1332R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1332r/"
   },
   {
     "mt": "MTK1332-12 / MTK1365-12 / MTK1441-12",
@@ -2705,7 +2976,8 @@
     "desc": "Front Axle, Lower rearward, Inner",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1332-12-mtk1365-12-mtk1441-12/"
   },
   {
     "mt": "MTK1332-14",
@@ -2714,7 +2986,8 @@
     "desc": "Front Axle, Lower rearward, Rear",
     "app": "BMW X5 (E70), X6 (E71, E72)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1332-14/"
   },
   {
     "mt": "MTK1331L",
@@ -2727,7 +3000,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-31126773949-mtk1331l.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward LH) for BMW X5 (E70), X6 (E71,E72) — OE 31126773949 | MTK1331L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1331l/"
   },
   {
     "mt": "MTK1331R",
@@ -2740,7 +3014,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-31126773950-mtk1331r.webp",
     "alt": "Forged Control Arm (Front Axle,Lower forward RH) for BMW X5 (E70), X6 (E71,E72) — OE 31126773950 | MTK1331R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtk1331r/"
   },
   {
     "mt": "MTK1331-10",
@@ -2749,7 +3024,8 @@
     "desc": "Front Axle, Lower forward",
     "app": "BMW X5 (E70), X6 (E71, E72)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1331-10/"
   },
   {
     "mt": "MTP1330L",
@@ -2758,7 +3034,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1330l/"
   },
   {
     "mt": "MTP1330R",
@@ -2767,7 +3044,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1330r/"
   },
   {
     "mt": "MTP1331L",
@@ -2776,7 +3054,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1331l/"
   },
   {
     "mt": "MTP1331R",
@@ -2785,7 +3064,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1331r/"
   },
   {
     "mt": "MTL1330",
@@ -2794,7 +3074,8 @@
     "desc": "Front Axle, L/R",
     "app": "BMW X5 (E70), X6 (E71, E72)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1330/"
   },
   {
     "mt": "MTL1365L",
@@ -2803,7 +3084,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (F15, F85), X6 (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1365l/"
   },
   {
     "mt": "MTL1365R",
@@ -2812,7 +3094,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (F15, F85), X6 (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1365r/"
   },
   {
     "mt": "MTP1366",
@@ -2821,7 +3104,8 @@
     "desc": "Rear Axle, L/R",
     "app": "BMW X5 (E70) (F15, F85), X6 (E71, E72) (F16, F86)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1366/"
   },
   {
     "mt": "MTZ1366L",
@@ -2834,7 +3118,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-33326770969-mtz1366l.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper rearward LH) for BMW X5 (E70), X6 (E71,E72) — OE 33326770969 | MTZ1366L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1366l/"
   },
   {
     "mt": "MTZ1366R",
@@ -2847,7 +3132,8 @@
     "img": "/assets/images/skus/bmw/bmw-x5-e70-x6-control-arm-33326770970-mtz1366r.webp",
     "alt": "Forged Control Arm (Rear Axle,Upper rearward RH) for BMW X5 (E70), X6 (E71,E72) — OE 33326770970 | MTZ1366R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/bmw/mtz1366r/"
   },
   {
     "mt": "MTZ1365L",
@@ -2856,7 +3142,8 @@
     "desc": "Rear Axle, Upper forward LH",
     "app": "BMW X5 (E70), X6 (E71, E72)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1365l/"
   },
   {
     "mt": "MTZ1365R",
@@ -2865,7 +3152,8 @@
     "desc": "Rear Axle, Upper forward RH",
     "app": "BMW X5 (E70), X6 (E71, E72)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtz1365r/"
   },
   {
     "mt": "MTK1442L",
@@ -2874,7 +3162,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1442l/"
   },
   {
     "mt": "MTK1442R",
@@ -2883,7 +3172,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1442r/"
   },
   {
     "mt": "MTK1440L",
@@ -2892,7 +3182,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1440l/"
   },
   {
     "mt": "MTK1440R",
@@ -2901,7 +3192,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1440r/"
   },
   {
     "mt": "MTK1440-10",
@@ -2910,7 +3202,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1440-10/"
   },
   {
     "mt": "MTK1441L",
@@ -2919,7 +3212,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1441l/"
   },
   {
     "mt": "MTK1441R",
@@ -2928,7 +3222,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1441r/"
   },
   {
     "mt": "MTK1441-14",
@@ -2937,7 +3232,8 @@
     "desc": "Front Axle, Lower",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1441-14/"
   },
   {
     "mt": "MTP1440L",
@@ -2946,7 +3242,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1440l/"
   },
   {
     "mt": "MTP1440R",
@@ -2955,7 +3252,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtp1440r/"
   },
   {
     "mt": "MTL1440L",
@@ -2964,7 +3262,8 @@
     "desc": "Front Axle, LH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1440l/"
   },
   {
     "mt": "MTL1440R",
@@ -2973,7 +3272,8 @@
     "desc": "Front Axle, RH",
     "app": "BMW X5 (G05)",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtl1440r/"
   },
   {
     "mt": "MTK1475",
@@ -2982,7 +3282,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "BMW 760i Xdrive G70 23-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1475/"
   },
   {
     "mt": "MTK1476L",
@@ -2991,7 +3292,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "BMW 760i Xdrive G70 23-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1476l/"
   },
   {
     "mt": "MTK1476R",
@@ -3000,7 +3302,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "BMW 760i Xdrive G70 23-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1476r/"
   },
   {
     "mt": "MTK1477L",
@@ -3009,7 +3312,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "BMW 760i Xdrive G70 23-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1477l/"
   },
   {
     "mt": "MTK1477R",
@@ -3018,6 +3322,7 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "BMW 760i Xdrive G70 23-",
     "brand": "BMW",
-    "slug": "bmw-suspension-parts"
+    "slug": "bmw-suspension-parts",
+    "part_url": "/parts/bmw/mtk1477r/"
   }
 ]
