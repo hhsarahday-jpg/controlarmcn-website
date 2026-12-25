@@ -282,8 +282,8 @@
           const absIdx = start + idx;
           const imgCount = Array.isArray(row.imgs) ? row.imgs.length : row.img ? 1 : 0;
           const photoHtml = row.img
-            ? `<button type="button" class="sku-thumb-btn" data-view-idx="${absIdx}" aria-label="View factory photo for ${esc(row.mt)}">
-                 <img class="sku-thumb-img" src="${esc(row.img)}" alt="${esc(row.alt || row.mt)}" width="74" height="56" decoding="async" />
+            ? `<button type="button" class="sku-thumb-btn" data-view-idx="${absIdx}" aria-label="View factory photo for ${esc(row.mt || row.oe)}">
+                 <img class="sku-thumb-img" src="${esc(row.img)}" alt="${esc(row.alt || row.mt || row.oe)}" width="74" height="56" loading="lazy" decoding="async" />
                  ${imgCount > 1 ? `<span class="sku-angle-badge">+${imgCount - 1}</span>` : ''}
                </button>`
             : `<span class="sku-thumb-empty">Factory<br/>on file</span>`;
@@ -328,6 +328,12 @@
       a.download = `mingtu-${brandName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-catalog.csv`;
       a.click();
       URL.revokeObjectURL(url);
+      if (window.MTTrack) {
+        window.MTTrack('csv_download', {
+          brand: brandName,
+          row_count: filtered.length,
+        });
+      }
     }
 
     tbody.addEventListener('click', (e) => {
@@ -351,7 +357,23 @@
       if (allItems.length) render();
     });
 
-    if (searchInput) searchInput.addEventListener('input', applyFilters);
+    let searchTrackTimer = null;
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        applyFilters();
+        clearTimeout(searchTrackTimer);
+        const q = searchInput.value.trim();
+        if (q.length >= 2 && window.MTTrack) {
+          searchTrackTimer = setTimeout(() => {
+            window.MTTrack('catalog_search', {
+              search_term: q.slice(0, 80),
+              brand: brandName,
+              result_count: filtered.length,
+            });
+          }, 800);
+        }
+      });
+    }
     if (typeSelect) typeSelect.addEventListener('change', applyFilters);
     if (brandSelect) brandSelect.addEventListener('change', applyFilters);
     if (photoOnlyCheck) photoOnlyCheck.addEventListener('change', applyFilters);
@@ -380,16 +402,37 @@
     }
     if (exportBtn) exportBtn.addEventListener('click', downloadCsv);
 
-    fetch(src)
-      .then((r) => r.json())
-      .then((data) => {
-        allItems = Array.isArray(data) ? data : [];
-        populateFilters();
-        applyFilters();
-      })
-      .catch(() => {
-        tbody.innerHTML =
-          '<tr><td colspan="8" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@controlarmcn.com / sarah@zjmingtu.com.</td></tr>';
-      });
+    let catalogLoaded = false;
+    function loadCatalog() {
+      if (catalogLoaded) return;
+      catalogLoaded = true;
+      fetch(src)
+        .then((r) => r.json())
+        .then((data) => {
+          allItems = Array.isArray(data) ? data : [];
+          populateFilters();
+          applyFilters();
+        })
+        .catch(() => {
+          tbody.innerHTML =
+            '<tr><td colspan="8" style="text-align:center; padding:28px;">Unable to load catalog data. Please refresh or contact sarah@controlarmcn.com / sarah@zjmingtu.com.</td></tr>';
+        });
+    }
+
+    if (isGlobal && !params.get('q') && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            loadCatalog();
+          }
+        },
+        { rootMargin: '400px 0px' }
+      );
+      io.observe(mount);
+      if (searchInput) searchInput.addEventListener('focus', loadCatalog, { once: true });
+    } else {
+      loadCatalog();
+    }
   });
 })();

@@ -1,4 +1,27 @@
-# Preserve legacy Google Sites URLs with permanent 301 redirects
+# Preserve legacy Google Sites URLs & enforce trailing-slash canonicals with 301
+/home / 301
+/home/ / 301
 /products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
 /products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
-/home / 301
+/about-us /about-us/ 301
+/visit-mt-factory /visit-mt-factory/ 301
+/visit-mt-factory/manufacturing-process /visit-mt-factory/manufacturing-process/ 301
+/visit-mt-factory/quality-gate /visit-mt-factory/quality-gate/ 301
+/products /products/ 301
+/products/audi-suspension-parts /products/audi-suspension-parts/ 301
+/products/bmw-suspension-parts /products/bmw-suspension-parts/ 301
+/products/chevrolet-suspension-parts /products/chevrolet-suspension-parts/ 301
+/products/tesla-suspension-parts /products/tesla-suspension-parts/ 301
+/products/chrysler-dodge-jeep /products/chrysler-dodge-jeep/ 301
+/products/ford-lincoln-suspension-parts /products/ford-lincoln-suspension-parts/ 301
+/products/mercedes-suspension-parts /products/mercedes-suspension-parts/ 301
+/products/japanese-car-suspension-parts /products/japanese-car-suspension-parts/ 301
+/products/hyundai-and-kia-suspension-parts /products/hyundai-and-kia-suspension-parts/ 301
+/products/land-rover-jaguar-suspension-parts /products/land-rover-jaguar-suspension-parts/ 301
+/products/volvo-suspension-parts /products/volvo-suspension-parts/ 301
+/faqs /faqs/ 301
+/industry-news /industry-news/ 301
+/industry-news/mt-events /industry-news/mt-events/ 301
+/industry-news/blog /industry-news/blog/ 301
+/contact-us-now /contact-us-now/ 301
+/thank-you /thank-you/ 301

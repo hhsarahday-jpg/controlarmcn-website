@@ -11,6 +11,22 @@
   const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_TO}`;
   const WHATSAPP_NUM = '8613587992001';
 
+  // GA4 / Cloudflare Zaraz event tracking (no duplicate firing)
+  function trackEvent(eventName, params) {
+    const payload = Object.assign({ page_path: window.location.pathname }, params || {});
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, payload);
+      } else if (window.zaraz && typeof window.zaraz.track === 'function') {
+        window.zaraz.track(eventName, payload);
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: eventName }, payload));
+      }
+    } catch (_) {}
+  }
+  window.MTTrack = trackEvent;
+
   function getSavedBuyer() {
     try {
       const raw = sessionStorage.getItem(BUYER_STORAGE_KEY);
@@ -90,6 +106,12 @@
         qty: 50,
       });
       saveQuoteList(list);
+      trackEvent('add_to_rfq', {
+        mt_no: item.mt || 'on_request',
+        oe_no: String(item.oe || '').slice(0, 64),
+        brand: item.brand || '',
+        part_type: item.item || 'Suspension Part',
+      });
     }
     return list;
   }
@@ -358,6 +380,10 @@
           });
 
           if (result.ok) {
+            trackEvent('rfq_submit', {
+              source: 'rfq_drawer',
+              parts_count: list.length,
+            });
             saveLastRfqSummary({
               name,
               company,
@@ -403,11 +429,15 @@
       heroForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const q = (document.getElementById('hero-oe-search-input')?.value || '').trim();
+        if (q) {
+          trackEvent('catalog_search', { search_term: q.slice(0, 80), source: 'hero_search' });
+        }
         window.location.href = q ? `/products/?q=${encodeURIComponent(q)}` : '/products/';
       });
       document.querySelectorAll('[data-sample-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const q = btn.dataset.sampleQ;
+          trackEvent('catalog_search', { search_term: q, source: 'sample_lookup' });
           window.location.href = `/products/?q=${encodeURIComponent(q)}`;
         });
       });
@@ -494,6 +524,10 @@
           });
 
           if (result.ok) {
+            trackEvent('rfq_submit', {
+              source: 'contact_form',
+              incoterm: f.incoterm,
+            });
             saveLastRfqSummary({
               name: f.name,
               company: f.company,
@@ -536,6 +570,7 @@
       if (waSubmit) {
         waSubmit.addEventListener('click', () => {
           const msg = buildRfqMessage();
+          trackEvent('whatsapp_click', { location: 'contact_rfq_button' });
           window.open(
             `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent('Hello MingTu Team,\n\n' + msg)}`,
             '_blank',
@@ -557,6 +592,48 @@
         });
       }
     }
+
+    // Delegated tracking for WhatsApp and Email clicks + YouTube click-to-play facade
+    document.addEventListener('click', (e) => {
+      const ytBtn = e.target.closest('[data-yt-id]');
+      if (ytBtn) {
+        const vid = ytBtn.dataset.ytId;
+        const vtitle = ytBtn.dataset.ytTitle || 'Zhejiang MingTu Video';
+        const frame = ytBtn.closest('.video-frame');
+        if (frame && vid) {
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0`;
+          iframe.title = vtitle;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          frame.innerHTML = '';
+          frame.appendChild(iframe);
+        }
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.includes('wa.me/')) {
+        const loc = link.closest('.topbar')
+          ? 'topbar'
+          : link.closest('.site-footer')
+            ? 'footer'
+            : link.closest('#quote-drawer')
+              ? 'rfq_drawer'
+              : 'page_cta';
+        trackEvent('whatsapp_click', { location: loc });
+      } else if (href.startsWith('mailto:')) {
+        const recipient = href.slice(7).split('?')[0];
+        const loc = link.closest('.topbar')
+          ? 'topbar'
+          : link.closest('.site-footer')
+            ? 'footer'
+            : 'page_content';
+        trackEvent('email_click', { recipient, location: loc });
+      }
+    });
 
     // Hydrate /thank-you/ summary card if present
     const tySummary = document.getElementById('mt-thank-you-summary');
