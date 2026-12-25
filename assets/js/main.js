@@ -426,19 +426,20 @@
     // Hero & 404 search form
     const heroForm = document.getElementById('hero-oe-search-form');
     if (heroForm) {
+      const searchBase = heroForm.dataset.searchBase || '/products/';
       heroForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const q = (document.getElementById('hero-oe-search-input')?.value || '').trim();
         if (q) {
           trackEvent('catalog_search', { search_term: q.slice(0, 80), source: 'hero_search' });
         }
-        window.location.href = q ? `/products/?q=${encodeURIComponent(q)}` : '/products/';
+        window.location.href = q ? `${searchBase}?q=${encodeURIComponent(q)}` : searchBase;
       });
       document.querySelectorAll('[data-sample-q]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const q = btn.dataset.sampleQ;
           trackEvent('catalog_search', { search_term: q, source: 'sample_lookup' });
-          window.location.href = `/products/?q=${encodeURIComponent(q)}`;
+          window.location.href = `${searchBase}?q=${encodeURIComponent(q)}`;
         });
       });
     }
@@ -691,6 +692,89 @@
         }
       } catch (_) {}
     }
+
+    // Gated Master PDF Catalog Download (Name + Email + Country -> RFQ inbox, unlocks PDF immediately)
+    document.querySelectorAll('[data-gated-catalog-form]').forEach((gForm) => {
+      const unlockedBox = gForm.parentElement ? gForm.parentElement.querySelector('[data-gated-unlocked]') : null;
+      const statusEl = gForm.parentElement ? gForm.parentElement.querySelector('[data-gated-status]') : null;
+      const isEs = (document.documentElement.lang || '').toLowerCase().startsWith('es');
+      const formLoadedAt = Date.now();
+      const pdfUrl = gForm.dataset.pdfUrl || '/assets/docs/MingTu-Master-Suspension-Catalog-2026.pdf';
+
+      if (sessionStorage.getItem('mt_catalog_pdf_unlocked') === '1' && unlockedBox) {
+        unlockedBox.classList.add('show');
+      }
+
+      gForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const hp = gForm.querySelector('[name="_honey"]');
+        if (hp && hp.value.trim()) return;
+        if (Date.now() - formLoadedAt < 800) return;
+
+        const name = (gForm.querySelector('[name="name"]')?.value || '').trim();
+        const email = (gForm.querySelector('[name="email"]')?.value || '').trim();
+        const country = (gForm.querySelector('[name="country"]')?.value || '').trim();
+        if (!name || !email || !country) {
+          if (statusEl) {
+            setStatus(statusEl, 'error', isEs ? 'Por favor complete su nombre, correo empresarial y país.' : 'Please enter your name, business email, and country.');
+          }
+          return;
+        }
+        saveBuyer({ name, email, country });
+        const btn = gForm.querySelector('button[type="submit"]');
+        const origLabel = btn ? btn.textContent : '';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = isEs ? 'Enviando...' : 'Unlocking...';
+        }
+        try {
+          await sendRfqViaFormSubmit({
+            _subject: `Master PDF Catalog Download Request — ${name} (${country})`,
+            _cc: EMAIL_CC,
+            _replyto: email,
+            _captcha: 'false',
+            _template: 'table',
+            Source: 'Gated PDF Master Catalog Download (www.controlarmcn.com)',
+            Name: name,
+            Email: email,
+            Country: country,
+            Page: window.location.href,
+          });
+        } catch (_) {}
+        try {
+          sessionStorage.setItem('mt_catalog_pdf_unlocked', '1');
+        } catch (_) {}
+        trackEvent('rfq_submit', { source: 'gated_pdf_catalog', country });
+        if (unlockedBox) unlockedBox.classList.add('show');
+        if (statusEl) {
+          setStatus(
+            statusEl,
+            'success',
+            isEs
+              ? '¡Listo! Su solicitud fue enviada al equipo de Sarah Song y su catálogo PDF ya está desbloqueado abajo.'
+              : 'Unlocked! Your request has been sent to Sarah Song & your 2026 Master PDF Catalog is ready below.'
+          );
+        }
+        // Trigger direct PDF download
+        const dl = document.createElement('a');
+        dl.href = pdfUrl;
+        dl.download = 'MingTu-Master-Suspension-Catalog-2026.pdf';
+        document.body.appendChild(dl);
+        dl.click();
+        dl.remove();
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origLabel;
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      const fullCsv = e.target.closest('[data-full-csv-download]');
+      if (fullCsv) {
+        trackEvent('csv_download', { source: 'full_catalog_csv', rows: 1837 });
+      }
+    });
 
     // Automatically open anchored <details> items (e.g. /industry-news/mt-events/#article-slug)
     function openAnchoredDetails() {

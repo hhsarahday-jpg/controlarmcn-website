@@ -4,6 +4,7 @@ Static site generator for Zhejiang MingTu Auto Parts Co., Ltd. (www.controlarmcn
 Generates all static HTML pages, sitemap.xml, robots.txt, _redirects, and 404.html.
 Run from repo root: python3 scripts/build.py
 """
+import csv
 import hashlib
 import html
 import json
@@ -20,6 +21,19 @@ from phase4_content import (
     GEO_GUIDES,
     NEWS_ARTICLES,
     PRODUCT_TYPES,
+)
+from phase5_content import (
+    CASE_STUDIES_EN,
+    EN_TO_ES,
+    ES_BRAND_PAGES,
+    ES_CHINESE_EV,
+    ES_PRODUCT_TYPES,
+    ES_TO_EN,
+    HREFLANG_PAIRS,
+    TESTIMONIALS_EN,
+    TESTIMONIALS_ES,
+    WHY_MINGTU_ROWS_EN,
+    WHY_MINGTU_ROWS_ES,
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -364,7 +378,9 @@ def render_layout(
     og_image_dims=None,
     noindex=False,
     preload_image=None,
+    lang="en",
 ):
+    is_es = (lang == "es")
     canonical = f"{SITE_URL}{canonical_path}"
     og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_og_src('hero-home')}"
     og_img_alt = og_image_alt or title
@@ -380,6 +396,42 @@ def render_layout(
         if preload_image
         else ""
     )
+
+    hreflang_tags = ""
+    en_alt = None
+    es_alt = None
+    if canonical_path in EN_TO_ES:
+        en_alt = canonical_path
+        es_alt = EN_TO_ES[canonical_path]
+    elif canonical_path in ES_TO_EN:
+        es_alt = canonical_path
+        en_alt = ES_TO_EN[canonical_path]
+    if en_alt and es_alt:
+        hreflang_tags = (
+            f'\n  <link rel="alternate" hreflang="en" href="{SITE_URL}{en_alt}" />'
+            f'\n  <link rel="alternate" hreflang="es" href="{SITE_URL}{es_alt}" />'
+            f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{en_alt}" />'
+        )
+
+    switch_to_en = en_alt or "/"
+    switch_to_es = es_alt or "/es/"
+    if is_es:
+        lang_switch_html = (
+            f'<span class="lang-switch" aria-label="Cambiar idioma">'
+            f'<a href="{switch_to_en}" hreflang="en">EN</a>'
+            f'<span class="active" aria-current="true">ES</span>'
+            f'</span>'
+        )
+        mobile_lang_html = f'<a href="{switch_to_en}" hreflang="en" style="color:var(--brand-text); font-weight:700;">Switch to English (EN) &rarr;</a>'
+    else:
+        lang_switch_html = (
+            f'<span class="lang-switch" aria-label="Language switcher">'
+            f'<span class="active" aria-current="true">EN</span>'
+            f'<a href="{switch_to_es}" hreflang="es">ES</a>'
+            f'</span>'
+        )
+        mobile_lang_html = f'<a href="{switch_to_es}" hreflang="es" style="color:var(--brand-text); font-weight:700;">Versi&oacute;n en Espa&ntilde;ol (ES) &rarr;</a>'
+
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -399,7 +451,7 @@ def render_layout(
                 "email": "sarah@controlarmcn.com",
                 "telephone": "+86-135-8799-2001",
                 "areaServed": "Worldwide",
-                "availableLanguage": ["English", "Chinese"],
+                "availableLanguage": ["English", "Spanish", "Chinese"],
             },
             {
                 "@type": "ContactPoint",
@@ -408,7 +460,7 @@ def render_layout(
                 "email": "sarah@zjmingtu.com",
                 "telephone": "+86-577-66751198",
                 "areaServed": "Worldwide",
-                "availableLanguage": ["English", "Chinese"],
+                "availableLanguage": ["English", "Spanish", "Chinese"],
             },
         ],
         "hasCredential": [
@@ -483,64 +535,89 @@ def render_layout(
 
     fonts_href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
 
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{esc(title)}</title>
-  <meta name="description" content="{esc(description)}" />{robots_tag}
-  <link rel="canonical" href="{esc(canonical)}" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="{esc(title)}" />
-  <meta property="og:description" content="{esc(description)}" />
-  <meta property="og:url" content="{esc(canonical)}" />
-  <meta property="og:image" content="{esc(og_img_url)}" />{og_dim_tags}
-  <meta property="og:image:alt" content="{esc(og_img_alt)}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{esc(title)}" />
-  <meta name="twitter:description" content="{esc(description)}" />
-  <meta name="twitter:image" content="{esc(og_img_url)}" />
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="{img_src('favicon')}" />
-  <link rel="apple-touch-icon" href="{img_src('favicon')}" />{preload_tag}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="{fonts_href}" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="{fonts_href}" /></noscript>
-  <link rel="stylesheet" href="{asset_url('/assets/css/styles.min.css')}" />
-  {''.join(ld_scripts)}
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
-        <span class="topbar-cert"><strong>IATF 16949:2016</strong> Forged Control Arm Factory</span>
-        <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a>
-        <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
-        <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WA: +86-13587992001</a>
-      </div>
-      <div class="topbar-right">
-        <a href="tel:+8657766751198">Tel: +86-577-66751198</a>
-        <a class="topbar-icon-link" href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-        <a class="topbar-icon-link" href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.3V12h2.3V9.8c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.5.7-1.5 1.4V12h2.5l-.4 2.9h-2.1v7A10 10 0 0 0 22 12z"/></svg></a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-link" href="/" aria-label="Zhejiang MingTu Auto Parts Home">
-        <span class="brand-logo-wrap">
-          <img src="{img_src('logo')}" alt="Zhejiang MingTu Auto Parts MT Logo" width="32" height="23" decoding="async" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Zhejiang MingTu (MT)</span>
-          <span class="brand-sub">Forged Control Arm Manufacturer</span>
-        </span>
-      </a>
-
+    if is_es:
+        topbar_cert = "<strong>IATF 16949:2016</strong> F&aacute;brica de Brazos de Control"
+        brand_home_href = "/es/"
+        brand_sub_txt = "Fabricante de Brazos Forjados"
+        main_nav_html = f"""
+      <nav class="main-nav" aria-label="Navegaci&oacute;n Principal">
+        <div class="nav-item"><a class="{nav_cls('home')}" href="/es/">Inicio</a></div>
+        <div class="nav-item">
+          <a class="{nav_cls('products')}" href="/es/productos/">
+            Productos
+            <svg class="nav-chevron" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="nav-dropdown wide">
+            <a href="/es/productos/" style="grid-column:1/-1; font-weight:700; color:var(--brand-text);">Cat&aacute;logo Completo ({TOTAL_SKUS:,} SKUs en L&iacute;nea)</a>
+            <a href="/es/productos/brazos-de-control/"><span>Brazos de Control</span><span class="dd-count">Tipo</span></a>
+            <a href="/es/productos/bieletas-estabilizadoras/"><span>Bieletas Estabilizadoras</span><span class="dd-count">Tipo</span></a>
+            <a href="/es/productos/rotulas-de-suspension/"><span>R&oacute;tulas de Suspensi&oacute;n</span><span class="dd-count">Tipo</span></a>
+            <a href="/es/productos/terminales-de-direccion/"><span>Terminales de Direcci&oacute;n</span><span class="dd-count">Tipo</span></a>
+            <a href="/es/productos/bujes-de-suspension/"><span>Bujes de Suspensi&oacute;n</span><span class="dd-count">Tipo</span></a>
+            <a href="/es/productos/vehiculos-electricos-chinos/"><span>EV Chinos (BYD/Zeekr/NIO)</span><span class="dd-count">Nuevo</span></a>
+            <a href="/es/productos/tesla/"><span>Tesla (Model 3/Y/S/X)</span><span class="dd-count">31</span></a>
+            <a href="/es/productos/audi/"><span>Audi / VW / Porsche</span><span class="dd-count">351</span></a>
+            <a href="/es/productos/bmw/"><span>BMW</span><span class="dd-count">262</span></a>
+            <a href="/es/productos/mercedes/"><span>Mercedes-Benz</span><span class="dd-count">272</span></a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="{nav_cls('factory')}" href="/visit-mt-factory/">Planta (EN)</a></div>
+        <div class="nav-item"><a class="{nav_cls('news')}" href="/guides/">Gu&iacute;as (EN)</a></div>
+        <div class="nav-item"><a class="{nav_cls('contact')}" href="/es/contacto/">Contacto / RFQ</a></div>
+      </nav>
+        """
+        header_rfq_lbl = "Lista RFQ"
+        header_contact_href = "/es/contacto/"
+        header_contact_lbl = "Cotizar"
+        mobile_nav_html = f"""
+      <a href="/es/">Inicio</a>
+      <a href="/es/productos/">Cat&aacute;logo ({TOTAL_SKUS:,} SKUs en L&iacute;nea)</a>
+      <a class="mobile-sub" href="/es/productos/brazos-de-control/">Brazos de Control</a>
+      <a class="mobile-sub" href="/es/productos/bieletas-estabilizadoras/">Bieletas Estabilizadoras</a>
+      <a class="mobile-sub" href="/es/productos/rotulas-de-suspension/">R&oacute;tulas de Suspensi&oacute;n</a>
+      <a class="mobile-sub" href="/es/productos/terminales-de-direccion/">Terminales de Direcci&oacute;n</a>
+      <a class="mobile-sub" href="/es/productos/bujes-de-suspension/">Bujes de Suspensi&oacute;n</a>
+      <a class="mobile-sub" href="/es/productos/vehiculos-electricos-chinos/">EV Chinos (BYD/Zeekr/NIO)</a>
+      <a class="mobile-sub" href="/es/productos/tesla/">Tesla (31)</a>
+      <a class="mobile-sub" href="/es/productos/audi/">Audi / VW / Porsche (351)</a>
+      <a class="mobile-sub" href="/es/productos/bmw/">BMW (262)</a>
+      <a class="mobile-sub" href="/es/productos/mercedes/">Mercedes-Benz (272)</a>
+      <a href="/es/contacto/">Contacto / Solicitar Cotizaci&oacute;n</a>
+      {mobile_lang_html}
+        """
+        footer_desc = "Fabricante certificado IATF 16949:2016 especializado en m&aacute;s de 7,000 SKUs de brazos de control de aluminio forjado, bieletas, r&oacute;tulas, terminales y bujes desde 2015."
+        footer_col1_title = "L&iacute;neas de Producto"
+        footer_col1_links = """
+            <li><a href="/es/productos/">Cat&aacute;logo General de Suspensi&oacute;n</a></li>
+            <li><a href="/es/productos/brazos-de-control/">Brazos de Control Forjados</a></li>
+            <li><a href="/es/productos/bieletas-estabilizadoras/">Bieletas Estabilizadoras</a></li>
+            <li><a href="/es/productos/rotulas-de-suspension/">R&oacute;tulas de Suspensi&oacute;n</a></li>
+            <li><a href="/es/productos/terminales-de-direccion/">Terminales de Direcci&oacute;n</a></li>
+            <li><a href="/es/productos/bujes-de-suspension/">Bujes de Suspensi&oacute;n</a></li>
+            <li><a href="/es/productos/vehiculos-electricos-chinos/">EV Chinos (BYD/Zeekr/NIO/Hongqi)</a></li>
+        """
+        footer_col2_title = "Marcas y Empresa"
+        footer_col2_links = f"""
+            <li><a href="/es/productos/tesla/">Suspensi&oacute;n Tesla (Model 3/Y/S/X)</a></li>
+            <li><a href="/es/productos/audi/">Suspensi&oacute;n Audi / VW / Porsche</a></li>
+            <li><a href="/es/productos/bmw/">Suspensi&oacute;n BMW</a></li>
+            <li><a href="/es/productos/mercedes/">Suspensi&oacute;n Mercedes-Benz</a></li>
+            <li><a href="/oe-index/">&Iacute;ndice OE Completo (EN)</a></li>
+            <li><a href="/es/contacto/">Solicitar Cotizaci&oacute;n (RFQ)</a></li>
+            <li><a href="{switch_to_en}" hreflang="en">English Version (EN)</a></li>
+        """
+        footer_col3_title = "Contacto Directo de F&aacute;brica"
+        drawer_title = "Tu Lista de Cotizaci&oacute;n (RFQ)"
+        drawer_send_lbl = "Enviar RFQ por Correo"
+        drawer_full_href = "/es/contacto/"
+        drawer_full_lbl = "Formulario Completo"
+        drawer_clear_lbl = "Limpiar"
+        sticky_rfq_lbl = "Solicitar Cotizaci&oacute;n"
+    else:
+        topbar_cert = "<strong>IATF 16949:2016</strong> Forged Control Arm Factory"
+        brand_home_href = "/"
+        brand_sub_txt = "Forged Control Arm Manufacturer"
+        main_nav_html = f"""
       <nav class="main-nav" aria-label="Primary Navigation">
         <div class="nav-item">
           <a class="{nav_cls('home')}" href="/about-us/">About Us</a>
@@ -588,19 +665,11 @@ def render_layout(
           </div>
         </div>
       </nav>
-
-      <div class="header-actions">
-        <button type="button" class="quote-btn" data-open-quote aria-label="Open RFQ Quote List">
-          RFQ List <span class="quote-count" data-quote-count>0</span>
-        </button>
-        <a class="btn btn-primary btn-sm" href="/contact-us-now/">Contact Us</a>
-        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-label="Toggle Menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+        """
+        header_rfq_lbl = "RFQ List"
+        header_contact_href = "/contact-us-now/"
+        header_contact_lbl = "Contact Us"
+        mobile_nav_html = f"""
       <a href="/">Home</a>
       <a href="/about-us/">About Us</a>
       <a href="/visit-mt-factory/">Visit MT Factory</a>
@@ -620,6 +689,115 @@ def render_layout(
       <a class="mobile-sub" href="/industry-news/mt-events/">MT Events</a>
       <a class="mobile-sub" href="/industry-news/blog/">Engineering Blog</a>
       <a href="/contact-us-now/">Contact Us / Request Quote</a>
+      {mobile_lang_html}
+        """
+        footer_desc = "Specializing in 7,000+ SKUs of precision forged aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings for global Tier-1 and aftermarket brands since 2015."
+        footer_col1_title = "Product Lines"
+        footer_col1_links = """
+            <li><a href="/products/">All Suspension &amp; Steering Parts</a></li>
+            <li><a href="/products/control-arms/">Forged Control Arms</a></li>
+            <li><a href="/products/stabilizer-links/">Stabilizer Links</a></li>
+            <li><a href="/products/ball-joints/">Suspension Ball Joints</a></li>
+            <li><a href="/products/tie-rod-ends/">Tie Rod &amp; Rack Ends</a></li>
+            <li><a href="/products/bushings/">Control Arm Bushings</a></li>
+            <li><a href="/products/chinese-ev-suspension-parts/">Chinese EV (BYD / Zeekr / NIO / Hongqi)</a></li>
+            <li><a href="/oe-index/">OE Number Index (0&ndash;9 &amp; A&ndash;Z)</a></li>
+        """
+        footer_col2_title = "Company &amp; Guides"
+        footer_col2_links = f"""
+            <li><a href="/about-us/">About MingTu</a></li>
+            <li><a href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a></li>
+            <li><a href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a></li>
+            <li><a href="/guides/">Engineering &amp; Sourcing Guides</a></li>
+            <li><a href="/faqs/">Technical &amp; Export FAQs</a></li>
+            <li><a href="/industry-news/">Industry News &amp; Events</a></li>
+            <li><a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar Parts</a></li>
+            <li><a href="/products/volvo-suspension-parts/">Volvo Suspension Parts</a></li>
+            <li><a href="/es/" hreflang="es">Espa&ntilde;ol (ES)</a></li>
+            <li><a href="/contact-us-now/">Request a Quote (RFQ)</a></li>
+        """
+        footer_col3_title = "Direct Factory Contact"
+        drawer_title = "Your RFQ Quote List"
+        drawer_send_lbl = "Send RFQ via Email"
+        drawer_full_href = "/contact-us-now/"
+        drawer_full_lbl = "Full Form"
+        drawer_clear_lbl = "Clear"
+        sticky_rfq_lbl = "Get a Quote"
+
+    return f"""<!DOCTYPE html>
+<html lang="{esc(lang)}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}" />{robots_tag}
+  <link rel="canonical" href="{esc(canonical)}" />{hreflang_tags}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:url" content="{esc(canonical)}" />
+  <meta property="og:image" content="{esc(og_img_url)}" />{og_dim_tags}
+  <meta property="og:image:alt" content="{esc(og_img_alt)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(description)}" />
+  <meta name="twitter:image" content="{esc(og_img_url)}" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="{img_src('favicon')}" />
+  <link rel="apple-touch-icon" href="{img_src('favicon')}" />{preload_tag}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="{fonts_href}" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="{fonts_href}" /></noscript>
+  <link rel="stylesheet" href="{asset_url('/assets/css/styles.min.css')}" />
+  {''.join(ld_scripts)}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{'Saltar al contenido principal' if is_es else 'Skip to main content'}</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-cert">{topbar_cert}</span>
+        <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a>
+        <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
+        <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WA: +86-13587992001</a>
+      </div>
+      <div class="topbar-right">
+        <a href="tel:+8657766751198">Tel: +86-577-66751198</a>
+        {lang_switch_html}
+        <a class="topbar-icon-link" href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a class="topbar-icon-link" href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.3V12h2.3V9.8c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.5.7-1.5 1.4V12h2.5l-.4 2.9h-2.1v7A10 10 0 0 0 22 12z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="{brand_home_href}" aria-label="Zhejiang MingTu Auto Parts Home">
+        <span class="brand-logo-wrap">
+          <img src="{img_src('logo')}" alt="Zhejiang MingTu Auto Parts MT Logo" width="32" height="23" decoding="async" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Zhejiang MingTu (MT)</span>
+          <span class="brand-sub">{brand_sub_txt}</span>
+        </span>
+      </a>
+
+      {main_nav_html}
+
+      <div class="header-actions">
+        <button type="button" class="quote-btn" data-open-quote aria-label="Open RFQ Quote List">
+          {header_rfq_lbl} <span class="quote-count" data-quote-count>0</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="{header_contact_href}">{header_contact_lbl}</a>
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+      {mobile_nav_html}
     </div>
   </header>
 
@@ -641,41 +819,26 @@ def render_layout(
             </div>
           </div>
           <p style="font-size:14px; color:rgba(255,255,255,0.78); max-width:340px;">
-            Specializing in 7,000+ SKUs of precision forged aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings for global Tier-1 and aftermarket brands since 2015.
+            {footer_desc}
           </p>
         </div>
 
         <div>
-          <div class="footer-heading">Product Lines</div>
+          <div class="footer-heading">{footer_col1_title}</div>
           <ul class="footer-links">
-            <li><a href="/products/">All Suspension &amp; Steering Parts</a></li>
-            <li><a href="/products/control-arms/">Forged Control Arms</a></li>
-            <li><a href="/products/stabilizer-links/">Stabilizer Links</a></li>
-            <li><a href="/products/ball-joints/">Suspension Ball Joints</a></li>
-            <li><a href="/products/tie-rod-ends/">Tie Rod &amp; Rack Ends</a></li>
-            <li><a href="/products/bushings/">Control Arm Bushings</a></li>
-            <li><a href="/products/chinese-ev-suspension-parts/">Chinese EV (BYD / Zeekr / NIO / Hongqi)</a></li>
-            <li><a href="/oe-index/">OE Number Index (0&ndash;9 &amp; A&ndash;Z)</a></li>
+            {footer_col1_links}
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Company &amp; Guides</div>
+          <div class="footer-heading">{footer_col2_title}</div>
           <ul class="footer-links">
-            <li><a href="/about-us/">About MingTu</a></li>
-            <li><a href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a></li>
-            <li><a href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a></li>
-            <li><a href="/guides/">Engineering &amp; Sourcing Guides</a></li>
-            <li><a href="/faqs/">Technical &amp; Export FAQs</a></li>
-            <li><a href="/industry-news/">Industry News &amp; Events</a></li>
-            <li><a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar Parts</a></li>
-            <li><a href="/products/volvo-suspension-parts/">Volvo Suspension Parts</a></li>
-            <li><a href="/contact-us-now/">Request a Quote (RFQ)</a></li>
+            {footer_col2_links}
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Direct Factory Contact</div>
+          <div class="footer-heading">{footer_col3_title}</div>
           <ul class="footer-links">
             <li>No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</li>
             <li><a href="tel:+8657766751198">Tel: +86-577-66751198 / 66751197</a></li>
@@ -683,8 +846,8 @@ def render_layout(
             <li>Email: <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a></li>
             <li>Alt Email: <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a></li>
             <li style="display:flex; gap:14px; margin-top:6px;">
-              <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">YouTube</a>
-              <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" style="color:#FF8A54; font-weight:600;">Facebook</a>
+              <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" style="color:#FFB088; font-weight:600;">YouTube</a>
+              <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" style="color:#FFB088; font-weight:600;">Facebook</a>
             </li>
           </ul>
         </div>
@@ -697,12 +860,20 @@ def render_layout(
     </div>
   </footer>
 
+  <!-- Sticky Mobile Get-a-Quote Bar -->
+  <div class="mobile-sticky-rfq" role="region" aria-label="Quick RFQ Actions">
+    <button type="button" class="btn btn-primary" data-open-quote>
+      <span>{sticky_rfq_lbl} (<span data-quote-count>0</span>)</span>
+    </button>
+    <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
   <!-- RFQ Quote Cart Drawer -->
   <div id="quote-drawer-backdrop" class="drawer-backdrop"></div>
   <aside id="quote-drawer" class="quote-drawer" aria-label="RFQ Quote List">
     <div class="drawer-header">
       <div>
-        <h3 style="margin:0; font-size:17px;">Your RFQ Quote List</h3>
+        <h3 style="margin:0; font-size:17px;">{drawer_title}</h3>
         <div style="font-size:12px; color:var(--ink-500);">To: sarah@controlarmcn.com (CC: sarah@zjmingtu.com)</div>
       </div>
       <button type="button" id="quote-drawer-close" class="quote-remove" aria-label="Close drawer">&times;</button>
@@ -712,20 +883,20 @@ def render_layout(
       <form id="drawer-rfq-form" class="drawer-rfq-form">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
         <div class="drawer-form-row">
-          <input id="drawer-name" type="text" class="input drawer-input" required placeholder="Your Name *" aria-label="Your Name" />
-          <input id="drawer-email" type="email" class="input drawer-input" required placeholder="Business Email *" aria-label="Business Email" />
+          <input id="drawer-name" type="text" class="input drawer-input" required placeholder="{'Tu Nombre *' if is_es else 'Your Name *'}" aria-label="Your Name" />
+          <input id="drawer-email" type="email" class="input drawer-input" required placeholder="{'Correo Empresarial *' if is_es else 'Business Email *'}" aria-label="Business Email" />
         </div>
         <div class="drawer-form-row">
-          <input id="drawer-company" type="text" class="input drawer-input" placeholder="Company / Country" aria-label="Company or Country" />
-          <input id="drawer-phone" type="tel" class="input drawer-input" placeholder="WhatsApp / Phone" aria-label="WhatsApp or Phone" />
+          <input id="drawer-company" type="text" class="input drawer-input" placeholder="{'Empresa / País' if is_es else 'Company / Country'}" aria-label="Company or Country" />
+          <input id="drawer-phone" type="tel" class="input drawer-input" placeholder="{'WhatsApp / Teléfono' if is_es else 'WhatsApp / Phone'}" aria-label="WhatsApp or Phone" />
         </div>
         <div id="drawer-rfq-status" class="rfq-status" role="status" aria-live="polite"></div>
-        <button type="submit" id="drawer-email-rfq" class="btn btn-primary" style="width:100%;">Send RFQ via Email</button>
+        <button type="submit" id="drawer-email-rfq" class="btn btn-primary" style="width:100%;">{drawer_send_lbl}</button>
       </form>
       <div class="drawer-secondary-actions">
         <a id="drawer-wa-rfq" class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener" style="flex:1;">WhatsApp</a>
-        <a href="/contact-us-now/" class="btn btn-outline btn-sm">Full Form</a>
-        <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">Clear</button>
+        <a href="{drawer_full_href}" class="btn btn-outline btn-sm">{drawer_full_lbl}</a>
+        <button type="button" id="quote-drawer-clear" class="btn btn-outline btn-sm">{drawer_clear_lbl}</button>
       </div>
     </div>
   </aside>
@@ -864,6 +1035,186 @@ def write_page(rel_path, html_str):
         f.write(html_str)
 
 # ==========================================================================
+# PHASE 5 TRUST & CONVERSION COMPONENTS (EN & ES)
+# ==========================================================================
+def render_trust_strip(lang="en"):
+    is_es = (lang == "es")
+    export_placeholder = (
+        "Exportado a: [Lista de Pa&iacute;ses por Confirmar]"
+        if is_es
+        else "Exported to: [Country List Pending Confirmation]"
+    )
+    since_lbl = "Desde 2015 &bull; Planta 30,000 m&sup2;" if is_es else "Since 2015 &bull; 30,000 m&sup2; Plant"
+    cert1 = "IATF 16949:2016 (NQA #0559540 — Ver Certificado)" if is_es else "IATF 16949:2016 (NQA #0559540 — View Scan)"
+    cert2 = "ISO 14001:2015 (Ver Certificado)" if is_es else "ISO 14001:2015 (View Scan)"
+    cert3 = "ISO 45001:2018 (Ver Certificado)" if is_es else "ISO 45001:2018 (View Scan)"
+    booths = [
+        ("news-1", "Automechanika Shanghai — Booth Hall 3, K67", "Automechanika Shanghai (Hall 3, K67)"),
+        ("news-2", "Automechanika Frankfurt — Booth 10.1 E83", "Automechanika Frankfurt (10.1 E83)"),
+        ("event-1", "Zhejiang MingTu International Trade Show Booth", "Automechanika Global Exhibit"),
+        ("event-2", "Zhejiang MingTu Forged Control Arm Booth Display", "Forged Aluminum Series Showcase"),
+    ]
+    booth_html = "\n".join(
+        f'<div class="booth-tile">{img_tag(k, alt)}<div class="booth-cap">{esc(cap)}</div></div>'
+        for k, alt, cap in booths
+    )
+    return f"""
+    <section class="trust-strip" aria-label="{'Certificaciones y Ferias Internacionales' if is_es else 'Certifications and Trade Show Trust Strip'}">
+      <div class="container">
+        <div class="trust-badges-row">
+          <a class="cert-badge-link" href="{img_src('home-cert-1')}" target="_blank" rel="noopener">
+            <span class="cert-badge-dot" aria-hidden="true"></span>
+            <span>{cert1}</span>
+          </a>
+          <a class="cert-badge-link" href="{img_src('home-supplier-1')}" target="_blank" rel="noopener">
+            <span class="cert-badge-dot" aria-hidden="true"></span>
+            <span>{cert2}</span>
+          </a>
+          <a class="cert-badge-link" href="{img_src('home-quality-1')}" target="_blank" rel="noopener">
+            <span class="cert-badge-dot" aria-hidden="true"></span>
+            <span>{cert3}</span>
+          </a>
+          <span class="trust-pill-meta"><strong>{since_lbl}</strong></span>
+          <span class="trust-pill-meta">{export_placeholder}</span>
+        </div>
+        <div class="booth-strip">
+          {booth_html}
+        </div>
+      </div>
+    </section>
+    """
+
+def render_why_mingtu_table(lang="en"):
+    is_es = (lang == "es")
+    rows = WHY_MINGTU_ROWS_ES if is_es else WHY_MINGTU_ROWS_EN
+    tr_html = "\n".join(
+        f'<tr>'
+        f'<td><strong>{esc(crit)}</strong></td>'
+        f'<td class="col-mingtu-cell"><span class="compare-check" aria-hidden="true">&#10003;</span>{esc(mt_val)}</td>'
+        f'<td><span class="compare-cross" aria-hidden="true">&#9888;</span>{esc(tr_val)}</td>'
+        f'</tr>'
+        for crit, mt_val, tr_val in rows
+    )
+    return f"""
+    <section class="section" id="why-mingtu">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">{'Ventaja Directa de Fábrica' if is_es else 'Direct Factory vs. Trading Middlemen'}</span>
+          <h2>{'¿Por Qué Elegir a Zhejiang MingTu Frente a Intermediarios Comerciales?' if is_es else 'Why MingTu vs. Typical Export Traders'}</h2>
+          <p>{'Controle la metalurgia, los plazos de entrega y su tasa de garantías comprando directamente al fabricante certificado IATF 16949.' if is_es else 'Control metallurgy, delivery schedules, and warranty claims by sourcing directly from an audited IATF 16949 forging manufacturer.'}</p>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>{'Criterio Técnico y Comercial' if is_es else 'Manufacturing &amp; Quality Pillar'}</th>
+                <th class="col-mingtu">Zhejiang MingTu ({'Fábrica Directa' if is_es else 'Direct Factory'})</th>
+                <th>{'Intermediarios / Traders Típicos' if is_es else 'Typical Export Traders / Brokers'}</th>
+              </tr>
+            </thead>
+            <tbody>{tr_html}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    """
+
+def render_testimonials_and_cases(lang="en"):
+    is_es = (lang == "es")
+    t_items = TESTIMONIALS_ES if is_es else TESTIMONIALS_EN
+    t_cards = "\n".join(f"""
+    <article class="testimonial-card">
+      <div>
+        <span class="placeholder-notice">{esc(t['tag'])}</span>
+        <p style="margin-top:12px; font-size:14.5px; color:var(--ink-800); line-height:1.7;">&ldquo;{esc(t['quote'])}&rdquo;</p>
+      </div>
+      <div style="font-size:13px; font-weight:700; color:var(--ink-600); border-top:1px solid var(--border); padding-top:10px;">{esc(t['author'])}</div>
+    </article>
+    """ for t in t_items)
+
+    cases_html = ""
+    if not is_es:
+        c_cards = []
+        for c in CASE_STUDIES_EN:
+            m_html = "".join(f'<div><span style="color:var(--ink-500);">{esc(k)}</span><strong>{esc(v)}</strong></div>' for k, v in c["metrics"])
+            c_cards.append(f"""
+            <article class="case-study-card">
+              <div>
+                <span class="placeholder-notice">{esc(c['label'])}</span>
+                <h3 style="margin:10px 0 8px; font-size:16px;">{esc(c['title'])}</h3>
+                <div class="case-metrics">{m_html}</div>
+                <p style="margin:12px 0 0; font-size:13.5px; color:var(--ink-600);">{esc(c['summary'])}</p>
+              </div>
+            </article>
+            """)
+        cases_html = f"""
+        <div class="section-header" style="margin-top:48px; margin-bottom:20px;">
+          <span class="section-eyebrow">B2B Supply Case Studies (Verified Metrics Pending)</span>
+          <h2>Long-Term Distributor &amp; OEM Program Snapshots</h2>
+        </div>
+        <div class="grid-3">{''.join(c_cards)}</div>
+        """
+
+    return f"""
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">{'Respaldo B2B Internacional (Espacios Reservados para Testimonios Reales)' if is_es else 'Global B2B Distributor Feedback (Placeholders Pending Real Quotes)'}</span>
+          <h2>{'Lo Que Dicen Nuestros Socios Distribuidores' if is_es else 'Trusted by International Aftermarket Distributors'}</h2>
+          <p>{'Los testimonios y métricas verificadas de clientes reales serán confirmados directamente por nuestro equipo de exportación — nunca publicamos cifras inventadas.' if is_es else 'Verified customer quotes and program metrics will be populated directly from confirmed distributor partners — we never publish fabricated testimonials or numbers.'}</p>
+        </div>
+        <div class="grid-3">{t_cards}</div>
+        {cases_html}
+      </div>
+    </section>
+    """
+
+def render_gated_catalog_section(lang="en", section_id="download-catalog"):
+    is_es = (lang == "es")
+    fid = f"gated-{section_id}"
+    return f"""
+    <section class="section" id="{esc(section_id)}">
+      <div class="container">
+        <div class="gated-catalog-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px;">
+            <div style="max-width:680px;">
+              <span class="geo-tldr-label">{'Descarga Gratuita B2B • Catálogo PDF 2026 + Exportación CSV' if is_es else 'Free B2B Download • 2026 Master PDF Catalog + Full CSV Export'}</span>
+              <h2 style="margin:0 0 8px;">{'Descargue el Catálogo Maestro PDF 2026 (7,000+ SKUs)' if is_es else 'Download Our 2026 Master PDF Suspension Catalog'}</h2>
+              <p style="margin:0; font-size:14.5px;">{'Ingrese su nombre, correo empresarial y país para desbloquear de inmediato nuestro catálogo PDF de capacidades y referencias cruzadas OE (sin precios públicos; cotización personalizada enviada a su correo por Sarah Song).' if is_es else 'Enter your name, business email, and country to immediately unlock our 2026 Master PDF Catalog Summary and notify Sarah Song for full 7,000+ SKU Excel availability &amp; container pricing.'}</p>
+            </div>
+            <a class="btn btn-outline-light btn-sm" href="/assets/docs/MingTu-Online-Catalog-1837-SKUs.csv" download="MingTu-Online-Catalog-1837-SKUs.csv" data-full-csv-download>
+              {'Exportar CSV Completo (1,837 SKUs)' if is_es else f'Download Full CSV ({TOTAL_SKUS:,} SKUs)'}
+            </a>
+          </div>
+
+          <form class="gated-form-grid" data-gated-catalog-form data-pdf-url="/assets/docs/MingTu-Master-Suspension-Catalog-2026.pdf">
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+            <div>
+              <label for="{fid}-name">{'Nombre Completo *' if is_es else 'Full Name *'}</label>
+              <input id="{fid}-name" name="name" type="text" class="input" required placeholder="{'Ej. Carlos Méndez' if is_es else 'e.g. Michael Weber'}" />
+            </div>
+            <div>
+              <label for="{fid}-email">{'Correo Empresarial *' if is_es else 'Business Email *'}</label>
+              <input id="{fid}-email" name="email" type="email" class="input" required placeholder="{'compras@empresa.com' if is_es else 'buyer@company.com'}" />
+            </div>
+            <div>
+              <label for="{fid}-country">{'País / Mercado *' if is_es else 'Country / Market *'}</label>
+              <input id="{fid}-country" name="country" type="text" class="input" required placeholder="{'Ej. México, España, EE. UU.' if is_es else 'e.g. USA, Germany, Mexico, UAE'}" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="height:44px;">{'Desbloquear Catálogo PDF' if is_es else 'Unlock PDF Catalog'}</button>
+          </form>
+
+          <div class="rfq-status" data-gated-status role="status" aria-live="polite" style="margin-top:12px;"></div>
+          <div class="gated-unlocked-box" data-gated-unlocked>
+            <span><strong>{'Catálogo PDF 2026 Desbloqueado:' if is_es else '2026 Master PDF Catalog Unlocked:'}</strong> MingTu-Master-Suspension-Catalog-2026.pdf</span>
+            <a class="btn btn-primary btn-sm" href="/assets/docs/MingTu-Master-Suspension-Catalog-2026.pdf" download="MingTu-Master-Suspension-Catalog-2026.pdf">{'Descargar PDF Ahora' if is_es else 'Download PDF Now'}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+
+# ==========================================================================
 # 1. HOME PAGE (/)
 # ==========================================================================
 def build_home(canonical_path="/"):
@@ -935,6 +1286,8 @@ def build_home(canonical_path="/"):
         </div>
       </div>
     </section>
+
+    {render_trust_strip("en")}
 
     <section class="section">
       <div class="container">
@@ -1011,12 +1364,18 @@ def build_home(canonical_path="/"):
 
         <div class="photo-grid" style="margin-top:32px;">
           <div class="photo-tile">{img_tag('home-factory-1', 'Forged control arm factory in China')}</div>
-          <div class="photo-tile">{img_tag('home-quality-1', 'Quality control inspection for forged aluminum control arms')}</div>
-          <div class="photo-tile">{img_tag('home-supplier-1', 'Forged control arm supplier production line')}</div>
-          <div class="photo-tile">{img_tag('home-cert-1', 'IATF 16949 certified automotive control arm supplier')}</div>
+          <div class="photo-tile">{img_tag('home-quality-1', 'ISO 45001:2018 Certificate — Zhejiang MingTu Auto Parts')}</div>
+          <div class="photo-tile">{img_tag('home-supplier-1', 'ISO 14001:2015 Certificate — Zhejiang MingTu Auto Parts')}</div>
+          <div class="photo-tile">{img_tag('home-cert-1', 'IATF 16949:2016 NQA Certificate — Zhejiang MingTu Auto Parts')}</div>
         </div>
       </div>
     </section>
+
+    {render_why_mingtu_table("en")}
+
+    {render_testimonials_and_cases("en")}
+
+    {render_gated_catalog_section("en", "download-catalog")}
 
     <section class="section section-alt">
       <div class="container">
@@ -1035,8 +1394,8 @@ def build_home(canonical_path="/"):
           </div>
           <div class="grid-2" style="gap:16px;">
             <div class="card"><div class="card-body"><h3>Direct Factory Access</h3><p style="font-size:14px; margin:0;">No trading company middlemen. Factory-direct pricing and direct engineering communication.</p></div></div>
-            <div class="card"><div class="card-body"><h3>Custom ODM / OEM R&amp;D</h3><p style="font-size:14px; margin:0;">Develop new forged control arms from your samples or 3D drawings in just 30&ndash;45 days.</p></div></div>
-            <div class="card"><div class="card-body"><h3>24-Month Warranty</h3><p style="font-size:14px; margin:0;">24-month or 60,000 km quality warranty against manufacturing defects with PPAP support.</p></div></div>
+            <div class="card"><div class="card-body"><h3>Custom ODM / OEM R&amp;D</h3><p style="font-size:14px; margin:0;">Develop new forged control arms from your samples or 3D drawings in just 20&ndash;35 days first-article.</p></div></div>
+            <div class="card"><div class="card-body"><h3>24-Month Warranty</h3><p style="font-size:14px; margin:0;">24-month or 60,000 km quality warranty against manufacturing defects with PPAP Level 3 support.</p></div></div>
             <div class="card"><div class="card-body"><h3>Global Export Logistics</h3><p style="font-size:14px; margin:0;">Experienced with FOB, CIF, DDP, and EXW shipments via Ningbo, Shanghai, and Guangzhou.</p></div></div>
           </div>
         </div>
@@ -1047,7 +1406,7 @@ def build_home(canonical_path="/"):
       <div class="container">
         <div class="cta-band">
           <div>
-            <span class="section-eyebrow" style="color:#FF8A54;">Upgrade Your Suspension Supply Chain</span>
+            <span class="section-eyebrow" style="color:#FFB088;">Upgrade Your Suspension Supply Chain</span>
             <h2>Source Direct From Zhejiang MingTu Today</h2>
             <p>Send us your OE part list, vehicle models, or sample drawings to receive factory-direct FOB pricing and current stock availability within 24 hours.</p>
           </div>
@@ -1362,6 +1721,8 @@ def build_products_index():
         {render_catalog_widget("/data/catalog/all-parts.json", "All Brands", is_global=True)}
       </div>
     </section>
+
+    {render_gated_catalog_section("en", "products-download-catalog")}
 
     <section class="section">
       <div class="container">
@@ -3505,6 +3866,885 @@ def build_geo_guide_page(g):
     )
 
 # ==========================================================================
+# 14. PHASE 5 MULTILINGUAL SPANISH (/es/) PAGES (13 Pages with hreflang)
+# ==========================================================================
+def build_es_home():
+    website_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+        "url": f"{SITE_URL}/es/",
+        "inLanguage": "es",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": f"{SITE_URL}/es/productos/?q={{search_term_string}}",
+            "query-input": "required name=search_term_string",
+        },
+    }
+    home_ld = [website_ld, make_breadcrumb_ld([("Inicio", "/es/")])]
+
+    ptype_cards = []
+    for pt in ES_PRODUCT_TYPES:
+        cnt = sum(1 for r in ALL_CATALOG_ROWS if r.get("item") in pt["item_matches"])
+        ptype_cards.append(f"""
+        <a class="brand-card" href="/es/productos/{pt['es_slug']}/">
+          <div class="brand-card-top">
+            <h3 style="margin:0; font-size:17px;">{esc(pt['short_name'])}</h3>
+            <span class="sku-badge">{cnt:,} SKUs</span>
+          </div>
+          <p>{esc(pt['lead'])}</p>
+          <span class="brand-card-cta">Ver Especificaciones &rarr;</span>
+        </a>
+        """)
+    ptype_cards.append("""
+        <a class="brand-card" href="/es/productos/vehiculos-electricos-chinos/">
+          <div class="brand-card-top">
+            <h3 style="margin:0; font-size:17px;">Autos El&eacute;ctricos Chinos (EV)</h3>
+            <span class="sku-badge">30+ Nuevos 2026</span>
+          </div>
+          <p>Brazos de control forjados para BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi H5/H9/HS5 y Xpeng.</p>
+          <span class="brand-card-cta">Ver Cat&aacute;logo EV Chino &rarr;</span>
+        </a>
+    """)
+
+    brand_cards = []
+    for eb in ES_BRAND_PAGES:
+        en_slug = eb["en_slug"]
+        b_meta = BRAND_CARDS_META[en_slug]
+        b_sum = next(x for x in CATALOG_SUMMARY if x["slug"] == en_slug)
+        photo_cnt = count_brand_photos(en_slug)
+        icon_url = b_meta.get("catalog_icon")
+        grid_icon_url = icon_url
+        if icon_url and icon_url.endswith(".webp"):
+            cand = icon_url[:-5] + "-thumb.webp"
+            if os.path.exists(os.path.join(ROOT, cand.lstrip("/"))):
+                grid_icon_url = cand
+        icon_html = (
+            f'<div class="brand-card-icon"><img src="{asset_url(grid_icon_url)}" alt="{esc(eb["brand_es"])} — brazos de control de aluminio forjado" loading="lazy" decoding="async" width="144" height="108" /></div>'
+            if grid_icon_url
+            else ""
+        )
+        brand_cards.append(f"""
+        <a class="brand-card has-icon" href="/es/productos/{eb['es_slug']}/">
+          <div class="brand-card-body-row">
+            <div class="brand-card-info">
+              <div class="brand-card-top">
+                <h3 style="margin:0; font-size:17px;">{esc(eb['brand_es'])}</h3>
+                <span class="sku-badge">{b_sum['count']} SKUs</span>
+              </div>
+              <p>{esc(eb['models_es'])}</p>
+            </div>
+            {icon_html}
+          </div>
+          <div class="brand-card-footer">
+            <span class="brand-card-cta">Ver Cat&aacute;logo y N&deg; OE &rarr;</span>
+            <span class="photo-count-badge">{photo_cnt} Fotos Reales</span>
+          </div>
+        </a>
+        """)
+
+    body = f"""
+    <section class="hero">
+      {img_tag('hero-home', 'Brazos de control de aluminio forjado, rótulas, terminales y bieletas fabricados por Zhejiang MingTu', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-kicker">F&aacute;brica Certificada IATF 16949:2016 &bull; Ruian, Zhejiang, China</span>
+        <h1>Fabricante de Brazos de Control de Aluminio Forjado</h1>
+        <p class="hero-lead">
+          Proveedor directo para marcas OEM y distribuidores aftermarket con m&aacute;s de 7,000 SKUs ({TOTAL_SKUS:,} en l&iacute;nea) de brazos de control, bieletas, r&oacute;tulas, terminales de direcci&oacute;n y bujes. Prensas de forjado de 650T&ndash;3,000T, CNC de 4/5 ejes (&plusmn;0.02 mm) y laboratorio propio.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/es/productos/">Buscar {TOTAL_SKUS:,} SKUs en L&iacute;nea</a>
+          <a class="btn btn-outline-light" href="/es/contacto/">Solicitar Cotizaci&oacute;n (RFQ)</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp Directo</a>
+        </div>
+        <form id="hero-oe-search-form" data-search-base="/es/productos/" class="hero-search" role="search">
+          <input id="hero-oe-search-input" type="search" placeholder="Buscar N&deg; OE / MT o veh&iacute;culo" aria-label="Buscar número OE o MT" />
+          <button type="submit" class="btn btn-primary">Buscar Cat&aacute;logo</button>
+        </form>
+        <div class="hero-search-hint">
+          B&uacute;squedas populares:
+          <button type="button" data-sample-q="1044321-00-F">1044321-00-F (Tesla)</button>
+          <button type="button" data-sample-q="31126777851">31126777851 (BMW E46)</button>
+          <button type="button" data-sample-q="8E0407505A">8E0407505A (Audi A4)</button>
+          <button type="button" data-sample-q="2023302607">2023302607 (Mercedes)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-strip" aria-label="Especificaciones Clave de Fábrica">
+      <div class="container">
+        <div class="spec-grid">
+          <div class="spec-item">
+            <div class="spec-val">30,000<span> m&sup2;</span></div>
+            <div class="spec-label">Planta Propia Integrada</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">7,000<span>+</span></div>
+            <div class="spec-label">SKUs en 5 L&iacute;neas &bull; MOQ 1 Caja</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">650T&ndash;3,000<span>T</span></div>
+            <div class="spec-label">Prensas de Forjado en Caliente</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">&plusmn;0.02<span>mm</span></div>
+            <div class="spec-label">40+ Centros CNC de 4 y 5 Ejes</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">24<span> Meses</span></div>
+            <div class="spec-label">Garant&iacute;a o 60,000 km</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {render_trust_strip("es")}
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Marcas de Mayor Demanda con Fotos Reales de F&aacute;brica</span>
+            <h2>Cat&aacute;logos Principales por Plataforma Vehicular</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/es/productos/">Ver Todos los {TOTAL_SKUS:,} SKUs &rarr;</a>
+        </div>
+        <div class="grid-2">
+          {''.join(brand_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Suministro Integral de Chasis y Suspensi&oacute;n</span>
+          <h2>5 L&iacute;neas de Producto + Programa EV Chino 2026</h2>
+        </div>
+        <div class="grid-3">
+          {''.join(ptype_cards)}
+        </div>
+      </div>
+    </section>
+
+    {render_why_mingtu_table("es")}
+
+    {render_testimonials_and_cases("es")}
+
+    {render_gated_catalog_section("es", "es-home-download-catalog")}
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>&iquest;Necesita Cotizaci&oacute;n Directa de F&aacute;brica?</h2>
+            <p>Env&iacute;e su listado de n&uacute;meros OE o c&oacute;digos MT a Sarah Song (sarah@controlarmcn.com / sarah@zjmingtu.com) y reciba precios FOB, CIF o DDP en 24 horas.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/es/contacto/">Solicitar Cotizaci&oacute;n</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Fabricante de Brazos de Control de Aluminio Forjado (IATF 16949) | Zhejiang MingTu",
+        description=f"Fábrica directa IATF 16949 en China de brazos de control de aluminio forjado 6061-T6 / 6082-T6, bieletas, rótulas, terminales y bujes. 7,000+ SKUs ({TOTAL_SKUS:,} en línea), MOQ 1 caja.",
+        canonical_path="/es/",
+        active_nav="home",
+        body_html=body,
+        json_ld=home_ld,
+        preload_image=img_src("hero-home"),
+        lang="es",
+    )
+
+
+def build_es_products():
+    brand_cards = []
+    for eb in ES_BRAND_PAGES:
+        en_slug = eb["en_slug"]
+        b_meta = BRAND_CARDS_META[en_slug]
+        b_sum = next(x for x in CATALOG_SUMMARY if x["slug"] == en_slug)
+        photo_cnt = count_brand_photos(en_slug)
+        icon_url = b_meta.get("catalog_icon")
+        grid_icon_url = icon_url
+        if icon_url and icon_url.endswith(".webp"):
+            cand = icon_url[:-5] + "-thumb.webp"
+            if os.path.exists(os.path.join(ROOT, cand.lstrip("/"))):
+                grid_icon_url = cand
+        icon_html = (
+            f'<div class="brand-card-icon"><img src="{asset_url(grid_icon_url)}" alt="{esc(eb["brand_es"])} — catálogo de suspensión forjada" loading="lazy" decoding="async" width="144" height="108" /></div>'
+            if grid_icon_url
+            else ""
+        )
+        brand_cards.append(f"""
+        <a class="brand-card has-icon" href="/es/productos/{eb['es_slug']}/">
+          <div class="brand-card-body-row">
+            <div class="brand-card-info">
+              <div class="brand-card-top">
+                <h3 style="margin:0; font-size:17px;">{esc(eb['brand_es'])}</h3>
+                <span class="sku-badge">{b_sum['count']} SKUs</span>
+              </div>
+              <p>{esc(eb['models_es'])}</p>
+            </div>
+            {icon_html}
+          </div>
+          <div class="brand-card-footer">
+            <span class="brand-card-cta">Explorar Cat&aacute;logo &rarr;</span>
+            <span class="photo-count-badge">{photo_cnt} Fotos Reales</span>
+          </div>
+        </a>
+        """)
+
+    ptype_cards = []
+    for pt in ES_PRODUCT_TYPES:
+        cnt = sum(1 for r in ALL_CATALOG_ROWS if r.get("item") in pt["item_matches"])
+        ptype_cards.append(f"""
+        <a class="brand-card" href="/es/productos/{pt['es_slug']}/">
+          <div class="brand-card-top">
+            <h3 style="margin:0; font-size:17px;">{esc(pt['short_name'])}</h3>
+            <span class="sku-badge">{cnt:,} SKUs</span>
+          </div>
+          <p>{esc(pt['lead'])}</p>
+          <span class="brand-card-cta">Ver Especificaciones &rarr;</span>
+        </a>
+        """)
+    ptype_cards.append("""
+        <a class="brand-card" href="/es/productos/vehiculos-electricos-chinos/">
+          <div class="brand-card-top">
+            <h3 style="margin:0; font-size:17px;">Autos El&eacute;ctricos Chinos (EV)</h3>
+            <span class="sku-badge">30+ Nuevos 2026</span>
+          </div>
+          <p>Brazos de control forjados para BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi y Xpeng.</p>
+          <span class="brand-card-cta">Explorar Cat&aacute;logo EV &rarr;</span>
+        </a>
+    """)
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag('products-1', 'Catálogo de brazos de control y suspensión forjada Zhejiang MingTu', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/es/">Inicio</a><span>/</span><span>Productos</span>
+        </nav>
+        <h1>Cat&aacute;logo de Brazos de Control y Piezas de Suspensi&oacute;n</h1>
+        <p>M&aacute;s de 7,000 SKUs totales de suministro directo de f&aacute;brica ({TOTAL_SKUS:,} SKUs en l&iacute;nea con referencias cruzadas OE). Filtre por n&uacute;mero OE, c&oacute;digo MT, marca o tipo de pieza y agregue a su cotizaci&oacute;n RFQ.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Explorar por L&iacute;nea de Producto</span>
+          <h2>5 L&iacute;neas de Suspensi&oacute;n + Serie EV China</h2>
+        </div>
+        <div class="grid-3">{''.join(ptype_cards)}</div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Marcas Principales en Espa&ntilde;ol</span>
+          <h2>Cat&aacute;logos Destacados con Fotograf&iacute;a Real de Planta</h2>
+          <p>Tambi&eacute;n cubrimos <a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar</a>, <a href="/products/volvo-suspension-parts/">Volvo</a>, <a href="/products/ford-lincoln-suspension-parts/">Ford / Lincoln / Mazda</a>, <a href="/products/chevrolet-suspension-parts/">Chevrolet / GM</a>, <a href="/products/chrysler-dodge-jeep/">Chrysler / Dodge / Jeep</a>, <a href="/products/japanese-car-suspension-parts/">Autos Japoneses</a> y <a href="/products/hyundai-and-kia-suspension-parts/">Hyundai / Kia</a>.</p>
+        </div>
+        <div class="grid-2">{''.join(brand_cards)}</div>
+      </div>
+    </section>
+
+    <section class="section" id="busqueda-global">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Buscador en Vivo de Referencias Cruzadas OE</span>
+            <h2>Buscar en los {TOTAL_SKUS:,} SKUs en L&iacute;nea</h2>
+            <p style="margin:0;">Haga clic en <strong>+ Quote</strong> en cualquier pieza para sumarla a su lista RFQ o exporte los resultados filtrados a CSV.</p>
+          </div>
+          <a class="btn btn-primary" href="/es/contacto/">Solicitar Excel Completo (7,000+ SKUs)</a>
+        </div>
+        {render_catalog_widget("/data/catalog/all-parts.json", "All Brands", is_global=True)}
+      </div>
+    </section>
+
+    {render_gated_catalog_section("es", "es-products-download-catalog")}
+    """
+    return render_layout(
+        title=f"Catálogo de Brazos de Control y Suspensión ({TOTAL_SKUS:,} SKUs en Línea) | MingTu",
+        description=f"Busque entre {TOTAL_SKUS:,} SKUs en línea (7,000+ en fábrica) de brazos de control forjados, bieletas, rótulas, terminales y bujes para Tesla, Audi, BMW y Mercedes.",
+        canonical_path="/es/productos/",
+        active_nav="products",
+        body_html=body,
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
+        json_ld=make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/")]),
+        preload_image=img_src("products-1"),
+        lang="es",
+    )
+
+
+def build_es_contact():
+    body = f"""
+    <section class="page-banner">
+      {img_tag('home-factory-1', 'Planta de Zhejiang MingTu Auto Parts en Ruian, Zhejiang', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span>/</span><span>Contacto y Cotizaci&oacute;n</span></nav>
+        <h1>Contacto y Solicitud de Cotizaci&oacute;n (RFQ)</h1>
+        <p>Atenci&oacute;n directa de f&aacute;brica con soporte t&eacute;cnico en exportaci&oacute;n. Comparta sus n&uacute;meros OE, cantidades estimadas o planos 3D para recibir cotizaci&oacute;n en menos de 24 horas.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2 grid-contact">
+          <div class="card">
+            <div class="card-body card-body-lg">
+              <span class="section-eyebrow">Cotizaci&oacute;n Directa de F&aacute;brica</span>
+              <h2 style="margin-bottom:8px;">Env&iacute;e su Solicitud de Repuestos</h2>
+              <p style="font-size:14.5px; margin-bottom:22px;">Las piezas que haya a&ntilde;adido con <strong>+ Quote</strong> se precargan autom&aacute;ticamente abajo. Su solicitud llega directamente a <strong>sarah@controlarmcn.com</strong> (CC: <strong>sarah@zjmingtu.com</strong>) o puede enviarla por WhatsApp.</p>
+
+              <form id="mt-rfq-form">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="rfq-name">Su Nombre *</label>
+                    <input id="rfq-name" type="text" class="input" required placeholder="Ej. Carlos M&eacute;ndez" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-company">Nombre de la Empresa *</label>
+                    <input id="rfq-company" type="text" class="input" required placeholder="Ej. Autopartes del Norte S.A." />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-email">Correo Empresarial *</label>
+                    <input id="rfq-email" type="email" class="input" required placeholder="compras@empresa.com" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-phone">WhatsApp / Tel&eacute;fono</label>
+                    <input id="rfq-phone" type="tel" class="input" placeholder="+52 / +34 / +1 / +57 ..." />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-country">Pa&iacute;s / Puerto de Destino</label>
+                    <input id="rfq-country" type="text" class="input" placeholder="Ej. M&eacute;xico (Manzanillo) / Espa&ntilde;a (Valencia)" />
+                  </div>
+                  <div class="form-field">
+                    <label for="rfq-incoterm">Incoterm Preferido</label>
+                    <select id="rfq-incoterm" class="select">
+                      <option value="FOB Ningbo / Shanghai">FOB Ningbo / Shanghai</option>
+                      <option value="CIF">CIF (Costo, Seguro y Flete)</option>
+                      <option value="DDP">DDP (Entregado Derechos Pagados)</option>
+                      <option value="EXW">EXW (En F&aacute;brica)</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label for="rfq-parts">N&uacute;meros OE / C&oacute;digos MT / Cantidades / Requisitos *</label>
+                    <textarea id="rfq-parts" class="textarea" required placeholder="Ejemplo:&#10;1. OE 1044321-00-F (Tesla Model 3 Superior Izq) - 100 pzas&#10;2. OE 31126777851 (BMW E46 Inferior Izq) - 200 pzas"></textarea>
+                  </div>
+                </div>
+                <div id="rfq-status" class="rfq-status" style="margin-top:14px;" role="status" aria-live="polite"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+                  <button type="submit" id="rfq-submit-btn" class="btn btn-primary">Enviar Cotizaci&oacute;n por Correo</button>
+                  <button type="button" id="rfq-send-whatsapp" class="btn btn-whatsapp">Enviar por WhatsApp</button>
+                  <button type="button" id="rfq-copy-btn" class="btn btn-outline">Copiar Texto</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="contact-card">
+              <span class="section-eyebrow">Sede de F&aacute;brica</span>
+              <h2 style="margin-bottom:8px; font-size:1.25rem;">Zhejiang MingTu Auto Parts Co., Ltd.</h2>
+              <div class="contact-row">
+                <span class="contact-label">Direcci&oacute;n de Planta</span>
+                <span class="contact-val">No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Ventas Internacionales (Sarah Song)</span>
+                <span class="contact-val">
+                  <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a><br />
+                  <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
+                </span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">WhatsApp Directo</span>
+                <span class="contact-val"><a href="https://wa.me/8613587992001" target="_blank" rel="noopener">+86-13587992001</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Tel&eacute;fono</span>
+                <span class="contact-val"><a href="tel:+8657766751198">+86-577-66751198</a> / <a href="tel:+8657766751197">66751197</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Puertos de Embarque</span>
+                <span class="contact-val">Ningbo, Shanghai y Guangzhou</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="map-frame">
+                <iframe
+                  title="Ubicación de fábrica Zhejiang MingTu Auto Parts — Ruian, Zhejiang, China"
+                  src="https://maps.google.com/maps?q=27.683518,120.681785+(Zhejiang+MingTu+Auto+Parts+Co.,+Ltd.)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+              </div>
+              <div class="card-body">
+                <h3 style="margin-bottom:4px; font-size:1.05rem;">Visite Nuestra Planta en Ruian, Zhejiang</h3>
+                <p style="font-size:13.5px; margin:0;">No.655, Dongyi Rd., Nanbing Street, Ruian Hi-Tech Industrial Park (浙江名途汽车配件有限公司). Recibimos auditor&iacute;as presenciales, inspecciones SGS/TUV y recorridos en vivo por videollamada.</p>
+                <div class="map-actions">
+                  <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=27.683518,120.681785" target="_blank" rel="noopener">Abrir en Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Contacto y Cotización Directa de Fábrica (RFQ) | Zhejiang MingTu",
+        description="Contacte a Zhejiang MingTu Auto Parts en Ruian, Zhejiang, China para cotizaciones de brazos de control forjados. Correo sarah@controlarmcn.com / sarah@zjmingtu.com o WhatsApp +86-13587992001.",
+        canonical_path="/es/contacto/",
+        active_nav="contact",
+        body_html=body,
+        json_ld=make_breadcrumb_ld([("Inicio", "/es/"), ("Contacto", "/es/contacto/")]),
+        preload_image=img_src("home-factory-1"),
+        lang="es",
+    )
+
+
+def build_es_brand_page(eb):
+    es_slug = eb["es_slug"]
+    en_slug = eb["en_slug"]
+    brand_es = eb["brand_es"]
+    canonical = f"/es/productos/{es_slug}/"
+    b_sum = next(x for x in CATALOG_SUMMARY if x["slug"] == en_slug)
+    meta = BRAND_CARDS_META[en_slug]
+    count = b_sum["count"]
+    brand_rows = BRAND_CATALOGS.get(en_slug, [])
+    photo_rows = [r for r in brand_rows if r.get("img")]
+
+    pills = "\n".join(
+        f'<a class="brand-pill {"active" if x["es_slug"] == es_slug else ""}" href="/es/productos/{x["es_slug"]}/">{esc(x["brand_es"])}</a>'
+        for x in ES_BRAND_PAGES
+    ) + ' <a class="brand-pill" href="/es/productos/vehiculos-electricos-chinos/">EV Chinos</a> <a class="brand-pill" href="/es/productos/">Todos los SKUs</a>'
+
+    cards_html = []
+    for r in photo_rows[:24]:
+        oe_primary = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+        w_attr = f' width="{int(r["w"])}"' if r.get("w") else ""
+        h_attr = f' height="{int(r["h"])}"' if r.get("h") else ""
+        part_url = r.get("part_url") or f"/products/{en_slug}/"
+        cards_html.append(
+            f"""<figure class="sku-seo-card" data-seo-mt="{esc(r['mt'])}">
+              <div class="sku-seo-img-wrap">
+                <img src="{esc(r['img'])}" alt="{esc(brand_es)} {esc(r['item'])} OE {esc(oe_primary)} — MT {esc(r['mt'])}"{w_attr}{h_attr} loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="sku-seo-cap">
+                <span class="sku-seo-mt">{esc(r['mt'])} &middot; {esc(r['item'])}</span>
+                <span class="sku-seo-oe">OE: {esc(oe_primary)}</span>
+                <span class="sku-seo-app">{esc(r['app'])}</span>
+                <a class="sku-seo-link" href="{esc(part_url)}">Ver Ficha T&eacute;cnica &rarr;</a>
+              </figcaption>
+            </figure>"""
+        )
+
+    icon_url = meta.get("catalog_icon")
+    og_icon = meta.get("catalog_icon_og")
+    icon_alt = f"Serie de brazos de control forjados para {brand_es} — Zhejiang MingTu"
+    banner_icon_html = (
+        f"""<button type="button" class="banner-icon-card" data-lightbox-static="{esc(asset_url(icon_url))}" data-lightbox-title="{esc(brand_es)}" data-lightbox-caption="{esc(icon_alt)}" aria-label="Ampliar foto de catálogo {esc(brand_es)}">
+              <img src="{esc(asset_url(icon_url))}" alt="{esc(icon_alt)}" width="360" height="270" fetchpriority="high" decoding="async" />
+              <span class="banner-icon-caption">Serie de F&aacute;brica &bull; Clic para Ampliar</span>
+            </button>"""
+        if icon_url
+        else ""
+    )
+    banner_inner_cls = "container page-banner-inner page-banner-split" if icon_url else "container page-banner-inner"
+
+    es_faqs = [
+        (
+            f"¿Cuál es el pedido mínimo (MOQ) y la garantía para brazos de control {brand_es}?",
+            f"Para referencias {brand_es} en inventario, el pedido mínimo (MOQ) es de solo 1 caja completa para facilitar pruebas de mercado. Para desarrollos ODM o lotes dedicados, el MOQ es de 200 piezas por modelo. Todos nuestros productos cuentan con garantía de fábrica de 24 meses o 60,000 km.",
+        ),
+        (
+            f"¿Qué aleación y proceso utilizan en los brazos de suspensión {brand_es}?",
+            "Utilizamos lingotes certificados de aluminio 6061-T6 y 6082-T6 forjados en caliente en nuestras prensas de 650T–3,000T, con tratamiento térmico T6 en planta, mecanizado CNC de 4 y 5 ejes (±0.02 mm) y verificación 3D CMM bajo certificación IATF 16949:2016 (NQA #0559540).",
+        ),
+        (
+            f"¿Ofrecen envíos DDP y marca privada para distribuidores en Latinoamérica, España y EE. UU.?",
+            "Sí. Exportamos bajo términos FOB (Ningbo/Shanghai/Guangzhou), CIF, EXW y DDP puerta a puerta, con grabado láser de su marca y cajas impresas personalizadas.",
+        ),
+    ]
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(es_faqs)
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in es_faqs
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag('hero-home', eb['h1'], cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="{banner_inner_cls}">
+        <div class="page-banner-copy">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/es/">Inicio</a><span>/</span>
+            <a href="/es/productos/">Productos</a><span>/</span>
+            <span>{esc(brand_es)}</span>
+          </nav>
+          <h1>{esc(eb['h1'])}</h1>
+          <p>{esc(eb['lead'])}</p>
+          <div class="banner-actions">
+            <a class="btn btn-primary btn-sm" href="#fotos-fabrica">Ver Fotos Reales ({len(photo_rows)} SKUs) &darr;</a>
+            <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+        {banner_icon_html}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills" aria-label="Cambiar marca vehicular">{pills}</div>
+        {render_catalog_widget(f"/data/catalog/{en_slug}.json", b_sum["brand"], is_global=False)}
+      </div>
+    </section>
+
+    <section class="section section-alt" id="fotos-fabrica" style="content-visibility:auto; contain-intrinsic-size: 900px;">
+      <div class="container">
+        <span class="section-eyebrow">Fotograf&iacute;a Real de F&aacute;brica</span>
+        <h2>Muestra de Piezas {esc(brand_es)} Fotografiadas en Planta ({len(photo_rows)} SKUs con Foto)</h2>
+        <p>Piezas reales de aluminio forjado fabricadas en nuestra planta de Ruian, Zhejiang. Haga clic en cualquier ficha t&eacute;cnica para ver referencias cruzadas OE y a&ntilde;adir a su cotizaci&oacute;n RFQ.</p>
+        <div class="sku-seo-gallery">{''.join(cards_html)}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose" style="max-width:920px;">
+          <span class="section-eyebrow">Gu&iacute;a T&eacute;cnica y Suministro B2B</span>
+          {eb['prose_html']}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="max-width:920px;">
+        <span class="section-eyebrow">Preguntas Frecuentes Mayoristas</span>
+        <h2>Preguntas Frecuentes &mdash; Suspensi&oacute;n {esc(brand_es)}</h2>
+        <div class="accordion-list">{faq_html}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>&iquest;Desea Lista de Precios de F&aacute;brica para {esc(brand_es)}?</h2>
+            <p>Env&iacute;e sus c&oacute;digos OE a Sarah Song (sarah@controlarmcn.com / sarah@zjmingtu.com) para recibir disponibilidad de stock y cotizaci&oacute;n FOB/CIF/DDP en 24 horas.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/es/contacto/">Solicitar Cotizaci&oacute;n</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=eb["title"],
+        description=eb["description"],
+        canonical_path=canonical,
+        active_nav="products",
+        body_html=body,
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
+        json_ld=[
+            make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/"), (brand_es, canonical)]),
+            faq_ld,
+        ],
+        og_image=og_icon,
+        og_image_alt=icon_alt if og_icon else None,
+        og_image_dims=(1200, 900) if og_icon else None,
+        preload_image=asset_url(icon_url) if icon_url else img_src("hero-home"),
+        lang="es",
+    )
+
+
+def build_es_product_type_page(pt):
+    es_slug = pt["es_slug"]
+    canonical = f"/es/productos/{es_slug}/"
+    matching_rows = [r for r in ALL_CATALOG_ROWS if r.get("item") in pt["item_matches"]]
+    total_cnt = len(matching_rows)
+
+    # Pick 12 representative SKUs across brands (photographed first)
+    featured = []
+    seen_urls = set()
+    for photo_first in (True, False):
+        for r in matching_rows:
+            if len(featured) >= 12:
+                break
+            if bool(r.get("img")) != photo_first:
+                continue
+            pu = r.get("part_url")
+            if not pu or pu in seen_urls:
+                continue
+            seen_urls.add(pu)
+            featured.append(r)
+
+    feat_cards = []
+    for r in featured:
+        oe_primary = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+        mt_lbl = str(r.get("mt") or "").strip() or "Bajo pedido"
+        thumb_html = (
+            f'<div class="sku-seo-img-wrap" style="margin-bottom:10px; border-radius:8px; overflow:hidden;"><img src="{esc(r["img"])}" alt="{esc(pt["short_name"])} {esc(r["brand"])} OE {esc(oe_primary)}" width="{int(r.get("w") or 400)}" height="{int(r.get("h") or 300)}" loading="lazy" decoding="async" /></div>'
+            if r.get("img")
+            else ""
+        )
+        feat_cards.append(f"""
+        <a class="part-related-card" href="{esc(r['part_url'])}">
+          <div>
+            {thumb_html}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="sku-badge">MT {esc(mt_lbl)}</span>
+              <span style="font-size:12px; color:var(--ink-500);">{esc(r['brand'])}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:12.5px; font-weight:600; color:var(--ink-900); margin-bottom:4px; word-break:break-word;">OE: {esc(oe_primary)}</div>
+            <div style="font-size:13px; color:var(--ink-700); margin-bottom:6px;">{esc(r.get('desc'))}</div>
+            <div style="font-size:12.5px; color:var(--ink-500); margin-bottom:10px;">{esc(r.get('app'))}</div>
+          </div>
+          <span class="brand-card-cta">Ver Ficha T&eacute;cnica &rarr;</span>
+        </a>
+        """)
+
+    pills = "\n".join(
+        f'<a class="brand-pill {"active" if x["es_slug"] == es_slug else ""}" href="/es/productos/{x["es_slug"]}/">{esc(x["short_name"])}</a>'
+        for x in ES_PRODUCT_TYPES
+    ) + ' <a class="brand-pill" href="/es/productos/vehiculos-electricos-chinos/">EV Chinos</a>'
+
+    es_faqs = [
+        (
+            f"¿Qué certificaciones respaldan los {pt['short_name'].lower()} de Zhejiang MingTu?",
+            "Toda nuestra producción se realiza en nuestra planta integrada de 30,000 m² en Ruian, Zhejiang, certificada IATF 16949:2016 (NQA #0559540, vigente hasta el 19 de diciembre de 2027), ISO 14001:2015 e ISO 45001:2018.",
+        ),
+        (
+            f"¿Cuál es el pedido mínimo (MOQ) y la garantía en {pt['short_name'].lower()}?",
+            "Ofrecemos MOQ desde 1 caja completa en referencias en stock (200 piezas por modelo para producción dedicada/ODM) y garantía de fábrica de 24 meses o 60,000 km.",
+        ),
+    ]
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(es_faqs)
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in es_faqs
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag(pt['hero_img'], pt['h1'], cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/es/">Inicio</a><span>/</span>
+          <a href="/es/productos/">Productos</a><span>/</span>
+          <span>{esc(pt['short_name'])}</span>
+        </nav>
+        <h1>{esc(pt['h1'])}</h1>
+        <p>{esc(pt['lead'])} &mdash; <strong>{total_cnt:,} SKUs verificados en l&iacute;nea</strong> dentro de nuestro cat&aacute;logo total de 7,000+ referencias.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">{pills}</div>
+        <div class="prose" style="max-width:920px;">
+          <span class="section-eyebrow">Ingenier&iacute;a de Chasis IATF 16949:2016</span>
+          {pt['body_html']}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="featured-parts" style="content-visibility:auto; contain-intrinsic-size: 900px;">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <span class="section-eyebrow">Fichas T&eacute;cnicas Destacadas</span>
+            <h2>SKUs Verificados de {esc(pt['short_name'])}</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/es/productos/">Buscar Todos ({total_cnt:,}) &rarr;</a>
+        </div>
+        <div class="grid-3">{''.join(feat_cards)}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:920px;">
+        <span class="section-eyebrow">Preguntas Frecuentes</span>
+        <h2>Consultas Frecuentes sobre {esc(pt['short_name'])}</h2>
+        <div class="accordion-list">{faq_html}</div>
+        <div class="cta-band" style="margin-top:40px;">
+          <div>
+            <h2>Solicite Cotizaci&oacute;n de {esc(pt['short_name'])}</h2>
+            <p>Env&iacute;e sus n&uacute;meros OE a Sarah Song para recibir precios de f&aacute;brica, plazos de entrega y opciones FOB/CIF/DDP.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/es/contacto/">Solicitar Cotizaci&oacute;n</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=pt["title"],
+        description=pt["description"],
+        canonical_path=canonical,
+        active_nav="products",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/"), (pt["short_name"], canonical)]),
+            faq_ld,
+        ],
+        preload_image=img_src(pt["hero_img"]),
+        lang="es",
+    )
+
+
+def build_es_chinese_ev():
+    ev = ES_CHINESE_EV
+    canonical = f"/es/productos/{ev['es_slug']}/"
+    launch_trs = "\n".join(
+        f'<tr><td><strong>{esc(b)}</strong></td><td>{esc(m)}</td><td class="oe-cell">{esc(ref)}</td><td>{esc(scope)}</td><td><span class="sku-badge">{esc(st)}</span></td></tr>'
+        for b, m, ref, scope, st in CHINESE_EV_PAGE["new_launch_rows"]
+    )
+    es_faqs = [
+        (
+            "¿Para qué marcas de autos eléctricos chinos fabrica MingTu brazos de control?",
+            "Fabricamos brazos de control de aluminio forjado 6061-T6 / 6082-T6 para BYD, Zeekr (incluido Zeekr 007 MTK8515/8516), NIO (ET5/ES6 MTK8800/8803), Li Auto (L6 MTK8405/8406), Hongqi (H5/H9/HS5 OE 2904025-HT01 / 2904030-HT01 / 2904125-DA01) y Xpeng.",
+        ),
+        (
+            "¿Pueden desarrollar moldes nuevos para modelos EV chinos recién llegados a mi mercado?",
+            "Sí. Nuestro equipo de más de 30 ingenieros de I+D realiza escaneo 3D óptico, análisis FEA y fabricación propia de troqueles, entregando primeras muestras forjadas en 20–35 días.",
+        ),
+    ]
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(es_faqs)
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in es_faqs
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag('news-4', 'Brazos de control de aluminio forjado para autos eléctricos chinos BYD Zeekr NIO Li Auto Hongqi Xpeng', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/es/">Inicio</a><span>/</span>
+          <a href="/es/productos/">Productos</a><span>/</span>
+          <span>Veh&iacute;culos El&eacute;ctricos Chinos</span>
+        </nav>
+        <h1>{esc(ev['h1'])}</h1>
+        <p>{esc(ev['lead'])}</p>
+        <div class="banner-actions">
+          <a class="btn btn-primary btn-sm" href="/es/contacto/">Solicitar Cat&aacute;logo Excel EV 2026</a>
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">
+          <a class="brand-pill" href="/es/productos/brazos-de-control/">Brazos de Control</a>
+          <a class="brand-pill" href="/es/productos/tesla/">Tesla EV (31 SKUs)</a>
+          <a class="brand-pill active" href="/es/productos/vehiculos-electricos-chinos/">EV Chinos</a>
+          <a class="brand-pill" href="/es/productos/">Todos los {TOTAL_SKUS:,} SKUs</a>
+        </div>
+        <div class="section-header">
+          <span class="section-eyebrow">Nuevo Lanzamiento 2026 &mdash; 30+ Moldes Nuevos</span>
+          <h2>Matriz de Referencias EV y NEV de Alta Demanda</h2>
+          <p>Fabricados en nuestra planta integrada de 30,000 m&sup2; certificada IATF 16949:2016 (NQA #0559540) con prensas de 650T&ndash;3,000T y m&aacute;s de 40 centros CNC de 4 y 5 ejes.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Marca EV</th>
+                <th>Modelos y Plataformas</th>
+                <th>Referencias MT / OE de Muestra</th>
+                <th>Alcance de Componentes</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>{launch_trs}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="max-width:920px;">
+        <div class="prose" style="max-width:none;">
+          <h2>Suministro Directo para Flotas BYD, Zeekr, NIO, Li Auto, Hongqi y Xpeng en M&eacute;xico, Latinoam&eacute;rica y Europa</h2>
+          <p>El r&aacute;pido crecimiento de veh&iacute;culos el&eacute;ctricos chinos en M&eacute;xico, Brasil, Chile, Colombia, Espa&ntilde;a y Europa ha generado una fuerte demanda de repuestos de suspensi&oacute;n con calidad de equipo original. Sus bater&iacute;as de 2,000&ndash;2,600 kg y alto par instant&aacute;neo requieren <strong>brazos de control de aluminio forjado 6061-T6 / 6082-T6</strong> con tratamiento t&eacute;rmico T6 en planta y tolerancia CNC &plusmn;0.02 mm.</p>
+          <p>Zhejiang MingTu ofrece MOQ desde <strong>1 caja completa</strong> en referencias disponibles, desarrollo ODM de moldes nuevos en <strong>20&ndash;35 d&iacute;as</strong>, garant&iacute;a de <strong>24 meses / 60,000 km</strong> y env&iacute;os FOB, CIF, EXW o DDP.</p>
+        </div>
+        <div style="margin-top:36px;">
+          <span class="section-eyebrow">Preguntas Frecuentes</span>
+          <h2>Consultas sobre Repuestos EV Chinos</h2>
+          <div class="accordion-list">{faq_html}</div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=ev["title"],
+        description=ev["description"],
+        canonical_path=canonical,
+        active_nav="products",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/"), ("Vehículos Eléctricos Chinos", canonical)]),
+            faq_ld,
+        ],
+        preload_image=img_src("news-4"),
+        lang="es",
+    )
+
+
+# ==========================================================================
 # GENERATE ALL FILES
 # ==========================================================================
 def write_sitemaps(urls_for_sitemap, chunk_size=5000):
@@ -3603,6 +4843,56 @@ def main():
     emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
     write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
+
+    # Phase 5: 13 Spanish (/es/) Pages with bidirectional hreflang
+    es_pages_built = 0
+    emit("es/index.html", "/es/", build_es_home(), add_redirect=True)
+    es_pages_built += 1
+    emit("es/productos/index.html", "/es/productos/", build_es_products(), add_redirect=True)
+    es_pages_built += 1
+    emit("es/contacto/index.html", "/es/contacto/", build_es_contact(), add_redirect=True)
+    es_pages_built += 1
+    for eb in ES_BRAND_PAGES:
+        emit(
+            f"es/productos/{eb['es_slug']}/index.html",
+            f"/es/productos/{eb['es_slug']}/",
+            build_es_brand_page(eb),
+            add_redirect=True,
+        )
+        es_pages_built += 1
+    for pt in ES_PRODUCT_TYPES:
+        emit(
+            f"es/productos/{pt['es_slug']}/index.html",
+            f"/es/productos/{pt['es_slug']}/",
+            build_es_product_type_page(pt),
+            add_redirect=True,
+        )
+        es_pages_built += 1
+    emit(
+        f"es/productos/{ES_CHINESE_EV['es_slug']}/index.html",
+        f"/es/productos/{ES_CHINESE_EV['es_slug']}/",
+        build_es_chinese_ev(),
+        add_redirect=True,
+    )
+    es_pages_built += 1
+
+    # Phase 5: Auto-generate full 1,837-SKU zero-price B2B CSV export
+    csv_path = os.path.join(ROOT, "assets", "docs", f"MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv")
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+    with open(csv_path, "w", encoding="utf-8-sig", newline="") as cf:
+        writer = csv.writer(cf)
+        writer.writerow(["MT No.", "OE Reference", "Brand", "Part Type", "Position / Description", "Vehicle Application", "Spec Page URL"])
+        for r in ALL_CATALOG_ROWS:
+            mt_val = str(r.get("mt") or "").strip() or "On request - send RFQ"
+            writer.writerow([
+                mt_val,
+                str(r.get("oe") or "").strip(),
+                str(r.get("brand") or "").strip(),
+                str(r.get("item") or "").strip(),
+                str(r.get("desc") or "").strip(),
+                str(r.get("app") or "").strip(),
+                f"{SITE_URL}{r.get('part_url') or '/products/'}",
+            ])
 
     # Generate static SKU part pages (/parts/{brand}/{slug}/)
     parts_built = 0
@@ -3708,6 +4998,19 @@ Sitemap: {SITE_URL}/sitemap.xml
         f"- [{a['title']}]({SITE_URL}/industry-news/{a['slug']}/) ({a['date_iso']})"
         for a in NEWS_ARTICLES
     ]
+    es_lines = [
+        f"- [Inicio en Español]({SITE_URL}/es/)",
+        f"- [Catálogo Completo en Español ({TOTAL_SKUS:,} SKUs)]({SITE_URL}/es/productos/)",
+        f"- [Contacto y Cotización Directa RFQ]({SITE_URL}/es/contacto/)",
+    ] + [
+        f"- [Brazos de Control {eb['brand_es']}]({SITE_URL}/es/productos/{eb['es_slug']}/)"
+        for eb in ES_BRAND_PAGES
+    ] + [
+        f"- [{pt['short_name']}]({SITE_URL}/es/productos/{pt['es_slug']}/)"
+        for pt in ES_PRODUCT_TYPES
+    ] + [
+        f"- [Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng)]({SITE_URL}/es/productos/{ES_CHINESE_EV['es_slug']}/)"
+    ]
 
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
@@ -3733,9 +5036,13 @@ Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing S
 - [Wholesale & Technical FAQs]({SITE_URL}/faqs/)
 - [Industry News & Trade Shows]({SITE_URL}/industry-news/)
 - [Request Factory Quote (RFQ)]({SITE_URL}/contact-us-now/)
+- [Download Full Online SKU CSV ({TOTAL_SKUS:,} SKUs, No Prices)]({SITE_URL}/assets/docs/MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv)
 
 ## Vehicle Platform Catalogs
 {chr(10).join(brand_lines)}
+
+## Spanish Pages (/es/) — Versión en Español
+{chr(10).join(es_lines)}
 
 ## Recent News, Trade Shows & Product Launches
 {chr(10).join(news_lines)}
@@ -3744,8 +5051,9 @@ Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing S
 
     sitemap_files = write_sitemaps(urls_for_sitemap)
     mode_lbl = "PILOT" if pilot_only else "FULL"
-    print(f"[{mode_lbl}] Built {len(urls_for_sitemap)} indexable pages ({parts_built} SKU part pages + {len(oe_pages)} OE index pages + {len(PRODUCT_TYPES)+1} product-type/EV pages + {len(NEWS_ARTICLES)} news articles + {len(GEO_GUIDES)+1} guide pages) + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
+    print(f"[{mode_lbl}] Built {len(urls_for_sitemap)} indexable pages ({parts_built} SKU part pages + {len(oe_pages)} OE index pages + {len(PRODUCT_TYPES)+1} product-type/EV pages + {len(NEWS_ARTICLES)} news articles + {len(GEO_GUIDES)+1} guide pages + {es_pages_built} Spanish /es/ pages) + thank-you + 404.html + CSV ({TOTAL_SKUS} SKUs) + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
 
 if __name__ == "__main__":
     main()
+
 
