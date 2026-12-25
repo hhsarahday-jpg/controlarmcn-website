@@ -42,12 +42,14 @@ BRAND_CARDS_META = {
         "photo": "products-1",
         "catalog_icon": "/assets/images/catalog-icons/audi-control-arm-catalog.webp",
         "catalog_icon_og": "/assets/images/catalog-icons/audi-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Audi, VW & Porsche Forged Aluminum Multi-Link Suspension Control Arm Kit (A4, A6, A8, Q5, Q7) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "bmw-suspension-parts": {
         "models": "BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6",
         "photo": "home-cap-1",
         "catalog_icon": "/assets/images/catalog-icons/bmw-control-arm-catalog.webp",
         "catalog_icon_og": "/assets/images/catalog-icons/bmw-control-arm-catalog.jpg",
+        "catalog_icon_alt": "BMW Forged Aluminum Suspension Control Arm Series (3/5/7 Series, X3, X5, X6) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "chevrolet-suspension-parts": {
         "models": "Cruze, Malibu, Impala, Camaro, Silverado 1500/2500, Tahoe, Traverse, Buick & GMC",
@@ -56,6 +58,9 @@ BRAND_CARDS_META = {
     "tesla-suspension-parts": {
         "models": "Tesla Model 3 (5YJ3), Model Y, Model S, Model X — Heavy-Duty EV Forged Arms",
         "photo": "products-2",
+        "catalog_icon": "/assets/images/catalog-icons/tesla-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/tesla-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Tesla Model 3 & Model Y Heavy-Duty Forged Aluminum EV Front Control Arm Kit (Upper Wishbone & Lower Lateral Arms) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "chrysler-dodge-jeep": {
         "models": "Chrysler 300/300C, Dodge Challenger, Charger, Magnum, Jeep Grand Cherokee, RAM 1500",
@@ -68,6 +73,9 @@ BRAND_CARDS_META = {
     "mercedes-suspension-parts": {
         "models": "Mercedes-Benz C-Class, E-Class, S-Class (W220–W223), GLS, G63 AMG, Vito W447",
         "photo": "products-4",
+        "catalog_icon": "/assets/images/catalog-icons/mercedes-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/mercedes-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Mercedes-Benz Forged Aluminum 8-Piece Multi-Link Suspension Control Arm Kit (C-Class, E-Class, S-Class W220-W223, GLS) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "japanese-car-suspension-parts": {
         "models": "Toyota, Honda, Nissan, Lexus, Infiniti, Subaru — Precision OEM-Fit Arms & Links",
@@ -173,9 +181,18 @@ def render_layout(
     extra_scripts="",
     json_ld=None,
     og_image=None,
+    og_image_alt=None,
+    og_image_dims=None,
 ):
     canonical = f"{SITE_URL}{canonical_path}"
     og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_src('hero-home')}"
+    og_img_alt = og_image_alt or title
+    og_dim_tags = ""
+    if og_image_dims:
+        og_dim_tags = (
+            f'\n  <meta property="og:image:width" content="{int(og_image_dims[0])}" />'
+            f'\n  <meta property="og:image:height" content="{int(og_image_dims[1])}" />'
+        )
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -247,8 +264,12 @@ def render_layout(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{esc(canonical)}" />
-  <meta property="og:image" content="{esc(og_img_url)}" />
+  <meta property="og:image" content="{esc(og_img_url)}" />{og_dim_tags}
+  <meta property="og:image:alt" content="{esc(og_img_alt)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{esc(title)}" />
+  <meta name="twitter:description" content="{esc(description)}" />
+  <meta name="twitter:image" content="{esc(og_img_url)}" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="{img_src('favicon')}" />
   <link rel="apple-touch-icon" href="{img_src('favicon')}" />
@@ -478,9 +499,10 @@ def render_brand_cards_grid():
         slug = b["slug"]
         meta = BRAND_CARDS_META[slug]
         icon_url = meta.get("catalog_icon")
+        icon_alt = meta.get("catalog_icon_alt") or f"{b['brand']} Forged Suspension Parts Catalog"
         photo_count = count_brand_photos(slug)
         icon_html = (
-            f'<div class="brand-card-icon"><img src="{asset_url(icon_url)}" alt="{esc(b["brand"])} Forged Suspension Parts Catalog" loading="lazy" width="144" height="108" /></div>'
+            f'<div class="brand-card-icon"><img src="{asset_url(icon_url)}" alt="{esc(icon_alt)}" loading="lazy" decoding="async" width="144" height="108" /></div>'
             if icon_url
             else ""
         )
@@ -1304,14 +1326,34 @@ def build_brand_page(b):
     photo_count_note = f" &bull; <strong>{len(photo_rows)} with real factory photos</strong>" if photo_rows else ""
     icon_url = meta.get("catalog_icon")
     og_icon = meta.get("catalog_icon_og")
+    icon_alt = meta.get("catalog_icon_alt") or f"{title} Forged Control Arm Series"
+    if icon_url:
+        collection_ld = {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": f"{title} ({count} Verified SKUs)",
+            "url": f"{SITE_URL}/products/{slug}/",
+            "description": f"{title}: {count} OE-matched SKUs covering {meta['models']}.",
+            "primaryImageOfPage": {
+                "@type": "ImageObject",
+                "url": f"{SITE_URL}{icon_url}",
+                "contentUrl": f"{SITE_URL}{og_icon or icon_url}",
+                "width": 1200,
+                "height": 900,
+                "caption": icon_alt,
+                "creditText": "Zhejiang MingTu Auto Parts Co., Ltd.",
+                "creator": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+            },
+        }
+        page_json_ld.append(collection_ld)
     jump_photos_btn = (
         f'<div class="banner-actions"><a class="btn btn-primary btn-sm" href="#factory-sku-photos">Browse {len(photo_rows)} Real Factory Photos &darr;</a></div>'
         if photo_rows
         else ""
     )
     banner_icon_html = (
-        f"""<button type="button" class="banner-icon-card" data-lightbox-static="{esc(asset_url(icon_url))}" data-lightbox-title="{esc(title)}" data-lightbox-caption="{esc(brand)} Forged Aluminum Suspension Control Arm Series — Zhejiang MingTu Auto Parts" aria-label="Zoom {esc(title)} product showcase">
-              <img src="{esc(asset_url(icon_url))}" alt="{esc(title)} Forged Control Arm Series" width="360" height="270" />
+        f"""<button type="button" class="banner-icon-card" data-lightbox-static="{esc(asset_url(icon_url))}" data-lightbox-title="{esc(title)}" data-lightbox-caption="{esc(icon_alt)}" aria-label="Zoom {esc(title)} product showcase">
+              <img src="{esc(asset_url(icon_url))}" alt="{esc(icon_alt)}" width="360" height="270" fetchpriority="high" decoding="async" />
               <span class="banner-icon-caption">Factory Showcase &bull; Click to Zoom</span>
             </button>"""
         if icon_url
@@ -1378,6 +1420,8 @@ def build_brand_page(b):
         extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}"></script>',
         json_ld=page_json_ld,
         og_image=og_icon,
+        og_image_alt=icon_alt if og_icon else None,
+        og_image_dims=(1200, 900) if og_icon else None,
     )
 
 # ==========================================================================
@@ -1955,7 +1999,15 @@ Sitemap: {SITE_URL}/sitemap.xml
         if os.path.exists(cat_file):
             with open(cat_file, encoding="utf-8") as cf:
                 photo_cnt = sum(1 for r in json.load(cf) if r.get("img"))
-        photo_str = f" ({photo_cnt} with verified factory WebP photos)" if photo_cnt else ""
+        has_showcase = bool(BRAND_CARDS_META[b["slug"]].get("catalog_icon"))
+        if photo_cnt and has_showcase:
+            photo_str = f" ({photo_cnt} verified factory WebP SKU photos + series kit showcase)"
+        elif photo_cnt:
+            photo_str = f" ({photo_cnt} verified factory WebP SKU photos)"
+        elif has_showcase:
+            photo_str = " (with series kit showcase)"
+        else:
+            photo_str = ""
         brand_lines.append(
             f"- [{b['title']}]({SITE_URL}/products/{b['slug']}/): {b['count']} verified online SKUs{photo_str} — {BRAND_CARDS_META[b['slug']]['models']}"
         )

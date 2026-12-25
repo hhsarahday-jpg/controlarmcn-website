@@ -19,13 +19,13 @@
 - [Request Factory Quote (RFQ)](https://www.controlarmcn.com/contact-us-now/)
 
 ## Vehicle Platform Catalogs
-- [Audi, VW & Porsche Suspension Parts](https://www.controlarmcn.com/products/audi-suspension-parts/): 231 verified online SKUs (60 with verified factory WebP photos) — Audi A4, A6, A8, Q5, Q7, e-tron GT, Porsche Cayenne, VW Passat & Touareg
-- [BMW Suspension Parts](https://www.controlarmcn.com/products/bmw-suspension-parts/): 305 verified online SKUs (64 with verified factory WebP photos) — BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6
+- [Audi, VW & Porsche Suspension Parts](https://www.controlarmcn.com/products/audi-suspension-parts/): 231 verified online SKUs (60 verified factory WebP SKU photos + series kit showcase) — Audi A4, A6, A8, Q5, Q7, e-tron GT, Porsche Cayenne, VW Passat & Touareg
+- [BMW Suspension Parts](https://www.controlarmcn.com/products/bmw-suspension-parts/): 305 verified online SKUs (64 verified factory WebP SKU photos + series kit showcase) — BMW 1/2/3/4/5/6/7 Series (E46, F20, F30, G20, G70), M3/M4, X1, X3, X5, X6
 - [Chevrolet & GM Suspension Parts](https://www.controlarmcn.com/products/chevrolet-suspension-parts/): 114 verified online SKUs — Cruze, Malibu, Impala, Camaro, Silverado 1500/2500, Tahoe, Traverse, Buick & GMC
-- [Tesla Suspension Parts](https://www.controlarmcn.com/products/tesla-suspension-parts/): 31 verified online SKUs (17 with verified factory WebP photos) — Tesla Model 3 (5YJ3), Model Y, Model S, Model X — Heavy-Duty EV Forged Arms
+- [Tesla Suspension Parts](https://www.controlarmcn.com/products/tesla-suspension-parts/): 31 verified online SKUs (17 verified factory WebP SKU photos + series kit showcase) — Tesla Model 3 (5YJ3), Model Y, Model S, Model X — Heavy-Duty EV Forged Arms
 - [Chrysler, Dodge & Jeep Suspension Parts](https://www.controlarmcn.com/products/chrysler-dodge-jeep/): 115 verified online SKUs — Chrysler 300/300C, Dodge Challenger, Charger, Magnum, Jeep Grand Cherokee, RAM 1500
 - [Ford & Lincoln Suspension Parts](https://www.controlarmcn.com/products/ford-lincoln-suspension-parts/): 102 verified online SKUs — Ford F-150, Fusion, Mondeo, Focus, Explorer, Mustang, Edge, Lincoln MKZ & Navigator
-- [Mercedes-Benz Suspension Parts](https://www.controlarmcn.com/products/mercedes-suspension-parts/): 384 verified online SKUs (74 with verified factory WebP photos) — Mercedes-Benz C-Class, E-Class, S-Class (W220–W223), GLS, G63 AMG, Vito W447
+- [Mercedes-Benz Suspension Parts](https://www.controlarmcn.com/products/mercedes-suspension-parts/): 384 verified online SKUs (74 verified factory WebP SKU photos + series kit showcase) — Mercedes-Benz C-Class, E-Class, S-Class (W220–W223), GLS, G63 AMG, Vito W447
 - [Japanese Car Suspension Parts](https://www.controlarmcn.com/products/japanese-car-suspension-parts/): 235 verified online SKUs — Toyota, Honda, Nissan, Lexus, Infiniti, Subaru — Precision OEM-Fit Arms & Links
 - [Hyundai & Kia Suspension Parts](https://www.controlarmcn.com/products/hyundai-and-kia-suspension-parts/): 72 verified online SKUs — Hyundai Sonata, Santa Fe, Tucson, Kia Sorento, Sportage, Genesis GV80/G80
 - [Land Rover & Jaguar Suspension Parts](https://www.controlarmcn.com/products/land-rover-jaguar-suspension-parts/): 187 verified online SKUs — Range Rover, Range Rover Sport, Evoque, Velar, Discovery, Defender, Jaguar XE, XF, XJ, F-Pace, E-Pace
