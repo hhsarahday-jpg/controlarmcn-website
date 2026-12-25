@@ -30,6 +30,7 @@ Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing S
 - [Wholesale & Technical FAQs](https://www.controlarmcn.com/faqs/)
 - [Industry News & Trade Shows](https://www.controlarmcn.com/industry-news/)
 - [Request Factory Quote (RFQ)](https://www.controlarmcn.com/contact-us-now/)
+- [Download Full Online SKU CSV (1,837 SKUs, No Prices)](https://www.controlarmcn.com/assets/docs/MingTu-Online-Catalog-1837-SKUs.csv)
 
 ## Vehicle Platform Catalogs
 - [Audi, VW & Porsche Suspension Parts](https://www.controlarmcn.com/products/audi-suspension-parts/): 231 verified online SKUs (60 verified factory WebP SKU photos + series kit showcase) — Audi A4, A6, A8, Q5, Q7, e-tron GT, Porsche Cayenne, VW Passat & Touareg
@@ -43,6 +44,21 @@ Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing S
 - [Hyundai & Kia Suspension Parts](https://www.controlarmcn.com/products/hyundai-and-kia-suspension-parts/): 72 verified online SKUs — Hyundai Sonata, Santa Fe, Tucson, Kia Sorento, Sportage, Genesis GV80/G80
 - [Land Rover & Jaguar Suspension Parts](https://www.controlarmcn.com/products/land-rover-jaguar-suspension-parts/): 187 verified online SKUs — Range Rover, Range Rover Sport, Evoque, Velar, Discovery, Defender, Jaguar XE, XF, XJ, F-Pace, E-Pace
 - [Volvo Suspension Parts](https://www.controlarmcn.com/products/volvo-suspension-parts/): 61 verified online SKUs — Volvo S60, S80, S90/V90, V40, V70, XC40, XC60, XC70, XC90
+
+## Spanish Pages (/es/) — Versión en Español
+- [Inicio en Español](https://www.controlarmcn.com/es/)
+- [Catálogo Completo en Español (1,837 SKUs)](https://www.controlarmcn.com/es/productos/)
+- [Contacto y Cotización Directa RFQ](https://www.controlarmcn.com/es/contacto/)
+- [Brazos de Control Tesla](https://www.controlarmcn.com/es/productos/tesla/)
+- [Brazos de Control Audi, VW y Porsche](https://www.controlarmcn.com/es/productos/audi/)
+- [Brazos de Control BMW](https://www.controlarmcn.com/es/productos/bmw/)
+- [Brazos de Control Mercedes-Benz](https://www.controlarmcn.com/es/productos/mercedes/)
+- [Brazos de Control](https://www.controlarmcn.com/es/productos/brazos-de-control/)
+- [Bieletas Estabilizadoras](https://www.controlarmcn.com/es/productos/bieletas-estabilizadoras/)
+- [Rótulas de Suspensión](https://www.controlarmcn.com/es/productos/rotulas-de-suspension/)
+- [Terminales de Dirección](https://www.controlarmcn.com/es/productos/terminales-de-direccion/)
+- [Bujes de Suspensión](https://www.controlarmcn.com/es/productos/bujes-de-suspension/)
+- [Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng)](https://www.controlarmcn.com/es/productos/vehiculos-electricos-chinos/)
 
 ## Recent News, Trade Shows & Product Launches
 - [Automechanika Shanghai 2026 Recap: Booming Demand for Tesla & EV Control Arms](https://www.controlarmcn.com/industry-news/automechanika-shanghai-2026/) (2026-12-06)
