@@ -287,10 +287,15 @@
                  ${imgCount > 1 ? `<span class="sku-angle-badge">+${imgCount - 1}</span>` : ''}
                </button>`
             : `<span class="sku-thumb-empty">Factory<br/>on file</span>`;
+          const hasMt = Boolean(String(row.mt || '').trim());
+          const mtCellHtml = hasMt
+            ? `<td class="code-cell">${esc(row.mt)}</td>`
+            : `<td class="code-cell"><button type="button" class="mt-on-request-btn" data-add-idx="${absIdx}" title="Add OE ${esc(row.oe)} to your RFQ quote list">On request &ndash; send RFQ</button></td>`;
+          const quoteLabel = added ? 'In Quote ✓' : hasMt ? '+ Quote' : '+ Add to RFQ';
           return `
             <tr>
               <td class="sku-photo-cell">${photoHtml}</td>
-              <td class="code-cell">${esc(row.mt)}</td>
+              ${mtCellHtml}
               <td class="oe-cell">${esc(row.oe)}</td>
               ${isGlobal ? `<td><a href="/products/${esc(row.slug)}/" style="font-weight:600;">${esc(row.brand)}</a></td>` : ''}
               <td>${esc(row.item)}</td>
@@ -298,7 +303,7 @@
               <td>${esc(row.app)}</td>
               <td>
                 <button type="button" class="add-quote-btn ${added ? 'added' : ''}" data-add-idx="${absIdx}">
-                  ${added ? 'In Quote ✓' : '+ Quote'}
+                  ${quoteLabel}
                 </button>
               </td>
             </tr>
@@ -311,7 +316,7 @@
       const headers = ['MT NO.', 'OE NO.', 'Brand', 'Item Name', 'Position / Description', 'Vehicle Application'];
       const lines = [headers.join(',')];
       filtered.forEach((r) => {
-        const vals = [r.mt, r.oe, r.brand, r.item, r.desc, r.app].map(
+        const vals = [r.mt || 'On request', r.oe, r.brand, r.item, r.desc, r.app].map(
           (v) => '"' + String(v || '').replace(/"/g, '""') + '"'
         );
         lines.push(vals.join(','));

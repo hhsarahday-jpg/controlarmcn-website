@@ -183,6 +183,7 @@ def render_layout(
     og_image=None,
     og_image_alt=None,
     og_image_dims=None,
+    noindex=False,
 ):
     canonical = f"{SITE_URL}{canonical_path}"
     og_img_url = f"{SITE_URL}{og_image}" if og_image else f"{SITE_URL}{img_src('hero-home')}"
@@ -193,6 +194,7 @@ def render_layout(
             f'\n  <meta property="og:image:width" content="{int(og_image_dims[0])}" />'
             f'\n  <meta property="og:image:height" content="{int(og_image_dims[1])}" />'
         )
+    robots_tag = '\n  <meta name="robots" content="noindex, follow" />' if noindex else ""
     org_ld = {
         "@context": "https://schema.org",
         "@type": "Organization",
@@ -258,7 +260,7 @@ def render_layout(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
-  <meta name="description" content="{esc(description)}" />
+  <meta name="description" content="{esc(description)}" />{robots_tag}
   <link rel="canonical" href="{esc(canonical)}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="{esc(title)}" />
@@ -283,15 +285,15 @@ def render_layout(
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-left">
-        <span class="topbar-cert"><strong>IATF 16949:2016</strong> Certified Forged Aluminum Control Arm Factory</span>
+        <span class="topbar-cert"><strong>IATF 16949:2016</strong> Forged Control Arm Factory</span>
         <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a>
         <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
-        <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp: +86-13587992001</a>
+        <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">WA: +86-13587992001</a>
       </div>
       <div class="topbar-right">
         <a href="tel:+8657766751198">Tel: +86-577-66751198</a>
-        <a href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener">Facebook</a>
+        <a class="topbar-icon-link" href="https://www.youtube.com/@forgedcontrolarm" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+        <a class="topbar-icon-link" href="https://www.facebook.com/profile.php?id=61586717186320" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.3V12h2.3V9.8c0-2.3 1.4-3.6 3.5-3.6 1 0 2 .2 2 .2v2.2h-1.1c-1.1 0-1.5.7-1.5 1.4V12h2.5l-.4 2.9h-2.1v7A10 10 0 0 0 22 12z"/></svg></a>
       </div>
     </div>
   </div>
@@ -544,7 +546,7 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
     <div id="mt-catalog-app" data-src="{esc(versioned_src)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}">
       <div class="catalog-toolbar">
         <div class="catalog-search-group">
-          <input id="catalog-search" type="search" class="input catalog-search-input" placeholder="Search OE Number (e.g. 1044321-00-F), MT No., or vehicle model..." aria-label="Search part catalog" />
+          <input id="catalog-search" type="search" class="input catalog-search-input" placeholder="Search OE / MT No. or model..." aria-label="Search part catalog" />
           {brand_filter_html}
           <select id="catalog-type-filter" class="select" aria-label="Filter by part type">
             <option value="">All Part Types</option>
@@ -632,7 +634,7 @@ def build_home(canonical_path="/"):
           <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp Direct</a>
         </div>
         <form id="hero-oe-search-form" class="hero-search" role="search">
-          <input id="hero-oe-search-input" type="search" placeholder="Search by OE Number, MT No., or Vehicle (e.g. 1044321-00-F, BMW E46, Audi Q5)..." aria-label="Search OE part number" />
+          <input id="hero-oe-search-input" type="search" placeholder="Search OE / MT No. or vehicle" aria-label="Search OE part number" />
           <button type="submit" class="btn btn-primary">Search Catalog</button>
         </form>
         <div class="hero-search-hint">
@@ -1243,7 +1245,7 @@ def build_brand_page(b):
             </div>
             <div class="geo-fact-item">
               <dt>Certifications &amp; Facility</dt>
-              <dd>IATF 16949:2016 (NQA #0559540), ISO 14001 &amp; ISO 45001 &bull; 30,000 m&sup2; integrated plant</dd>
+              <dd>IATF 16949:2016 (NQA #0559540, valid to Dec 19, 2027), ISO 14001 &amp; ISO 45001 &bull; 30,000 m&sup2; integrated plant</dd>
             </div>
             <div class="geo-fact-item">
               <dt>MOQ, Warranty &amp; Branding</dt>
@@ -1538,7 +1540,7 @@ def build_industry_news():
          "Booth 10.1 E83 recap covering European distributor partnerships and expanding NEV chassis supply for Tesla, BYD, NIO, XPENG & Zeekr.",
          "news-2", "/industry-news/mt-events/#automechanika-frankfurt-2026"),
         ("Jun 29, 2026", "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
-         "A complete behind-the-scenes look at our 30,000 m² facility, 100+ CNC machines, 150 staff including 30+ engineers, and forging lines.",
+         "A complete behind-the-scenes look at our 30,000 m² facility, 40+ sets of 4/5-axis CNC centers, 650T–3,000T forging lines, and in-house quality lab.",
          "news-3", "/industry-news/mt-events/#decade-of-excellence"),
         ("Mar 23, 2026", "Why Precision Forging Is Changing the Suspension Game for Modern EVs",
          "How lightweight forged aluminum arms, surface science, and million-cycle fatigue testing solve heavy EV suspension wear.",
@@ -1638,7 +1640,7 @@ def build_mt_events():
         ("decade-of-excellence",
          "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
          "June 29, 2026 • Factory Feature",
-         """<p>From our beginnings over a decade ago to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 100+ precision CNC and automated production machines across forged aluminum and stamped steel lines.</p>"""),
+         """<p>From our beginnings in 2015 to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 40+ sets of 4-axis and 5-axis CNC machining centers alongside 650T&ndash;3,000T forging lines and in-house T6 heat treatment.</p>"""),
         ("ev-precision-forging",
          "Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
          "March 23, 2026 • Engineering Insight",
@@ -1908,17 +1910,33 @@ def build_contact():
     )
 
 # ==========================================================================
-# 9. CUSTOM 404 PAGE
+# 9. CUSTOM 404 PAGE & RFQ THANK-YOU PAGE
 # ==========================================================================
 def build_404():
-    body = """
-    <section class="section" style="padding:100px 0;">
-      <div class="container" style="text-align:center; max-width:640px;">
+    top_brand_links = "\n".join(
+        f'<a class="brand-pill" href="/products/{b["slug"]}/">{esc(b["brand"])} ({b["count"]})</a>'
+        for b in CATALOG_SUMMARY
+    )
+    body = f"""
+    <section class="section" style="padding:72px 0 84px;">
+      <div class="container" style="text-align:center; max-width:780px;">
         <span class="section-eyebrow">404 &mdash; Page Not Found</span>
-        <h1>We Couldn't Find That Page</h1>
-        <p>The page may have moved during our site upgrade. You can search our full suspension parts catalog or return to the homepage below.</p>
-        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:24px;">
-          <a class="btn btn-primary" href="/products/">Search Parts Catalog</a>
+        <h1>We Couldn&rsquo;t Find That Page</h1>
+        <p>The page may have moved during our site upgrade. Search our {TOTAL_SKUS:,} online OE &amp; MT suspension numbers below or jump straight to a vehicle catalog.</p>
+        <form id="hero-oe-search-form" class="notfound-search" role="search">
+          <input id="hero-oe-search-input" type="search" class="input" placeholder="Search OE / MT No. or vehicle" aria-label="Search OE or MT part number" />
+          <button type="submit" class="btn btn-primary">Search Catalog</button>
+        </form>
+        <div style="margin-top:32px; text-align:center;">
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-500); margin-bottom:12px;">Browse Top Vehicle Catalogs</div>
+          <div class="brand-pills" style="justify-content:center; margin-bottom:28px;">
+            {top_brand_links}
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/products/">All {TOTAL_SKUS:,} Online SKUs</a>
+          <a class="btn btn-outline" href="/contact-us-now/">Request a Quote</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
           <a class="btn btn-outline" href="/">Back to Home</a>
         </div>
       </div>
@@ -1926,10 +1944,60 @@ def build_404():
     """
     return render_layout(
         title="Page Not Found | Zhejiang MingTu Auto Parts",
-        description="Page not found on www.controlarmcn.com.",
+        description="Page not found on www.controlarmcn.com. Search our 1,837 online forged aluminum control arm SKUs or browse vehicle catalogs.",
         canonical_path="/",
         active_nav="",
         body_html=body,
+        noindex=True,
+    )
+
+def build_thank_you():
+    body = f"""
+    <section class="section" style="padding:72px 0 88px;">
+      <div class="container" style="max-width:740px;">
+        <div class="thankyou-card">
+          <div class="thankyou-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span class="section-eyebrow">RFQ Confirmation</span>
+          <h1>Thank You &mdash; Your RFQ Has Been Sent</h1>
+          <p style="font-size:15.5px;">
+            Your inquiry has been delivered directly to <strong>sarah@controlarmcn.com</strong> (CC: <strong>sarah@zjmingtu.com</strong>). Sarah Song&rsquo;s export engineering team will review your OE / MT numbers and reply with factory-direct pricing, lead time, and shipping options within <strong>24 business hours</strong>.
+          </p>
+          <div id="mt-thank-you-summary" class="thankyou-summary"></div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:22px 0 26px;">
+            <div class="geo-fact-item">
+              <dt>Urgent Quote via WhatsApp</dt>
+              <dd><a href="https://wa.me/8613587992001" target="_blank" rel="noopener" style="font-weight:600;">+86-13587992001</a></dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Direct Factory Emails</dt>
+              <dd>
+                <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a><br />
+                <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a>
+              </dd>
+            </div>
+            <div class="geo-fact-item">
+              <dt>Factory Telephone</dt>
+              <dd><a href="tel:+8657766751198">+86-577-66751198</a> / <a href="tel:+8657766751197">66751197</a></dd>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a class="btn btn-primary" href="/products/">Continue Browsing {TOTAL_SKUS:,} SKUs</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">Chat on WhatsApp Now</a>
+            <a class="btn btn-outline" href="/">Back to Homepage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Thank You — RFQ Received | Zhejiang MingTu Auto Parts",
+        description="Your forged aluminum control arm RFQ has been sent to Zhejiang MingTu Auto Parts Co., Ltd.",
+        canonical_path="/thank-you/",
+        active_nav="contact",
+        body_html=body,
+        noindex=True,
     )
 
 # ==========================================================================
@@ -1965,6 +2033,7 @@ def main():
     emit("industry-news/mt-events/index.html", "/industry-news/mt-events/", build_mt_events())
     emit("industry-news/blog/index.html", "/industry-news/blog/", build_blog())
     emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
+    write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
 
     # Cloudflare Pages / Workers Static Assets _redirects (preserve legacy typo URL with 301 SEO redirect)
@@ -1975,9 +2044,24 @@ def main():
 """
     write_page("_redirects", redirects)
 
-    # Cloudflare Pages / Workers Static Assets _headers (serve /llms.txt as UTF-8 plain text)
-    headers = """/llms.txt
+    # Cloudflare Pages / Workers Static Assets _headers (security headers, asset caching, UTF-8 text/plain)
+    headers = """/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://formsubmit.co https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://cloudflareinsights.com; frame-src 'self' https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/llms.txt
   Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
 """
     write_page("_headers", headers)
 
@@ -2018,11 +2102,11 @@ Sitemap: {SITE_URL}/sitemap.xml
 
 ## Verified Factory Facts
 - **Legal Entity:** Zhejiang MingTu Auto Parts Co., Ltd. (MT Auto Parts)
-- **Facility:** 30,000 m² integrated forging, 5-axis CNC, T6 heat treatment, and metallurgical lab at No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China
-- **Certifications:** IATF 16949:2016 (NQA Cert #0559540), ISO 14001 (Closed-Loop Aluminum Recycling), ISO 45001:2018
+- **Facility:** 30,000 m² integrated forging, 4/5-axis CNC, in-house T6 heat treatment, and metallurgical lab at No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China (founded 2015)
+- **Certifications:** IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 (Closed-Loop Aluminum Recycling), ISO 45001:2018
 - **Manufacturing Specs:** 6061-T6 / 6082-T6 / 7075 aluminum forged on 650T–3,000T presses; 40+ sets of 4-axis & 5-axis CNC centers (±0.02mm tolerance); 3D CMM inspected; 1,000h+ ASTM B117 salt-spray resistance
 - **Commercial Terms:** MOQ 1 full carton (stocked SKUs) / 200 pcs (new ODM runs); 24-month or 60,000 km warranty; private-label laser etching & custom boxes; 20–35 days first-article mold development; DDP / FOB / CIF / EXW shipping to USA, Germany, Europe, Mexico, UAE, and worldwide
-- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@controlarmcn.com / sarah@zjmingtu.com | Tel +86-577-66751198
+- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@controlarmcn.com / sarah@zjmingtu.com | Tel +86-577-66751198 / 66751197
 
 ## Key Website Pages
 - [Homepage & Global OE Search]({SITE_URL}/)
