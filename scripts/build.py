@@ -13,6 +13,15 @@ import sys
 import urllib.parse
 from datetime import date
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from phase4_content import (
+    AUTHOR_SARAH,
+    CHINESE_EV_PAGE,
+    GEO_GUIDES,
+    NEWS_ARTICLES,
+    PRODUCT_TYPES,
+)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.controlarmcn.com"
 TODAY = date.today().isoformat()
@@ -553,7 +562,13 @@ def render_layout(
             <svg class="nav-chevron" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <div class="nav-dropdown wide">
-            <a href="/products/" style="grid-column:1/-1; font-weight:700; color:var(--brand);">All {TOTAL_SKUS:,} Online SKUs (Global Search)</a>
+            <a href="/products/" style="grid-column:1/-1; font-weight:700; color:var(--brand-text);">All {TOTAL_SKUS:,} Online SKUs (Global Search)</a>
+            <a href="/products/control-arms/"><span>Forged Control Arms</span><span class="dd-count">Type</span></a>
+            <a href="/products/stabilizer-links/"><span>Stabilizer Links</span><span class="dd-count">Type</span></a>
+            <a href="/products/ball-joints/"><span>Ball Joints</span><span class="dd-count">Type</span></a>
+            <a href="/products/tie-rod-ends/"><span>Tie Rod &amp; Rack Ends</span><span class="dd-count">Type</span></a>
+            <a href="/products/bushings/"><span>Control Arm Bushings</span><span class="dd-count">Type</span></a>
+            <a href="/products/chinese-ev-suspension-parts/"><span>Chinese EV / NEV</span><span class="dd-count">New</span></a>
             {brand_dd_links}
           </div>
         </div>
@@ -567,6 +582,7 @@ def render_layout(
           </a>
           <div class="nav-dropdown">
             <a href="/industry-news/">All News &amp; Videos</a>
+            <a href="/guides/">Engineering &amp; Sourcing Guides</a>
             <a href="/industry-news/mt-events/">MT Events &amp; Trade Shows</a>
             <a href="/industry-news/blog/">Engineering Blog</a>
           </div>
@@ -591,8 +607,15 @@ def render_layout(
       <a class="mobile-sub" href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a>
       <a class="mobile-sub" href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a>
       <a href="/products/">Products ({TOTAL_SKUS:,} Searchable SKUs)</a>
+      <a class="mobile-sub" href="/products/control-arms/">Forged Control Arms</a>
+      <a class="mobile-sub" href="/products/stabilizer-links/">Stabilizer Links</a>
+      <a class="mobile-sub" href="/products/ball-joints/">Ball Joints</a>
+      <a class="mobile-sub" href="/products/tie-rod-ends/">Tie Rod &amp; Rack Ends</a>
+      <a class="mobile-sub" href="/products/bushings/">Control Arm Bushings</a>
+      <a class="mobile-sub" href="/products/chinese-ev-suspension-parts/">Chinese EV / NEV Suspension</a>
       {mobile_brand_links}
       <a href="/faqs/">FAQs</a>
+      <a href="/guides/">Engineering &amp; Sourcing Guides</a>
       <a href="/industry-news/">Industry News</a>
       <a class="mobile-sub" href="/industry-news/mt-events/">MT Events</a>
       <a class="mobile-sub" href="/industry-news/blog/">Engineering Blog</a>
@@ -626,25 +649,27 @@ def render_layout(
           <div class="footer-heading">Product Lines</div>
           <ul class="footer-links">
             <li><a href="/products/">All Suspension &amp; Steering Parts</a></li>
+            <li><a href="/products/control-arms/">Forged Control Arms</a></li>
+            <li><a href="/products/stabilizer-links/">Stabilizer Links</a></li>
+            <li><a href="/products/ball-joints/">Suspension Ball Joints</a></li>
+            <li><a href="/products/tie-rod-ends/">Tie Rod &amp; Rack Ends</a></li>
+            <li><a href="/products/bushings/">Control Arm Bushings</a></li>
+            <li><a href="/products/chinese-ev-suspension-parts/">Chinese EV (BYD / Zeekr / NIO / Hongqi)</a></li>
             <li><a href="/oe-index/">OE Number Index (0&ndash;9 &amp; A&ndash;Z)</a></li>
-            <li><a href="/products/audi-suspension-parts/">Audi / VW / Porsche</a></li>
-            <li><a href="/products/bmw-suspension-parts/">BMW Suspension Parts</a></li>
-            <li><a href="/products/mercedes-suspension-parts/">Mercedes-Benz Parts</a></li>
-            <li><a href="/products/tesla-suspension-parts/">Tesla EV Control Arms</a></li>
-            <li><a href="/products/japanese-car-suspension-parts/">Japanese Cars (Toyota/Honda/Nissan)</a></li>
-            <li><a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar Parts</a></li>
-            <li><a href="/products/volvo-suspension-parts/">Volvo Suspension Parts</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-heading">Company</div>
+          <div class="footer-heading">Company &amp; Guides</div>
           <ul class="footer-links">
             <li><a href="/about-us/">About MingTu</a></li>
             <li><a href="/visit-mt-factory/manufacturing-process/">Manufacturing Process</a></li>
             <li><a href="/visit-mt-factory/quality-gate/">Quality Gate &amp; Lab</a></li>
+            <li><a href="/guides/">Engineering &amp; Sourcing Guides</a></li>
             <li><a href="/faqs/">Technical &amp; Export FAQs</a></li>
             <li><a href="/industry-news/">Industry News &amp; Events</a></li>
+            <li><a href="/products/land-rover-jaguar-suspension-parts/">Land Rover &amp; Jaguar Parts</a></li>
+            <li><a href="/products/volvo-suspension-parts/">Volvo Suspension Parts</a></li>
             <li><a href="/contact-us-now/">Request a Quote (RFQ)</a></li>
           </ul>
         </div>
@@ -1265,6 +1290,30 @@ def build_quality_gate():
 # 4. PRODUCTS OVERVIEW (/products/)
 # ==========================================================================
 def build_products_index():
+    type_cards = []
+    for pt in PRODUCT_TYPES:
+        cnt = sum(1 for r in ALL_CATALOG_ROWS if r.get("item") in pt["item_matches"])
+        type_cards.append(f"""
+        <a class="brand-card" href="/products/{pt['slug']}/">
+          <div class="brand-card-top">
+            <h3>{esc(pt['name'])}</h3>
+            <span class="sku-badge">{cnt:,} SKUs</span>
+          </div>
+          <p>{esc(pt['lead'])}</p>
+          <span class="brand-card-cta">Explore {esc(pt['short_name'])} Specs &rarr;</span>
+        </a>
+        """)
+    type_cards.append("""
+        <a class="brand-card" href="/products/chinese-ev-suspension-parts/">
+          <div class="brand-card-top">
+            <h3>Chinese EV / NEV Suspension</h3>
+            <span class="sku-badge">30+ New 2026</span>
+          </div>
+          <p>Forged aluminum control arms for BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi H5/H9/HS5, and Xpeng export fleets.</p>
+          <span class="brand-card-cta">Explore Chinese EV Catalog &rarr;</span>
+        </a>
+    """)
+
     body = f"""
     <section class="page-banner">
       {img_tag('products-1', 'MT Forged Aluminum Control Arm Macro', cls='hero-bg', lazy=False, fetch_high=True)}
@@ -1281,6 +1330,18 @@ def build_products_index():
     <section class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-eyebrow">Browse by Component Type &amp; EV Program</span>
+          <h2>5 Core Suspension Product Lines + Chinese EV Series</h2>
+        </div>
+        <div class="grid-3">
+          {''.join(type_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
           <span class="section-eyebrow">Browse by Vehicle Brand</span>
           <h2>{len(CATALOG_SUMMARY)} Major Automotive Platforms</h2>
         </div>
@@ -1288,7 +1349,7 @@ def build_products_index():
       </div>
     </section>
 
-    <section class="section section-alt" id="global-search">
+    <section class="section" id="global-search">
       <div class="container">
         <div class="section-header-row">
           <div>
@@ -1460,6 +1521,74 @@ def build_brand_page(b):
             "@context": "https://schema.org",
             "@type": "ItemList",
             "name": f"{title} — Verified Factory SKU Photos",
+            "numberOfItems": len(ld_items),
+            "itemListElement": ld_items,
+        }
+    elif brand_rows:
+        # Pick up to 6 diverse featured SKUs (preferring named MT codes & control arms first)
+        seen_apps = set()
+        featured = []
+        for r in brand_rows:
+            if not r.get("mt") or not r.get("part_url"):
+                continue
+            app_k = str(r.get("app") or "")[:28]
+            if app_k in seen_apps and len(featured) < 4:
+                continue
+            seen_apps.add(app_k)
+            featured.append(r)
+            if len(featured) >= 6:
+                break
+        if len(featured) < 6:
+            for r in brand_rows:
+                if r not in featured and r.get("part_url"):
+                    featured.append(r)
+                if len(featured) >= 6:
+                    break
+        feat_cards = []
+        ld_items = []
+        for idx, r in enumerate(featured, 1):
+            oe_primary = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+            mt_lbl = str(r.get("mt") or "").strip() or "On request"
+            feat_cards.append(f"""
+            <a class="part-related-card" href="{esc(r['part_url'])}">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <span class="sku-badge">MT {esc(mt_lbl)}</span>
+                  <span style="font-size:12px; color:var(--ink-500);">{esc(r.get('item'))}</span>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:12.5px; font-weight:600; color:var(--ink-900); margin-bottom:4px; word-break:break-word;">OE: {esc(oe_primary)}</div>
+                <div style="font-size:13px; color:var(--ink-700); margin-bottom:6px;">{esc(r.get('desc'))}</div>
+                <div style="font-size:12.5px; color:var(--ink-500); margin-bottom:10px;">{esc(r.get('app'))}</div>
+              </div>
+              <span class="brand-card-cta">View Full Part Specs &rarr;</span>
+            </a>
+            """)
+            ld_items.append({
+                "@type": "ListItem",
+                "position": idx,
+                "url": f"{SITE_URL}{r['part_url']}",
+                "name": f"{brand} {r.get('item')} OE {oe_primary} (MT {mt_lbl})",
+            })
+        seo_gallery_section = f"""
+        <section class="section section-alt" id="featured-sku-specs">
+          <div class="container">
+            <div class="section-header-row" style="margin-bottom:24px;">
+              <div>
+                <span class="section-eyebrow">Featured Technical Specification Sheets</span>
+                <h2>Popular {esc(brand)} Suspension SKUs</h2>
+              </div>
+              <a class="btn btn-outline btn-sm" href="/oe-index/">Browse Full OE Index &rarr;</a>
+            </div>
+            <div class="grid-3">
+              {''.join(feat_cards)}
+            </div>
+          </div>
+        </section>
+        """
+        brand_json_ld = {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": f"{title} — Featured Part Specifications",
             "numberOfItems": len(ld_items),
             "itemListElement": ld_items,
         }
@@ -1786,43 +1915,28 @@ def build_faqs():
 # 7. INDUSTRY NEWS, MT EVENTS & BLOG
 # ==========================================================================
 def build_industry_news():
-    news_cards = [
-        ("Dec 6, 2026", "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
-         "Highlights from Booth Hall 3, K67 showcasing heavy-duty EV forged aluminum arms for Tesla Model 3/Y/S/X and European platforms.",
-         "news-1", "/industry-news/mt-events/#automechanika-shanghai-2026"),
-        ("Sep 14, 2026", "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
-         "Booth 10.1 E83 recap covering European distributor partnerships and expanding NEV chassis supply for Tesla, BYD, NIO, XPENG & Zeekr.",
-         "news-2", "/industry-news/mt-events/#automechanika-frankfurt-2026"),
-        ("Jun 29, 2026", "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
-         "A complete behind-the-scenes look at our 30,000 m² facility, 40+ sets of 4/5-axis CNC centers, 650T–3,000T forging lines, and in-house quality lab.",
-         "news-3", "/industry-news/mt-events/#decade-of-excellence"),
-        ("Mar 23, 2026", "Why Precision Forging Is Changing the Suspension Game for Modern EVs",
-         "How lightweight forged aluminum arms, surface science, and million-cycle fatigue testing solve heavy EV suspension wear.",
-         "news-4", "/industry-news/mt-events/#ev-precision-forging"),
-        ("Feb 7, 2026", "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
-         "Precision Sa 2.5 sand blasting, low-stress vibratory finishing on 6082-T6, and acid passivation delivering 720–1,000+ hour salt-spray protection.",
-         "news-5", "/industry-news/mt-events/#three-step-surface-treatment"),
-        ("Jan 26, 2026", "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
-         "New tooling expansion covering Hongqi H5/H9/HS5, Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6, and Leapmotor C11.",
-         "event-1", "/industry-news/mt-events/#new-launch-2026-nev"),
-        ("Jan 23, 2026", "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
-         "Engineering deep-dive on preventing dimensional drift, preserving surface finish, and maintaining accuracy across 1,000,000 cycles.",
-         "blog-1", "/industry-news/blog/"),
-        ("Jan 18, 2026", "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
-         "A decade of exhibiting globally across Automechanika Frankfurt, Dubai, and Shanghai—building long-term distributor trust since 2015.",
-         "event-2", "/industry-news/mt-events/#ten-years-automechanika"),
-    ]
     cards_html = "\n".join(f"""
     <article class="card">
-      <div class="card-media">{img_tag(photo, ntitle)}</div>
+      <div class="card-media">{img_tag(a['photo'], a['title'])}</div>
       <div class="card-body">
-        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand-text); margin-bottom:6px;">{esc(dt)} &bull; By Sarah Song</div>
-        <h3 style="font-size:16.5px;"><a href="{href}" style="color:var(--ink-900);">{esc(ntitle)}</a></h3>
-        <p style="font-size:14px; color:var(--ink-500);">{esc(excerpt)}</p>
-        <a class="brand-card-cta" href="{href}">Read Full Article &rarr;</a>
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand-text); margin-bottom:6px;">{esc(a['date_display'])} &bull; By {esc(AUTHOR_SARAH['name'])}</div>
+        <h3 style="font-size:16.5px;"><a href="/industry-news/{a['slug']}/" style="color:var(--ink-900);">{esc(a['title'])}</a></h3>
+        <p style="font-size:14px; color:var(--ink-500);">{esc(a['excerpt'])}</p>
+        <a class="brand-card-cta" href="/industry-news/{a['slug']}/">Read Full Article &rarr;</a>
       </div>
     </article>
-    """ for dt, ntitle, excerpt, photo, href in news_cards)
+    """ for a in NEWS_ARTICLES)
+
+    guide_cards_html = "\n".join(f"""
+    <a class="brand-card" href="/guides/{g['slug']}/">
+      <div class="brand-card-top">
+        <h3>{esc(g['h1'])}</h3>
+        <span class="sku-badge">GEO Guide</span>
+      </div>
+      <p>{esc(g['lead'])}</p>
+      <span class="brand-card-cta">Read Engineering Guide &rarr;</span>
+    </a>
+    """ for g in GEO_GUIDES)
 
     body = f"""
     <section class="page-banner">
@@ -1838,7 +1952,8 @@ def build_industry_news():
     <section class="section">
       <div class="container">
         <div class="brand-pills">
-          <a class="brand-pill active" href="/industry-news/">All News</a>
+          <a class="brand-pill active" href="/industry-news/">All News ({len(NEWS_ARTICLES)})</a>
+          <a class="brand-pill" href="/guides/">Engineering Guides ({len(GEO_GUIDES)})</a>
           <a class="brand-pill" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
           <a class="brand-pill" href="/industry-news/blog/">Engineering Blog</a>
         </div>
@@ -1849,6 +1964,21 @@ def build_industry_news():
     </section>
 
     <section class="section section-alt">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <span class="section-eyebrow">B2B Engineering &amp; Sourcing Guides</span>
+            <h2>In-Depth Suspension Metallurgy &amp; Procurement Guides</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/guides/">View All {len(GEO_GUIDES)} Guides &rarr;</a>
+        </div>
+        <div class="grid-2">
+          {guide_cards_html}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Factory &amp; Technical Videos</span>
@@ -1882,61 +2012,26 @@ def build_industry_news():
     )
 
 def build_mt_events():
-    events_structured = [
-        ("automechanika-shanghai-2026", "2026-12-06", "news-1",
-         "Automechanika Shanghai 2026 Recap: Booming Global Demand for Tesla Suspension Parts & Chassis Components",
-         "December 6, 2026 • Booth Hall 3, K67",
-         """<p>Following a high-energy week at <strong>Automechanika Shanghai 2026 (Hall 3, Booth K67)</strong>, Zhejiang MingTu saw surging international demand for precision forged aluminum EV suspension components—led by our heavy-duty <a href="/products/tesla-suspension-parts/">Tesla Model 3, Model Y, Model S, and Model X control arm catalog</a>.</p>
-         <p>Distributors from Europe, North America, the Middle East, and Latin America highlighted two urgent priorities: solving premature upper/lower control arm ball-joint and bushing wear on heavy electric vehicles, and securing factory-direct stock with consistent IATF 16949 metallurgy.</p>"""),
-        ("automechanika-frankfurt-2026", "2026-09-14", "news-2",
-         "Navigating the Future of Chassis Engineering: Recap of Zhejiang MingTu at Automechanika Frankfurt 2026",
-         "September 14, 2026 • Booth 10.1 E83",
-         """<p>At <strong>Automechanika Frankfurt 2026 (Booth 10.1 E83)</strong>, our engineering and international business team met with long-standing European Tier-1 distributors and new aftermarket partners across five intense exhibition days.</p>
-         <p>Key technical discussions centered on our specialized <strong>New Energy Vehicle (NEV) chassis portfolio</strong>—covering Tesla Model 3/Y/S/X as well as rapidly exporting Chinese EV brands including BYD, NIO, XPENG, and Geely/Zeekr—backed by our 650T&ndash;3,000T forging lines and &plusmn;0.02mm 5-axis CNC tolerance control.</p>"""),
-        ("decade-of-excellence", "2026-06-29", "news-3",
-         "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
-         "June 29, 2026 • Factory Feature",
-         """<p>From our beginnings in 2015 to today's <strong>30,000 m&sup2; production campus</strong> in Ruian, Zhejiang, MingTu has grown into a vertically integrated suspension manufacturer employing 150+ specialists including 30+ dedicated R&amp;D engineers and operating 40+ sets of 4-axis and 5-axis CNC machining centers alongside 650T&ndash;3,000T forging lines and in-house T6 heat treatment.</p>"""),
-        ("ev-precision-forging", "2026-03-23", "news-4",
-         "Why Precision Forging Is Changing the Suspension Game for Electric Vehicles",
-         "March 23, 2026 • Engineering Insight",
-         """<p>Heavy EV battery packs and instant electric motor torque place dramatically higher shear and fatigue loads on chassis arms. Precision hot-forged 6061-T6 / 6082-T6 aluminum aligns internal metal grain along stress paths, reducing unsprung mass while surviving million-cycle dynamic fatigue tests—driving our expanding new-mold roadmap for Tesla, BYD, and Xiaomi EV platforms.</p>"""),
-        ("three-step-surface-treatment", "2026-02-07", "news-5",
-         "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
-         "February 7, 2026 • Metallurgy & Coating",
-         """<p>To prevent galvanic corrosion and winter road-salt pitting, MingTu engineered a standardized 3-step surface protocol on our 6082-T6 forged arms:</p>
-         <ul>
-           <li><strong>Step 1 — Precision Sand Blasting (Sa 2.5):</strong> Removes forging scale and creates a uniform micro-profile.</li>
-           <li><strong>Step 2 — Low-Stress Vibratory Finishing:</strong> Smooths micro-notches to protect 1,000,000+ cycle fatigue life.</li>
-           <li><strong>Step 3 — Acid Passivation / Anodizing:</strong> Forms a uniform protective oxide barrier validated to 720&ndash;1,000+ hours of neutral salt-spray resistance.</li>
-         </ul>"""),
-        ("new-launch-2026-nev", "2026-01-26", "event-1",
-         "New Launch 2026: 30+ Premium Control Arms for Hongqi, Zeekr, Li Auto & NIO",
-         "January 26, 2026 • Product Launch",
-         """<p>To support surging global exports of Chinese luxury and NEV vehicles, MingTu released <strong>30+ newly developed forged control arm molds</strong> ready for international distributors:</p>
-         <ul>
-           <li><strong>Hongqi H5 / H9 / HS3 / HS5 / HS7 / E-QM5:</strong> Including OE 2904025-HT01, 2904030-HT01, and 2904125-DA01.</li>
-           <li><strong>Zeekr 007:</strong> MTK8516, MTK8515.</li>
-           <li><strong>NIO ET5 / ES6:</strong> MTK8800, MTK8803.</li>
-           <li><strong>Li Auto L6, Leapmotor C11/C12 &amp; GAC Trumpchi GS5:</strong> MTK8405, MTK8406 and full rear multi-link sets.</li>
-         </ul>"""),
-        ("ten-years-automechanika", "2026-01-18", "event-2",
-         "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
-         "January 18, 2026 • Trade Show Calendar",
-         """<p>Showing up year after year across <strong>Automechanika Frankfurt, Automechanika Dubai, and Automechanika Shanghai</strong> reflects our commitment to transparency, long-term supply stability, and face-to-face technical partnership with distributors worldwide.</p>"""),
-    ]
+    events_articles = [a for a in NEWS_ARTICLES if a["slug"] != "mould-maintenance-precision-suspension-parts"]
+    anchor_map = {a["legacy_anchor"]: f"/industry-news/{a['slug']}/" for a in events_articles}
 
     acc_html = "\n".join(f"""
-    <details id="{esc(anchor)}" class="accordion-item"{' open' if i < 2 else ''}>
+    <details id="{esc(a['legacy_anchor'])}" class="accordion-item"{' open' if i < 2 else ''}>
       <summary>
         <span>
-          <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand-text); margin-bottom:3px;">{esc(meta)}</span>
-          {esc(etitle)}
+          <span style="display:block; font-family:var(--font-mono); font-size:11.5px; color:var(--brand-text); margin-bottom:3px;">{esc(a['date_display'])} &bull; {esc(a['category'])}</span>
+          {esc(a['title'])}
         </span>
       </summary>
-      <div class="accordion-body">{content}</div>
+      <div class="accordion-body">
+        <p>{esc(a['excerpt'])}</p>
+        <p style="margin-top:12px;">
+          <a class="brand-card-cta" href="/industry-news/{a['slug']}/">Read Full {esc(a['title'][:36])}&hellip; Article &rarr;</a>
+          {(' &nbsp;&bull;&nbsp; <a class="brand-card-cta" href="/products/chinese-ev-suspension-parts/">View Chinese EV Suspension Catalog &rarr;</a>') if a['slug'] == 'new-launch-2026-chinese-ev-control-arms' else ''}
+        </p>
+      </div>
     </details>
-    """ for i, (anchor, iso_dt, photo_k, etitle, meta, content) in enumerate(events_structured))
+    """ for i, a in enumerate(events_articles))
 
     events_articles_ld = {
         "@context": "https://schema.org",
@@ -1946,24 +2041,19 @@ def build_mt_events():
             {
                 "@type": "ListItem",
                 "position": i + 1,
-                "item": {
-                    "@type": "Article",
-                    "headline": etitle,
-                    "datePublished": iso_dt,
-                    "dateModified": iso_dt,
-                    "url": f"{SITE_URL}/industry-news/mt-events/#{anchor}",
-                    "image": f"{SITE_URL}{img_og_src(photo_k)}",
-                    "author": {"@type": "Person", "name": "Sarah Song", "jobTitle": "Export Manager"},
-                    "publisher": {
-                        "@type": "Organization",
-                        "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
-                        "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{img_og_src('logo')}"},
-                    },
-                },
+                "url": f"{SITE_URL}/industry-news/{a['slug']}/",
+                "name": a["title"],
             }
-            for i, (anchor, iso_dt, photo_k, etitle, meta, content) in enumerate(events_structured)
+            for i, a in enumerate(events_articles)
         ],
     }
+
+    hash_redirect_script = (
+        "<script>"
+        f"(function(){{var m={json.dumps(anchor_map)};var h=(window.location.hash||'').replace(/^#/,'');"
+        "if(h&&m[h]){window.location.replace(m[h]);}})();"
+        "</script>"
+    )
 
     body = f"""
     <section class="page-banner">
@@ -1976,7 +2066,7 @@ def build_mt_events():
           <span>MT Events</span>
         </nav>
         <h1>MT Events, Trade Shows &amp; New Launches</h1>
-        <p>Trade show recaps, new EV control arm tooling releases, and factory milestones from Zhejiang MingTu Auto Parts.</p>
+        <p>Trade show recaps, new EV control arm tooling releases, and factory milestones from Zhejiang MingTu Auto Parts. Each item now has its own dedicated full-length article page.</p>
       </div>
     </section>
 
@@ -1984,6 +2074,7 @@ def build_mt_events():
       <div class="container" style="max-width:940px;">
         <div class="brand-pills">
           <a class="brand-pill" href="/industry-news/">All News</a>
+          <a class="brand-pill" href="/guides/">Engineering Guides</a>
           <a class="brand-pill active" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
           <a class="brand-pill" href="/industry-news/blog/">Engineering Blog</a>
         </div>
@@ -2003,6 +2094,7 @@ def build_mt_events():
         canonical_path="/industry-news/mt-events/",
         active_nav="news",
         body_html=body,
+        extra_scripts=hash_redirect_script,
         json_ld=[
             make_breadcrumb_ld([("Home", "/"), ("Industry News", "/industry-news/"), ("MT Events", "/industry-news/mt-events/")]),
             events_articles_ld,
@@ -2047,12 +2139,13 @@ def build_blog():
       <div class="container">
         <div class="brand-pills">
           <a class="brand-pill" href="/industry-news/">All News</a>
+          <a class="brand-pill" href="/guides/">Engineering Guides</a>
           <a class="brand-pill" href="/industry-news/mt-events/">MT Events &amp; Launches</a>
           <a class="brand-pill active" href="/industry-news/blog/">Engineering Blog</a>
         </div>
         <div class="grid-2 grid-blog">
           <article class="prose">
-            <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand-text); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, International Business Manager</div>
+            <div style="font-family:var(--font-mono); font-size:12.5px; color:var(--brand-text); margin-bottom:10px;">January 23, 2026 &bull; By Sarah Song, Export Manager &bull; <a href="/industry-news/mould-maintenance-precision-suspension-parts/">Dedicated Article Permalink &rarr;</a></div>
             {blog_prose}
           </article>
           <aside>
@@ -2783,6 +2876,635 @@ def build_oe_index_pages(all_rows):
     return pages, total_oe_entries
 
 # ==========================================================================
+# 12. PHASE 4 CONTENT PAGES (PRODUCT TYPES, CHINESE EV, NEWS ARTICLES, GEO GUIDES)
+# ==========================================================================
+def render_author_bio():
+    return f"""
+    <aside class="author-bio-card" aria-label="About the Author">
+      <div class="author-avatar" aria-hidden="true">SS</div>
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-text); font-weight:700; margin-bottom:4px;">Written by</div>
+        <div style="font-family:var(--font-display); font-weight:800; font-size:16.5px; color:var(--ink-900); margin-bottom:4px;">{esc(AUTHOR_SARAH['name'])} &mdash; <span style="font-weight:600; color:var(--ink-600); font-size:14.5px;">{esc(AUTHOR_SARAH['role'])}</span></div>
+        <p style="font-size:14px; color:var(--ink-700); margin:0 0 10px;">{esc(AUTHOR_SARAH['bio'])}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px 18px; font-size:13px; font-weight:600;">
+          <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com" style="color:var(--brand-text);">sarah@controlarmcn.com</a>
+          <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com" style="color:var(--ink-700);">sarah@zjmingtu.com</a>
+          <a href="https://wa.me/8613587992001" target="_blank" rel="noopener" style="color:#15803D;">WhatsApp {esc(AUTHOR_SARAH['whatsapp'])}</a>
+        </div>
+      </div>
+    </aside>
+    """
+
+def build_product_type_page(pt):
+    slug = pt["slug"]
+    canonical = f"/products/{slug}/"
+    matching = [r for r in ALL_CATALOG_ROWS if r.get("item") in pt["item_matches"]]
+    total_cnt = len(matching)
+
+    # Pick 12 diverse matching SKU links across brands (prioritizing photographed SKUs + distinct brands)
+    featured = []
+    seen_brands = {}
+    photo_first = sorted(matching, key=lambda r: (0 if r.get("img") else 1, 0 if r.get("mt") else 1, r.get("brand", "")))
+    for r in photo_first:
+        b = r.get("brand", "")
+        if seen_brands.get(b, 0) >= 2:
+            continue
+        seen_brands[b] = seen_brands.get(b, 0) + 1
+        featured.append(r)
+        if len(featured) >= 12:
+            break
+    if len(featured) < 12:
+        for r in photo_first:
+            if r not in featured:
+                featured.append(r)
+            if len(featured) >= 12:
+                break
+
+    sku_cards = []
+    for r in featured:
+        rmt = str(r.get("mt") or "").strip() or "On request"
+        roes = split_oes(r.get("oe", ""))
+        roe1 = roes[0] if roes else str(r.get("oe") or "")
+        if r.get("img"):
+            rw = int(r["w"]) if r.get("w") else 900
+            rh = int(r["h"]) if r.get("h") else 675
+            thumb = f'<div class="part-related-thumb"><img src="{esc(r["img"])}" alt="{esc(r.get("alt") or rmt)}" width="{rw}" height="{rh}" loading="lazy" decoding="async" /></div>'
+        else:
+            thumb = ""
+        sku_cards.append(f"""
+        <a class="part-related-card" href="{esc(r['part_url'])}">
+          <div>
+            {thumb}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <span class="sku-badge">MT {esc(rmt)}</span>
+              <span style="font-size:12px; color:var(--ink-500);">{esc(r.get('brand'))}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:12.5px; font-weight:600; color:var(--ink-900); margin-bottom:4px; word-break:break-word;">OE: {esc(roe1)}</div>
+            <div style="font-size:13px; color:var(--ink-700); margin-bottom:6px;">{esc(r.get('item'))} &bull; {esc(r.get('desc'))}</div>
+            <div style="font-size:12.5px; color:var(--ink-500); margin-bottom:10px;">{esc(r.get('app'))}</div>
+          </div>
+          <span class="brand-card-cta">View Full Part Specs &rarr;</span>
+        </a>
+        """)
+
+    pills = "\n".join(
+        f'<a class="brand-pill {"active" if x["slug"] == slug else ""}" href="/products/{x["slug"]}/">{esc(x["short_name"])}</a>'
+        for x in PRODUCT_TYPES
+    ) + '\n<a class="brand-pill" href="/products/chinese-ev-suspension-parts/">Chinese EV / NEV</a>'
+
+    spec_trs = "\n".join(
+        f'<tr><th scope="row">{esc(k)}</th><td>{esc(v)}</td></tr>'
+        for k, v in pt["spec_rows"]
+    )
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(pt["faqs"])
+    )
+
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pt["faqs"]
+        ],
+    }
+    item_list_ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"{pt['name']} — Featured Online SKUs",
+        "numberOfItems": len(featured),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{SITE_URL}{r['part_url']}", "name": f"{r['brand']} {r['item']} OE {split_oes(r.get('oe',''))[0] if split_oes(r.get('oe','')) else r.get('mt','')}"}
+            for i, r in enumerate(featured)
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag(pt['hero_img'], pt['name'], cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/products/">Products</a><span>/</span>
+          <span>{esc(pt['short_name'])}</span>
+        </nav>
+        <h1>{esc(pt['h1'])}</h1>
+        <p>{esc(pt['lead'])} <strong>{total_cnt:,} verified online SKUs</strong> ready for cross-reference and RFQ quoting.</p>
+        <div class="banner-actions">
+          <a class="btn btn-primary btn-sm" href="#featured-parts">Browse {esc(pt['short_name'])} SKUs &darr;</a>
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills" aria-label="Switch product type">{pills}</div>
+        <div class="section-header" style="margin-bottom:20px;">
+          <span class="section-eyebrow">Manufacturing &amp; Quality Specifications</span>
+          <h2>Technical Specifications &mdash; {esc(pt['name'])}</h2>
+        </div>
+        <div class="table-wrap" style="margin-bottom:44px;">
+          <table class="part-spec-table">
+            <tbody>{spec_trs}</tbody>
+          </table>
+        </div>
+        <div class="prose" style="max-width:920px;">
+          {pt['body_html']}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="featured-parts">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <span class="section-eyebrow">Direct Part Specification Sheets ({total_cnt:,} Online)</span>
+            <h2>Featured {esc(pt['name'])} Across Vehicle Brands</h2>
+          </div>
+          <a class="btn btn-primary btn-sm" href="/products/">Search All {TOTAL_SKUS:,} SKUs &rarr;</a>
+        </div>
+        <div class="grid-3">
+          {''.join(sku_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:960px;">
+        <span class="section-eyebrow">B2B Sourcing FAQs</span>
+        <h2>Frequently Asked Questions &mdash; {esc(pt['name'])}</h2>
+        <div class="accordion-list">{faq_html}</div>
+        <div class="cta-band" style="margin-top:44px;">
+          <div>
+            <h2>Need Wholesale Pricing for {esc(pt['short_name'])}?</h2>
+            <p>Send your OE cross-reference spreadsheet to Sarah Song for 24-hour factory-direct FOB, CIF, or DDP quotations.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request a Quote</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=pt["title"],
+        description=pt["description"],
+        canonical_path=canonical,
+        active_nav="products",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Products", "/products/"), (pt["short_name"], canonical)]),
+            faq_ld,
+            item_list_ld,
+        ],
+        og_image=img_og_src(pt["hero_img"]),
+        og_image_alt=pt["h1"],
+        preload_image=img_src(pt["hero_img"]),
+    )
+
+def build_chinese_ev_page():
+    ev = CHINESE_EV_PAGE
+    canonical = f"/products/{ev['slug']}/"
+    brand_cards = "\n".join(f"""
+    <div class="ev-brand-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h3>{esc(bname)}</h3>
+        <span class="sku-badge">Forged 6061/6082-T6</span>
+      </div>
+      <div class="ev-brand-models">{esc(models)}</div>
+      <p style="font-size:14px; color:var(--ink-700); margin:0;">{esc(desc)}</p>
+    </div>
+    """ for bname, models, desc in ev["brands_grid"])
+
+    launch_trs = "\n".join(
+        f"<tr><td><strong>{esc(b)}</strong></td><td>{esc(m)}</td><td class='oe-cell'>{esc(ref)}</td><td>{esc(pt)}</td><td>{esc(st)}</td></tr>"
+        for b, m, ref, pt, st in ev["new_launch_rows"]
+    )
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(ev["faqs"])
+    )
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in ev["faqs"]
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag('news-4', 'Chinese EV Forged Aluminum Suspension Control Arms', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/products/">Products</a><span>/</span>
+          <span>Chinese EV Suspension Parts</span>
+        </nav>
+        <h1>{esc(ev['h1'])}</h1>
+        <p>{esc(ev['lead'])}</p>
+        <div class="banner-actions">
+          <a class="btn btn-primary btn-sm" href="/contact-us-now/">Request 2026 NEV Excel Catalog</a>
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">
+          <a class="brand-pill" href="/products/control-arms/">Control Arms</a>
+          <a class="brand-pill" href="/products/tesla-suspension-parts/">Tesla EV (31 SKUs)</a>
+          <a class="brand-pill active" href="/products/chinese-ev-suspension-parts/">Chinese EV / NEV</a>
+          <a class="brand-pill" href="/products/">All {TOTAL_SKUS:,} Online SKUs</a>
+        </div>
+        <div class="section-header">
+          <span class="section-eyebrow">6 Rapidly Exporting NEV Platforms</span>
+          <h2>Forged Aluminum Chassis Coverage for Leading Chinese EVs</h2>
+          <p>Built inside Zhejiang MingTu&rsquo;s 30,000 m&sup2; IATF 16949:2016 certified plant in Ruian (NQA #0559540, valid to Dec 19, 2027) on 650T&ndash;3,000T forging presses and 40+ sets of 4/5-axis CNC centers.</p>
+        </div>
+        <div class="grid-3">
+          {brand_cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">New Launch 2026 — 30+ New Tooling Molds</span>
+          <h2>Verified Chinese EV &amp; Luxury NEV Reference Matrix</h2>
+          <p>Announced in our <a href="/industry-news/new-launch-2026-chinese-ev-control-arms/">New Launch 2026: 30+ Premium Control Arms release</a>. Send any OE number or VIN fitment list for immediate factory quotation and carton availability.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EV Brand</th>
+                <th>Key Models &amp; Platforms</th>
+                <th>Sample MT / OE References</th>
+                <th>Component Scope</th>
+                <th>Program Status</th>
+              </tr>
+            </thead>
+            <tbody>{launch_trs}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose" style="max-width:920px;">
+          <span class="section-eyebrow">EV Chassis Metallurgy &amp; ODM Tooling</span>
+          <h2>Why Global Distributors Source Chinese EV Control Arms Directly From Zhejiang MingTu</h2>
+          <p>Chinese electric vehicles and extended-range electric SUVs (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng, and Leapmotor) are entering European, Middle Eastern, Latin American, and CIS workshops in record numbers. Because these platforms pair 2,000&ndash;2,600 kg battery curb weights with multi-link aluminum double-wishbone suspensions and instant electric motor torque, generic gravity-cast aftermarket parts suffer premature fatigue cracking and bushing tearing.</p>
+          <p>At <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong>, our Chinese EV control arms follow the exact same engineering discipline as our <a href="/products/tesla-suspension-parts/">Tesla Model 3/Y/S/X</a> and German luxury lines: certified <strong>6061-T6 and 6082-T6 forged aluminum billets</strong>, closed-die hot forging on <strong>650T&ndash;3,000T presses</strong>, <strong>in-house T6 heat treatment</strong>, <strong>&plusmn;0.02mm 4/5-axis CNC machining</strong>, 3-step Sa 2.5 sand blasting &amp; acid passivation (720&ndash;1,000h+ ASTM B117 salt spray), and 3D CMM verification.</p>
+          <h2>Rapid 20&ndash;35 Day ODM Tooling for New EV Models</h2>
+          <p>Need a BYD, Xpeng, Zeekr, NIO, or Xiaomi EV control arm that is not yet widely available in your local aftermarket? Our <strong>30+ R&amp;D engineers</strong> perform 3D optical scanning, Finite Element Analysis (FEA), and in-house forging die sinking to deliver first-article forged samples in <strong>20&ndash;35 days</strong>. Stocked EV SKUs start at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 60,000 km warranty</strong> and global FOB, CIF, EXW, or door-to-door DDP logistics.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container" style="max-width:960px;">
+        <span class="section-eyebrow">Chinese EV Sourcing FAQs</span>
+        <h2>Frequently Asked Questions &mdash; BYD, Zeekr, NIO, Li Auto, Hongqi &amp; Xpeng Parts</h2>
+        <div class="accordion-list">{faq_html}</div>
+        <div class="cta-band" style="margin-top:44px;">
+          <div>
+            <h2>Request the Full 2026 Chinese EV Cross-Reference List</h2>
+            <p>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com" style="color:#FF8A54;">sarah@controlarmcn.com</a> (CC <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com" style="color:#FF8A54;">sarah@zjmingtu.com</a>) or WhatsApp Sarah Song for immediate stock &amp; tooling status.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request NEV Catalog</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=ev["title"],
+        description=ev["description"],
+        canonical_path=canonical,
+        active_nav="products",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Products", "/products/"), ("Chinese EV Suspension Parts", canonical)]),
+            faq_ld,
+        ],
+        og_image=img_og_src("news-4"),
+        og_image_alt=ev["h1"],
+        preload_image=img_src("news-4"),
+    )
+
+def build_news_article_page(art):
+    slug = art["slug"]
+    canonical = f"/industry-news/{slug}/"
+    related = [a for a in NEWS_ARTICLES if a["slug"] != slug][:3]
+    rel_cards = "\n".join(f"""
+    <article class="card">
+      <div class="card-media">{img_tag(r['photo'], r['title'])}</div>
+      <div class="card-body">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand-text); margin-bottom:6px;">{esc(r['date_display'])}</div>
+        <h3 style="font-size:16px;"><a href="/industry-news/{r['slug']}/" style="color:var(--ink-900);">{esc(r['title'])}</a></h3>
+        <a class="brand-card-cta" href="/industry-news/{r['slug']}/">Read Article &rarr;</a>
+      </div>
+    </article>
+    """ for r in related)
+
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": art["title"],
+        "description": art["meta_desc"],
+        "datePublished": art["date_iso"],
+        "dateModified": TODAY,
+        "mainEntityOfPage": f"{SITE_URL}{canonical}",
+        "image": f"{SITE_URL}{img_og_src(art['photo'])}",
+        "author": {
+            "@type": "Person",
+            "name": AUTHOR_SARAH["name"],
+            "jobTitle": "Export Manager",
+            "worksFor": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{img_og_src('logo')}"},
+        },
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag(art['photo'], art['title'], cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/industry-news/">Industry News</a><span>/</span>
+          <span>{esc(art['date_display'])}</span>
+        </nav>
+        <h1>{esc(art['title'])}</h1>
+        <div class="article-meta-bar">
+          <span>Published: {esc(art['date_display'])}</span>
+          <span>&bull;</span>
+          <span>Author: {esc(AUTHOR_SARAH['name'])}, Export Manager</span>
+          <span>&bull;</span>
+          <span>{esc(art['category'])}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:920px;">
+        <figure class="article-hero-media">
+          {img_tag(art['photo'], art['title'], lazy=False)}
+        </figure>
+        <article class="prose" style="max-width:none;">
+          {art['body_html']}
+        </article>
+        {render_author_bio()}
+        <div class="cta-band" style="margin-top:40px;">
+          <div>
+            <h2>Need Factory Pricing or Samples From Zhejiang MingTu?</h2>
+            <p>Send your OE cross-reference list to Sarah Song for a 24-hour quotation (MOQ 1 carton stocked, 24-month warranty).</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request a Quote</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <span class="section-eyebrow">More News &amp; Engineering Insights</span>
+            <h2>Related Articles From Zhejiang MingTu</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/industry-news/">View All Articles &rarr;</a>
+        </div>
+        <div class="grid-3">
+          {rel_cards}
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=f"{art['title']} | Zhejiang MingTu",
+        description=art["meta_desc"],
+        canonical_path=canonical,
+        active_nav="news",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Industry News", "/industry-news/"), (art["title"], canonical)]),
+            article_ld,
+        ],
+        og_image=img_og_src(art["photo"]),
+        og_image_alt=art["title"],
+        preload_image=img_src(art["photo"]),
+    )
+
+def build_guides_hub():
+    cards = "\n".join(f"""
+    <article class="card">
+      <div class="card-media">{img_tag(g['photo'], g['h1'])}</div>
+      <div class="card-body">
+        <div style="font-family:var(--font-mono); font-size:12px; color:var(--brand-text); margin-bottom:6px;">Engineering &amp; B2B Sourcing Guide &bull; By {esc(AUTHOR_SARAH['name'])}</div>
+        <h3 style="font-size:17.5px;"><a href="/guides/{g['slug']}/" style="color:var(--ink-900);">{esc(g['h1'])}</a></h3>
+        <p style="font-size:14px; color:var(--ink-500);">{esc(g['lead'])}</p>
+        <a class="brand-card-cta" href="/guides/{g['slug']}/">Read Complete Guide &rarr;</a>
+      </div>
+    </article>
+    """ for g in GEO_GUIDES)
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag('qual-1', 'Suspension Engineering and Sourcing Guides', cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Engineering Guides</span></nav>
+        <h1>Suspension Engineering &amp; B2B Sourcing Guides</h1>
+        <p>Technical deep-dives on auditing Chinese control arm factories, forging vs. casting metallurgy, 6061-T6 vs. 6082-T6 vs. 7075 aluminum selection, and global FOB/CIF/DDP shipping.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="brand-pills">
+          <a class="brand-pill active" href="/guides/">Engineering Guides ({len(GEO_GUIDES)})</a>
+          <a class="brand-pill" href="/industry-news/">Industry News ({len(NEWS_ARTICLES)})</a>
+          <a class="brand-pill" href="/products/control-arms/">Forged Control Arms</a>
+          <a class="brand-pill" href="/faqs/">FAQs</a>
+        </div>
+        <div class="grid-2">
+          {cards}
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title="Control Arm Engineering & B2B Sourcing Guides | Zhejiang MingTu",
+        description="In-depth technical guides from Zhejiang MingTu: 12-point supplier audit checklist, forged vs cast vs stamped control arms, 6061-T6 vs 6082-T6 vs 7075 & MOQ/DDP shipping.",
+        canonical_path="/guides/",
+        active_nav="news",
+        body_html=body,
+        json_ld=make_breadcrumb_ld([("Home", "/"), ("Engineering Guides", "/guides/")]),
+        preload_image=img_src("qual-1"),
+    )
+
+def build_geo_guide_page(g):
+    slug = g["slug"]
+    canonical = f"/guides/{slug}/"
+    other_guides = [x for x in GEO_GUIDES if x["slug"] != slug]
+    other_cards = "\n".join(f"""
+    <a class="brand-card" href="/guides/{x['slug']}/">
+      <div class="brand-card-top">
+        <h3>{esc(x['h1'])}</h3>
+        <span class="sku-badge">Guide</span>
+      </div>
+      <p>{esc(x['lead'])}</p>
+      <span class="brand-card-cta">Read Guide &rarr;</span>
+    </a>
+    """ for x in other_guides)
+
+    faq_html = "\n".join(
+        f"""<details class="accordion-item"{' open' if i == 0 else ''}>
+              <summary>{esc(q)}</summary>
+              <div class="accordion-body"><p>{esc(a)}</p></div>
+            </details>"""
+        for i, (q, a) in enumerate(g["faqs"])
+    )
+
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": g["h1"],
+        "description": g["description"],
+        "datePublished": g["date_iso"],
+        "dateModified": TODAY,
+        "mainEntityOfPage": f"{SITE_URL}{canonical}",
+        "image": f"{SITE_URL}{img_og_src(g['photo'])}",
+        "author": {
+            "@type": "Person",
+            "name": AUTHOR_SARAH["name"],
+            "jobTitle": "Export Manager",
+            "worksFor": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Zhejiang MingTu Auto Parts Co., Ltd.",
+            "logo": {"@type": "ImageObject", "url": f"{SITE_URL}{img_og_src('logo')}"},
+        },
+    }
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in g["faqs"]
+        ],
+    }
+
+    body = f"""
+    <section class="page-banner">
+      {img_tag(g['photo'], g['h1'], cls='hero-bg', lazy=False, fetch_high=True)}
+      <div class="hero-overlay"></div>
+      <div class="container page-banner-inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/guides/">Engineering Guides</a><span>/</span>
+          <span>Guide</span>
+        </nav>
+        <h1>{esc(g['h1'])}</h1>
+        <p>{esc(g['lead'])}</p>
+        <div class="article-meta-bar">
+          <span>Updated: {esc(TODAY)}</span>
+          <span>&bull;</span>
+          <span>Author: {esc(AUTHOR_SARAH['name'])}, Export Manager</span>
+          <span>&bull;</span>
+          <span>Zhejiang MingTu Engineering Team</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:940px;">
+        <div class="geo-tldr-box">
+          <span class="geo-tldr-label">Executive Summary &bull; Key Engineering Takeaway</span>
+          <p>{esc(g['tldr'])}</p>
+        </div>
+
+        <article class="prose" style="max-width:none;">
+          {g['body_html']}
+        </article>
+
+        <div style="margin-top:44px;">
+          <span class="section-eyebrow">Quick Answers</span>
+          <h2 style="margin-bottom:18px;">Frequently Asked Questions</h2>
+          <div class="accordion-list">{faq_html}</div>
+        </div>
+
+        {render_author_bio()}
+
+        <div class="cta-band" style="margin-top:40px;">
+          <div>
+            <h2>Ready to Audit MingTu or Request a Factory Quotation?</h2>
+            <p>Send your OE cross-reference list to Sarah Song for 24-hour pricing, PPAP Level 3 samples, or a live video factory tour.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/contact-us-now/">Request a Quote</a>
+            <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Continue Reading</span>
+          <h2>More B2B Suspension Engineering &amp; Sourcing Guides</h2>
+        </div>
+        <div class="grid-3">
+          {other_cards}
+        </div>
+      </div>
+    </section>
+    """
+    return render_layout(
+        title=g["title"],
+        description=g["description"],
+        canonical_path=canonical,
+        active_nav="news",
+        body_html=body,
+        json_ld=[
+            make_breadcrumb_ld([("Home", "/"), ("Engineering Guides", "/guides/"), (g["h1"], canonical)]),
+            article_ld,
+            faq_ld,
+        ],
+        og_image=img_og_src(g["photo"]),
+        og_image_alt=g["h1"],
+        preload_image=img_src(g["photo"]),
+    )
+
+# ==========================================================================
 # GENERATE ALL FILES
 # ==========================================================================
 def write_sitemaps(urls_for_sitemap, chunk_size=5000):
@@ -2852,6 +3574,15 @@ def main():
     emit("visit-mt-factory/quality-gate/index.html", "/visit-mt-factory/quality-gate/", build_quality_gate())
     emit("products/index.html", "/products/", build_products_index())
 
+    # 5 Product-Type Landing Pages + Chinese EV Suspension Page
+    for pt in PRODUCT_TYPES:
+        emit(f"products/{pt['slug']}/index.html", f"/products/{pt['slug']}/", build_product_type_page(pt))
+    emit(
+        f"products/{CHINESE_EV_PAGE['slug']}/index.html",
+        f"/products/{CHINESE_EV_PAGE['slug']}/",
+        build_chinese_ev_page(),
+    )
+
     for b in CATALOG_SUMMARY:
         emit(f"products/{b['slug']}/index.html", f"/products/{b['slug']}/", build_brand_page(b))
 
@@ -2859,12 +3590,21 @@ def main():
     emit("industry-news/index.html", "/industry-news/", build_industry_news())
     emit("industry-news/mt-events/index.html", "/industry-news/mt-events/", build_mt_events())
     emit("industry-news/blog/index.html", "/industry-news/blog/", build_blog())
+
+    # 8 Individual News Article Pages (/industry-news/{slug}/)
+    for art in NEWS_ARTICLES:
+        emit(f"industry-news/{art['slug']}/index.html", f"/industry-news/{art['slug']}/", build_news_article_page(art))
+
+    # Guides Hub + 4 GEO Engineering Guides (/guides/{slug}/)
+    emit("guides/index.html", "/guides/", build_guides_hub())
+    for g in GEO_GUIDES:
+        emit(f"guides/{g['slug']}/index.html", f"/guides/{g['slug']}/", build_geo_guide_page(g))
+
     emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
     write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
 
     # Generate static SKU part pages (/parts/{brand}/{slug}/)
-    # Note: pilot_only builds Tesla (all 31) + photographed Audi/BMW/Mercedes (198) = 229 SKUs
     parts_built = 0
     pilot_brands_photo = {"audi-suspension-parts", "bmw-suspension-parts", "mercedes-suspension-parts"}
     for b in CATALOG_SUMMARY:
@@ -2885,14 +3625,20 @@ def main():
         emit(rel_file, canonical, content, add_redirect=True)
 
     # Cloudflare Workers Static Assets _redirects (keep well below 2,000 static rule limit):
-    # Explicit 301 permanent redirects for legacy Google Sites URLs, top pages & OE index pages
+    # Explicit 301 permanent redirects for legacy Google Sites URLs, split news paths, top pages & OE index
     redirect_lines = [
-        "# Preserve legacy Google Sites URLs & enforce trailing-slash canonicals with 301",
+        "# Preserve legacy Google Sites URLs, split news paths & enforce trailing-slash canonicals with 301",
         "/home / 301",
         "/home/ / 301",
         "/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301",
         "/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301",
     ]
+    for art in NEWS_ARTICLES:
+        anc = art["legacy_anchor"]
+        if anc and anc != art["slug"]:
+            redirect_lines.append(f"/industry-news/mt-events/{anc} /industry-news/{art['slug']}/ 301")
+            redirect_lines.append(f"/industry-news/mt-events/{anc}/ /industry-news/{art['slug']}/ 301")
+        redirect_lines.append(f"/industry-news/mt-events/{art['slug']} /industry-news/{art['slug']}/ 301")
     for cp in top_canonical_paths + ["/thank-you/"]:
         if cp != "/" and cp.endswith("/"):
             no_slash = cp.rstrip("/")
@@ -2948,17 +3694,34 @@ Sitemap: {SITE_URL}/sitemap.xml
             f"- [{b['title']}]({SITE_URL}/products/{b['slug']}/): {b['count']} verified online SKUs{photo_str} — {BRAND_CARDS_META[b['slug']]['models']}"
         )
 
+    ptype_lines = [
+        f"- [{pt['name']}]({SITE_URL}/products/{pt['slug']}/): {sum(1 for r in ALL_CATALOG_ROWS if r.get('item') in pt['item_matches']):,} online SKUs — {pt['lead']}"
+        for pt in PRODUCT_TYPES
+    ] + [
+        f"- [Chinese EV / NEV Suspension Parts]({SITE_URL}/products/{CHINESE_EV_PAGE['slug']}/): BYD, Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6 (MTK8405/8406), Hongqi H5/H9/HS5 (OE 2904025-HT01 / 2904030-HT01 / 2904125-DA01) & Xpeng"
+    ]
+    guide_lines = [
+        f"- [{g['h1']}]({SITE_URL}/guides/{g['slug']}/): {g['lead']}"
+        for g in GEO_GUIDES
+    ]
+    news_lines = [
+        f"- [{a['title']}]({SITE_URL}/industry-news/{a['slug']}/) ({a['date_iso']})"
+        for a in NEWS_ARTICLES
+    ]
+
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
 > Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
-## Verified Factory Facts
-- **Legal Entity:** Zhejiang MingTu Auto Parts Co., Ltd. (MT Auto Parts)
-- **Facility:** 30,000 m² integrated forging, 4/5-axis CNC, in-house T6 heat treatment, and metallurgical lab at No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang, China (founded 2015)
-- **Certifications:** IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 (Closed-Loop Aluminum Recycling), ISO 45001:2018
-- **Manufacturing Specs:** 6061-T6 / 6082-T6 / 7075 aluminum forged on 650T–3,000T presses; 40+ sets of 4-axis & 5-axis CNC centers (±0.02mm tolerance); 3D CMM inspected; 1,000h+ ASTM B117 salt-spray resistance
-- **Commercial Terms:** MOQ 1 full carton (stocked SKUs) / 200 pcs (new ODM runs); 24-month or 60,000 km warranty; private-label laser etching & custom boxes; 20–35 days first-article mold development; DDP / FOB / CIF / EXW shipping to USA, Germany, Europe, Mexico, UAE, and worldwide
-- **Direct Contact:** WhatsApp +86-13587992001 | Email sarah@controlarmcn.com / sarah@zjmingtu.com | Tel +86-577-66751198 / 66751197
+## Company Fact Sheet
+Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated automotive chassis manufacturer operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / 200 pcs (ODM), 20–35 day first-article mold development, a 24-month / 60,000 km warranty, and FOB / CIF / EXW / DDP global shipping. Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
+
+## Product-Type Landing Pages & Chinese EV Program
+{chr(10).join(ptype_lines)}
+
+## Engineering & B2B Sourcing Guides
+- [All Engineering & Sourcing Guides]({SITE_URL}/guides/)
+{chr(10).join(guide_lines)}
 
 ## Key Website Pages
 - [Homepage & Global OE Search]({SITE_URL}/)
@@ -2968,16 +3731,21 @@ Sitemap: {SITE_URL}/sitemap.xml
 - [Visit MT Factory & Manufacturing Process]({SITE_URL}/visit-mt-factory/)
 - [Quality Gate & In-House Testing Lab]({SITE_URL}/visit-mt-factory/quality-gate/)
 - [Wholesale & Technical FAQs]({SITE_URL}/faqs/)
+- [Industry News & Trade Shows]({SITE_URL}/industry-news/)
 - [Request Factory Quote (RFQ)]({SITE_URL}/contact-us-now/)
 
 ## Vehicle Platform Catalogs
 {chr(10).join(brand_lines)}
+
+## Recent News, Trade Shows & Product Launches
+{chr(10).join(news_lines)}
 """
     write_page("llms.txt", llms_txt)
 
     sitemap_files = write_sitemaps(urls_for_sitemap)
     mode_lbl = "PILOT" if pilot_only else "FULL"
-    print(f"[{mode_lbl}] Built {len(urls_for_sitemap)} indexable pages ({parts_built} SKU part pages + {len(oe_pages)} OE index pages) + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
+    print(f"[{mode_lbl}] Built {len(urls_for_sitemap)} indexable pages ({parts_built} SKU part pages + {len(oe_pages)} OE index pages + {len(PRODUCT_TYPES)+1} product-type/EV pages + {len(NEWS_ARTICLES)} news articles + {len(GEO_GUIDES)+1} guide pages) + thank-you + 404.html + llms.txt + {sitemap_files} sitemap file(s) + robots.txt + _redirects ({len(redirect_lines)-1} rules) + _headers.")
 
 if __name__ == "__main__":
     main()
+
