@@ -24,7 +24,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1200l/"
   },
   {
     "mt": "MTK1200R",
@@ -63,7 +64,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1200r/"
   },
   {
     "mt": "MTK1201L",
@@ -72,7 +74,8 @@
     "desc": "Front Axle, Upper rearward LH",
     "app": "AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1201l/"
   },
   {
     "mt": "MTK1201R",
@@ -81,7 +84,8 @@
     "desc": "Front Axle, Upper rearward RH",
     "app": "AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1201r/"
   },
   {
     "mt": "MTK1202",
@@ -90,7 +94,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "AUDI A6 (4B, C5), A8 (4D)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1202/"
   },
   {
     "mt": "MTK1202-12 / MTK1203-12",
@@ -99,7 +104,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A4 (8D, B5), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1202-12-mtk1203-12/"
   },
   {
     "mt": "MTK1203",
@@ -108,7 +114,8 @@
     "desc": "Front Axle, Lower forward L/R",
     "app": "AUDI A4 (8D, B5), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1203/"
   },
   {
     "mt": "MTK1010",
@@ -135,7 +142,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1010/"
   },
   {
     "mt": "MTK1010-12",
@@ -148,7 +156,8 @@
     "img": "/assets/images/skus/audi/audi-a4-a8-bushing-8e0407181b-mtk1010-12.webp",
     "alt": "Forged Bushing (Front Axle, Lower) for AUDI A4 (8E,B6)(8E,B7), A8 (4D) — OE 8E0407181B | MTK1010-12 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1010-12/"
   },
   {
     "mt": "MTK1010-14 / MTK1202-14 / MTK1203-14",
@@ -161,7 +170,8 @@
     "img": "/assets/images/skus/audi/audi-a4-a6-a8-bushing-4d0407182e-mtk1010-14-mtk1202-14.webp",
     "alt": "Forged Bushing (Front Axle, Lower) for AUDI A4 (8D,B5)(8E,B6)(8E,B7), A6 (4B,C5), A8 (4D), VW PASSAT B5 (3B2) — OE 4D0407182E | MTK1010-14 / MTK1202-14 / MTK1203-14 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1010-14-mtk1202-14-mtk1203-14/"
   },
   {
     "mt": "MTK1204AL",
@@ -170,7 +180,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "AUDI A4 (8D, B5) (8E, B6), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1204al/"
   },
   {
     "mt": "MTK1204AR",
@@ -179,7 +190,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "AUDI A4 (8D, B5) (8E, B6), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1204ar/"
   },
   {
     "mt": "MTK1204L",
@@ -188,7 +200,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "AUDI A4 (8E, B7) 04-08",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1204l/"
   },
   {
     "mt": "MTK1204R",
@@ -197,7 +210,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "AUDI A4 (8E, B7) 04-08",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1204r/"
   },
   {
     "mt": "MTK1204-10",
@@ -206,7 +220,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1204-10/"
   },
   {
     "mt": "MTP1200L",
@@ -215,7 +230,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A4 (8D, B5), A6 (4B, C5), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1200l/"
   },
   {
     "mt": "MTP1200R",
@@ -224,7 +240,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A4 (8D, B5), A6 (4B, C5), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1200r/"
   },
   {
     "mt": "MTP1010L",
@@ -233,7 +250,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A4 (8E, B6) (8E, B7)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1010l/"
   },
   {
     "mt": "MTP1010R",
@@ -242,7 +260,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A4 (8E, B6) (8E, B7)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1010r/"
   },
   {
     "mt": "MTL1200-01",
@@ -251,7 +270,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8D, B5) (8E, B6), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1200-01/"
   },
   {
     "mt": "MTL1200-02",
@@ -260,7 +280,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8D, B5) (8E, B6), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1200-02/"
   },
   {
     "mt": "MTK1000L",
@@ -273,7 +294,8 @@
     "img": "/assets/images/skus/audi/audi-a4-q5-control-arm-8k0407505a-mtk1000l-r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward LH) (LH/RH Pair) for AUDI A4 (8K,B8), Q5 (8R) — OE 8K0407505A | MTK1000L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1000l/"
   },
   {
     "mt": "MTK1000R",
@@ -286,7 +308,8 @@
     "img": "/assets/images/skus/audi/audi-a4-q5-control-arm-8k0407505a-mtk1000l-r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward RH) (LH/RH Pair) for AUDI A4 (8K,B8), Q5 (8R) — OE 8K0407506A | MTK1000R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1000r/"
   },
   {
     "mt": "MTK1001L",
@@ -295,7 +318,8 @@
     "desc": "Front Axle, Upper rearward LH",
     "app": "AUDI A4 (8K, B8), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1001l/"
   },
   {
     "mt": "MTK1001R",
@@ -304,7 +328,8 @@
     "desc": "Front Axle, Upper rearward RH",
     "app": "AUDI A4 (8K, B8), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1001r/"
   },
   {
     "mt": "MTK1000-10 / MTK1001-10 / MTK1020-10 / MTK1021-10 / MTK1040-10 / MTK1041-10 / MTK1200-10 / MTK1201-10",
@@ -313,7 +338,8 @@
     "desc": "Front Axle, Upper",
     "app": "AUDI A4 (8K, B8), Q5 (8R), A6 (4F, C6), A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1000-10-mtk1001-10-mtk1020-10-mtk1021-10-mtk1040-10-mtk1041-10-mtk1200-10-mtk1201-10/"
   },
   {
     "mt": "MTK1002L",
@@ -322,7 +348,8 @@
     "desc": "Front Axle, Lower forward LH, Φ13.6mm",
     "app": "AUDI A4 (8K, B8) 07-11, A6 (4G, C7) 10-11, Q5 (8R) 08-11",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1002l/"
   },
   {
     "mt": "MTK1002R",
@@ -331,7 +358,8 @@
     "desc": "Front Axle, Lower forward RH, Φ13.6mm",
     "app": "AUDI A4 (8K, B8) 07-11, A6 (4G, C7) 10-11, Q5 (8R) 08-11",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1002r/"
   },
   {
     "mt": "MTK1002-12 / MTK1003-12 / MTK1052-12 / MTK1055-12 / MTK1023-12 / MTK1042-12 / MTK1030-12",
@@ -340,7 +368,8 @@
     "desc": "Front Axle, Lower forward, Inner",
     "app": "AUDI A4 A5 A6 A7 A8 Q5",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1002-12-mtk1003-12-mtk1052-12-mtk1055-12-mtk1023-12-mtk1042-12-mtk1030-12/"
   },
   {
     "mt": "MTK1002-14 / MTK1003-14 / MTK1052-14",
@@ -353,7 +382,8 @@
     "img": "/assets/images/skus/audi/audi-a4-a6-q5-bushing-8k0407182a-mtk1002-14-mtk1003-14.webp",
     "alt": "Forged Bushing (Front Axle, Lower forward,Rear) for AUDI A4 (8K,B8)(8W,B9), A6 (4G,C7), Q5 (8R) — OE 8K0407182A | MTK1002-14 / MTK1003-14 / MTK1052-14 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1002-14-mtk1003-14-mtk1052-14/"
   },
   {
     "mt": "MTQ1055",
@@ -362,7 +392,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "AUDI A4 (8K, B8), A6 (4G, C7), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1055/"
   },
   {
     "mt": "MTK1003L",
@@ -375,7 +406,8 @@
     "img": "/assets/images/skus/audi/audi-a4-a6-q5-control-arm-8k0407151f-mtk1003l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward LH, Φ17mm) (LH/RH Pair) for AUDI A4 (8K,B8) 11-16, A6 (4G,C7) 11-18, Q5 (8R) 11-16, PORSCHE MACAN (95B) 14- — OE 8K0407151F | MTK1003L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1003l/"
   },
   {
     "mt": "MTK1003R",
@@ -388,7 +420,8 @@
     "img": "/assets/images/skus/audi/audi-a4-a6-q5-control-arm-8k0407151f-mtk1003l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward RH, Φ17mm) (LH/RH Pair) for AUDI A4 (8K,B8) 11-16, A6 (4G,C7) 11-18, Q5 (8R) 11-16, PORSCHE MACAN (95B) 14- — OE 8K0407152F | MTK1003R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1003r/"
   },
   {
     "mt": "MTQ1056",
@@ -397,7 +430,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "AUDI A4 (8K, B8), A6 (4G, C7), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1056/"
   },
   {
     "mt": "MTK1004L",
@@ -436,7 +470,8 @@
         "w": 900,
         "h": 764
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1004l/"
   },
   {
     "mt": "MTK1004R",
@@ -449,7 +484,8 @@
     "img": "/assets/images/skus/audi/audi-a4-q5-porsche-control-arm-8k0407693s-mtk1004l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH, Φ75mm M14x1.5) (LH/RH Pair) for AUDI A4 (8K,B8) 10-16, Q5 (8R) 09-16, PORSCHE MACAN (95B) 14- — OE 8K0407694S | MTK1004R | Zhejiang MingTu",
     "w": 900,
-    "h": 764
+    "h": 764,
+    "part_url": "/parts/audi/mtk1004r/"
   },
   {
     "mt": "MTK1004-10 / MTK1053-10",
@@ -458,7 +494,8 @@
     "desc": "Front Axle, Lower rearward",
     "app": "AUDI A4 (8K, B8), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1004-10-mtk1053-10/"
   },
   {
     "mt": "MTK1006L",
@@ -471,7 +508,8 @@
     "img": "/assets/images/skus/audi/audi-a4-control-arm-8k0407693t-mtk1006l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH, Φ65mm M14x1.5) (LH/RH Pair) for AUDI A4 (8K,B8) 09-10 — OE 8K0407693T | MTK1006L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1006l/"
   },
   {
     "mt": "MTK1006R",
@@ -498,7 +536,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1006r/"
   },
   {
     "mt": "MTK1005L",
@@ -507,7 +546,8 @@
     "desc": "Front Axle, Lower rearward LH, Φ65mm M12x1.5",
     "app": "AUDI A4 (8K, B8) 07-09, Q5 (8R) 08-09",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1005l/"
   },
   {
     "mt": "MTK1005R",
@@ -516,7 +556,8 @@
     "desc": "Front Axle, Lower rearward RH, Φ65mm M12x1.5",
     "app": "AUDI A4 (8K, B8) 07-09, Q5 (8R) 08-09",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1005r/"
   },
   {
     "mt": "MTK1005-10 / MTK1006-10",
@@ -525,7 +566,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A4 (8K, B8), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1005-10-mtk1006-10/"
   },
   {
     "mt": "MTK1008L",
@@ -538,7 +580,8 @@
     "img": "/assets/images/skus/audi/audi-a6-control-arm-4g0407693d-mtk1008l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH) (LH/RH Pair) for AUDI A6 (4G,C7) — OE 4G0407693D | MTK1008L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1008l/"
   },
   {
     "mt": "MTK1008R",
@@ -551,7 +594,8 @@
     "img": "/assets/images/skus/audi/audi-a6-control-arm-4g0407693d-mtk1008l-r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH) (LH/RH Pair) for AUDI A6 (4G,C7) — OE 4G0407694D | MTK1008R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1008r/"
   },
   {
     "mt": "MTK1004-10A",
@@ -560,7 +604,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A6 (4G, C7)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1004-10a/"
   },
   {
     "mt": "MTP1000",
@@ -569,7 +614,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8K, B8) (8W, B9), A6 (4G, C7), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1000/"
   },
   {
     "mt": "MTP1001",
@@ -578,7 +624,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8K, B8) (8W, B9), A6 (4G, C7), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1001/"
   },
   {
     "mt": "MTL1055-01L",
@@ -587,7 +634,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A4 (8K, B8), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1055-01l/"
   },
   {
     "mt": "MTL1055-01R",
@@ -596,7 +644,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A4 (8K, B8), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1055-01r/"
   },
   {
     "mt": "MTL1055-02",
@@ -605,7 +654,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8K, B8), A8 (4H), Q5 (8R)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1055-02/"
   },
   {
     "mt": "MTL1021-01L",
@@ -614,7 +664,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A6 (4G, C7), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1021-01l/"
   },
   {
     "mt": "MTL1021-01R",
@@ -623,7 +674,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A6 (4G, C7), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1021-01r/"
   },
   {
     "mt": "MTL1040-02",
@@ -632,7 +684,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A6 (4G, C7), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1040-02/"
   },
   {
     "mt": "MTP1055",
@@ -641,7 +694,8 @@
     "desc": "Rear Axle, L/R",
     "app": "AUDI A4 (8K, B8), A6 (4G, C7), A8 (4H), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1055/"
   },
   {
     "mt": "MTZ1008L",
@@ -650,7 +704,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "AUDI A4 (8K, B8) 07-09, A6 (4G, C7)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1008l/"
   },
   {
     "mt": "MTZ1008R",
@@ -659,7 +714,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "AUDI A4 (8K, B8) 07-09, A6 (4G, C7)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1008r/"
   },
   {
     "mt": "MTZ1007",
@@ -668,7 +724,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "AUDI A4 (8K, B8) 09-16, A6 (4G, C7), A8 (4H), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1007/"
   },
   {
     "mt": "MTZ1000L",
@@ -677,7 +734,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "AUDI A4 (8K, B8), A6 (4G, C7), A8 (4H), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1000l/"
   },
   {
     "mt": "MTZ1000R",
@@ -686,7 +744,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "AUDI A4 (8K, B8), A6 (4G, C7), A8 (4H), Q5 (8R), PORSCHE MACAN (95B)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1000r/"
   },
   {
     "mt": "MTK1050L",
@@ -713,7 +772,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1050l/"
   },
   {
     "mt": "MTK1050R",
@@ -740,7 +800,8 @@
         "w": 900,
         "h": 675
       }
-    ]
+    ],
+    "part_url": "/parts/audi/mtk1050r/"
   },
   {
     "mt": "MTK1051L",
@@ -753,7 +814,8 @@
     "img": "/assets/images/skus/audi/audi-a4-control-arm-8w0407509-mtk1051l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper LH) for AUDI A4 (8W,B9) — OE 8W0407509 | MTK1051L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1051l/"
   },
   {
     "mt": "MTK1051R",
@@ -766,7 +828,8 @@
     "img": "/assets/images/skus/audi/audi-a4-control-arm-8w0407510-mtk1051r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper RH) for AUDI A4 (8W,B9) — OE 8W0407510 | MTK1051R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1051r/"
   },
   {
     "mt": "MTK1050-10 / MTK1051-10",
@@ -779,7 +842,8 @@
     "img": "/assets/images/skus/audi/audi-a4-bushing-8w0407515-mtk1050-1-10.webp",
     "alt": "Forged Bushing (Front Axle,Upper) for AUDI A4 (8W,B9) — OE 8W0407515 | MTK1050-10 / MTK1051-10 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1050-10-mtk1051-10/"
   },
   {
     "mt": "MTK1052L",
@@ -788,7 +852,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1052l/"
   },
   {
     "mt": "MTK1052R",
@@ -797,7 +862,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1052r/"
   },
   {
     "mt": "MTQ1000",
@@ -806,7 +872,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1000/"
   },
   {
     "mt": "MTK1053L",
@@ -815,7 +882,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1053l/"
   },
   {
     "mt": "MTK1053R",
@@ -824,7 +892,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1053r/"
   },
   {
     "mt": "MTL1050-01L",
@@ -833,7 +902,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A4 (8W, B9), A6 (4A, C8), Q5 (FY)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1050-01l/"
   },
   {
     "mt": "MTL1050-01R",
@@ -842,7 +912,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A4 (8W, B9), A6 (4A, C8), Q5 (FY)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1050-01r/"
   },
   {
     "mt": "MTL1050-02",
@@ -851,7 +922,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8W, B9)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1050-02/"
   },
   {
     "mt": "MTP1050",
@@ -860,7 +932,8 @@
     "desc": "Rear Axle, L/R",
     "app": "AUDI A4 (8W, B9), Q5 (FY)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1050/"
   },
   {
     "mt": "MTK1020L",
@@ -873,7 +946,8 @@
     "img": "/assets/images/skus/audi/audi-a6-a8-control-arm-4e0407505b-mtk1020l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward LH) for AUDI A6 (4F,C6), A8 (4E) — OE 4E0407505B | MTK1020L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1020l/"
   },
   {
     "mt": "MTK1020R",
@@ -886,7 +960,8 @@
     "img": "/assets/images/skus/audi/audi-a6-a8-control-arm-4e0407506b-mtk1020r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward RH) for AUDI A6 (4F,C6), A8 (4E) — OE 4E0407506B | MTK1020R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1020r/"
   },
   {
     "mt": "MTK1021L",
@@ -899,7 +974,8 @@
     "img": "/assets/images/skus/audi/audi-a6-a8-control-arm-4e0407509b-mtk1021l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper rearward LH) for AUDI A6 (4F,C6), A8 (4E) — OE 4E0407509B | MTK1021L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1021l/"
   },
   {
     "mt": "MTK1021R",
@@ -912,7 +988,8 @@
     "img": "/assets/images/skus/audi/audi-a6-a8-control-arm-4e0407510b-mtk1021r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper rearward RH) for AUDI A6 (4F,C6), A8 (4E) — OE 4E0407510B | MTK1021R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1021r/"
   },
   {
     "mt": "MTK1023",
@@ -925,7 +1002,8 @@
     "img": "/assets/images/skus/audi/audi-a6-control-arm-4f0407151-mtk1023.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward L/R) for AUDI A6 (4F,C6) — OE 4F0407151 | MTK1023 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1023/"
   },
   {
     "mt": "MTK1023-14 / MTK1030-14 / MTK1240-14",
@@ -934,7 +1012,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A6 (4F, C6), A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1023-14-mtk1030-14-mtk1240-14/"
   },
   {
     "mt": "MTK1024L",
@@ -947,7 +1026,8 @@
     "img": "/assets/images/skus/audi/audi-a6-control-arm-4f0407693-mtk1024l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH) for AUDI A6 (4F,C6) — OE 4F0407693 | MTK1024L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1024l/"
   },
   {
     "mt": "MTK1024R",
@@ -960,7 +1040,8 @@
     "img": "/assets/images/skus/audi/audi-a6-control-arm-4f0407694-mtk1024r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH) for AUDI A6 (4F,C6) — OE 4F0407694 | MTK1024R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1024r/"
   },
   {
     "mt": "MTK1024-10",
@@ -969,7 +1050,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A6 (4F, C6)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1024-10/"
   },
   {
     "mt": "MTK1030",
@@ -982,7 +1064,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4e0407151g-mtk1030.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward L/R, Φ10.2) for AUDI A8 (4E) — OE 4E0407151G | MTK1030 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1030/"
   },
   {
     "mt": "MTK1031L",
@@ -995,7 +1078,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4e0407693c-mtk1031l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH) for AUDI A8 (4E) — OE 4E0407693C | MTK1031L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1031l/"
   },
   {
     "mt": "MTK1031R",
@@ -1008,7 +1092,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4e0407694c-mtk1031r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH) for AUDI A8 (4E) — OE 4E0407694C | MTK1031R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1031r/"
   },
   {
     "mt": "MTK1031-10",
@@ -1017,7 +1102,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1031-10/"
   },
   {
     "mt": "MTP1020",
@@ -1026,7 +1112,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A6 (4F, C6), A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1020/"
   },
   {
     "mt": "MTL1020-01",
@@ -1035,7 +1122,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A4 (8E, B7), A6 (4B, C5) (4F, C6)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1020-01/"
   },
   {
     "mt": "MTL1020-02",
@@ -1044,7 +1132,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A6 (4F, C6)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1020-02/"
   },
   {
     "mt": "MTL1041-01",
@@ -1053,7 +1142,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1041-01/"
   },
   {
     "mt": "MTL1041-02",
@@ -1062,7 +1152,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A8 (4E)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1041-02/"
   },
   {
     "mt": "MTP1021",
@@ -1071,7 +1162,8 @@
     "desc": "Rear Axle, L/R",
     "app": "AUDI A6 (4F, C6)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1021/"
   },
   {
     "mt": "MTP1023",
@@ -1080,7 +1172,8 @@
     "desc": "Rear Axle, L/R",
     "app": "AUDI A6 (4F, C6)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1023/"
   },
   {
     "mt": "MTK1040L",
@@ -1093,7 +1186,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407505e-mtk1040l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward LH) for AUDI A8 (4H) — OE 4H0407505E | MTK1040L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1040l/"
   },
   {
     "mt": "MTK1040R",
@@ -1106,7 +1200,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407506e-mtk1040r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper forward RH) for AUDI A8 (4H) — OE 4H0407506E | MTK1040R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1040r/"
   },
   {
     "mt": "MTK1041L",
@@ -1119,7 +1214,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407509e-mtk1041l.webp",
     "alt": "Forged Control Arm (Front Axle,Upper rearward LH) for AUDI A8 (4H) — OE 4H0407509E | MTK1041L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1041l/"
   },
   {
     "mt": "MTK1041R",
@@ -1132,7 +1228,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407510e-mtk1041r.webp",
     "alt": "Forged Control Arm (Front Axle,Upper rearward RH) for AUDI A8 (4H) — OE 4H0407510E | MTK1041R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1041r/"
   },
   {
     "mt": "MTK1042L",
@@ -1145,7 +1242,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407151b-mtk1042l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward LH) for AUDI A8 (4H) — OE 4H0407151B | MTK1042L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1042l/"
   },
   {
     "mt": "MTK1042R",
@@ -1158,7 +1256,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407152b-mtk1042r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward RH) for AUDI A8 (4H) — OE 4H0407152B | MTK1042R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1042r/"
   },
   {
     "mt": "MTK1042-14",
@@ -1171,7 +1270,8 @@
     "img": "/assets/images/skus/audi/audi-a8-bushing-4h0407182b-mtk1042-14.webp",
     "alt": "Forged Bushing (Front Axle, Lower) for AUDI A8 (4H) — OE 4H0407182B | MTK1042-14 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1042-14/"
   },
   {
     "mt": "MTQ1040",
@@ -1180,7 +1280,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "AUDI A8 (4H)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1040/"
   },
   {
     "mt": "MTK1043L",
@@ -1193,7 +1294,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407693d-mtk1043l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH) for AUDI A8 (4H) — OE 4H0407693D | MTK1043L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1043l/"
   },
   {
     "mt": "MTK1043R",
@@ -1206,7 +1308,8 @@
     "img": "/assets/images/skus/audi/audi-a8-control-arm-4h0407694d-mtk1043r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH) for AUDI A8 (4H) — OE 4H0407694D | MTK1043R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1043r/"
   },
   {
     "mt": "MTK1043-10",
@@ -1219,7 +1322,8 @@
     "img": "/assets/images/skus/audi/audi-a8-bushing-4h0407183-mtk1043-10.webp",
     "alt": "Forged Bushing (Front Axle, Lower) for AUDI A8 (4H) — OE 4H0407183 | MTK1043-10 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1043-10/"
   },
   {
     "mt": "MTP1040 / MTP1056",
@@ -1228,7 +1332,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI A6 (4G, C7); A8 (4H), Q5 (8R) (FY); Q7 (4M), PORSCHE MACAN (95B), CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1040-mtp1056/"
   },
   {
     "mt": "MTL1040-01L",
@@ -1237,7 +1342,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI A8 (4H)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1040-01l/"
   },
   {
     "mt": "MTL1040-01R",
@@ -1246,7 +1352,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI A8 (4H)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1040-01r/"
   },
   {
     "mt": "MTK1065L",
@@ -1255,7 +1362,8 @@
     "desc": "Front Axle, Upper forward LH",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1065l/"
   },
   {
     "mt": "MTK1065R",
@@ -1264,7 +1372,8 @@
     "desc": "Front Axle, Upper forward RH",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1065r/"
   },
   {
     "mt": "MTK1066L",
@@ -1273,7 +1382,8 @@
     "desc": "Front Axle, Upper rearward LH",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1066l/"
   },
   {
     "mt": "MTK1066R",
@@ -1282,7 +1392,8 @@
     "desc": "Front Axle, Upper rearward RH",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1066r/"
   },
   {
     "mt": "MTK1065-10 / MTK1066-10",
@@ -1291,7 +1402,8 @@
     "desc": "Front Axle, Upper",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1065-10-mtk1066-10/"
   },
   {
     "mt": "MTK1067L",
@@ -1304,7 +1416,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-control-arm-4m0407151h-mtk1067l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward LH) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407151H | MTK1067L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1067l/"
   },
   {
     "mt": "MTK1067R",
@@ -1317,7 +1430,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-control-arm-4m0407152h-mtk1067r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower forward RH) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407152H | MTK1067R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1067r/"
   },
   {
     "mt": "MTK1067-12",
@@ -1330,7 +1444,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407181-mtk1067-12.webp",
     "alt": "Forged Bushing (Front Axle, Lower forward,Inner) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407181 | MTK1067-12 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1067-12/"
   },
   {
     "mt": "MTK1067-14",
@@ -1343,7 +1458,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407182-mtk1067-14.webp",
     "alt": "Forged Bushing (Front Axle, Lower forward,Rear) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407182 | MTK1067-14 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1067-14/"
   },
   {
     "mt": "MTQ1060",
@@ -1352,7 +1468,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "AUDI Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1060/"
   },
   {
     "mt": "MTK1068L",
@@ -1365,7 +1482,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-control-arm-4m0407693e-mtk1068l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward LH) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407693E | MTK1068L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1068l/"
   },
   {
     "mt": "MTK1068R",
@@ -1378,7 +1496,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-control-arm-4m0407694e-mtk1068r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower rearward RH) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407694E | MTK1068R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1068r/"
   },
   {
     "mt": "MTK1068-10",
@@ -1391,7 +1510,8 @@
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407183a-mtk1068-10.webp",
     "alt": "Forged Bushing (Front Axle, Lower rearward) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407183A | MTK1068-10 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1068-10/"
   },
   {
     "mt": "MTK1055L",
@@ -1400,7 +1520,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "AUDI Q5 (FY)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1055l/"
   },
   {
     "mt": "MTK1055R",
@@ -1409,7 +1530,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "AUDI Q5 (FY)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1055r/"
   },
   {
     "mt": "MTK1055-14",
@@ -1422,7 +1544,8 @@
     "img": "/assets/images/skus/audi/audi-q5-bushing-4m0407182-mtk1055-14.webp",
     "alt": "Forged Bushing (Front Axle, Lower forward,Rear) for AUDI Q5 (FY) — OE 4M0407182 | MTK1055-14 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1055-14/"
   },
   {
     "mt": "MTK1056L",
@@ -1435,7 +1558,8 @@
     "img": "/assets/images/skus/audi/audi-q5-control-arm-80a407695d-mtk1056l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower LH) for AUDI Q5 (FY) — OE 80A407695D | MTK1056L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1056l/"
   },
   {
     "mt": "MTK1056R",
@@ -1448,7 +1572,8 @@
     "img": "/assets/images/skus/audi/audi-q5-control-arm-80a407696d-mtk1056r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower RH) for AUDI Q5 (FY) — OE 80A407696D | MTK1056R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1056r/"
   },
   {
     "mt": "MTK1056-10",
@@ -1461,7 +1586,8 @@
     "img": "/assets/images/skus/audi/audi-q5-bushing-80a407183-mtk1056-10.webp",
     "alt": "Forged Bushing (Front Axle, Lower) for AUDI Q5 (FY) — OE 80A407183 | MTK1056-10 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1056-10/"
   },
   {
     "mt": "MTL1061-01L",
@@ -1470,7 +1596,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI Q7 (4M)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1061-01l/"
   },
   {
     "mt": "MTL1061-01R",
@@ -1479,7 +1606,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI Q7 (4M)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1061-01r/"
   },
   {
     "mt": "MTL1061-02",
@@ -1488,7 +1616,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1061-02/"
   },
   {
     "mt": "MTP1062",
@@ -1497,7 +1626,8 @@
     "desc": "Rear Axle, L/R",
     "app": "AUDI Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1062/"
   },
   {
     "mt": "MTZ1055",
@@ -1506,7 +1636,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "AUDI Q5 (FY); Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1055/"
   },
   {
     "mt": "MTK1062",
@@ -1519,7 +1650,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-vw-control-arm-7l0407021-mtk1062.webp",
     "alt": "Forged Control Arm (Front Axle,Upper L/R) for AUDI Q7（4L）06-10, VW TOUAREG (7L), PORSCHE CAYENNE — OE 7L0407021 | MTK1062 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1062/"
   },
   {
     "mt": "MTK1062-10 / MTK1064-10 / MTK1802-10",
@@ -1528,7 +1660,8 @@
     "desc": "Front Axle, Upper",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955), PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1062-10-mtk1064-10-mtk1802-10/"
   },
   {
     "mt": "MTK1061L",
@@ -1541,7 +1674,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-vw-control-arm-7l0407151e-mtk1061l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower LH) for AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955) — OE 7L0407151E | MTK1061L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1061l/"
   },
   {
     "mt": "MTK1061R",
@@ -1554,7 +1688,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-vw-control-arm-7l0407152e-mtk1061r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower RH) for AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955) — OE 7L0407152E | MTK1061R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1061r/"
   },
   {
     "mt": "MTK1063",
@@ -1567,7 +1702,8 @@
     "img": "/assets/images/skus/audi/vw-touareg-porsche-cayenne-control-arm-7p0407021-mtk1063.webp",
     "alt": "Forged Control Arm (Front Axle,Upper L/R) for VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7P0407021 | MTK1063 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1063/"
   },
   {
     "mt": "MTK1063-10",
@@ -1580,7 +1716,8 @@
     "img": "/assets/images/skus/audi/vw-touareg-porsche-cayenne-bushing-7p0407077-mtk1063-10.webp",
     "alt": "Forged Bushing (Front Axle,Upper) for VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7P0407077 | MTK1063-10 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1063-10/"
   },
   {
     "mt": "MTK1064",
@@ -1593,7 +1730,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-control-arm-7l8407021-mtk1064.webp",
     "alt": "Forged Control Arm (Front Axle,Upper L/R) for AUDI Q7（4L）10-15 — OE 7L8407021 | MTK1064 | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1064/"
   },
   {
     "mt": "MTK1060L",
@@ -1606,7 +1744,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-vw-control-arm-7l8407151k-mtk1060l.webp",
     "alt": "Forged Control Arm (Front Axle, Lower LH) for AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7L8407151K | MTK1060L | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1060l/"
   },
   {
     "mt": "MTK1060R",
@@ -1619,7 +1758,8 @@
     "img": "/assets/images/skus/audi/audi-q7-4l-vw-control-arm-7l8407152k-mtk1060r.webp",
     "alt": "Forged Control Arm (Front Axle, Lower RH) for AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7L8407152K | MTK1060R | Zhejiang MingTu",
     "w": 900,
-    "h": 675
+    "h": 675,
+    "part_url": "/parts/audi/mtk1060r/"
   },
   {
     "mt": "MTK1060-12 / MTK1061-12",
@@ -1628,7 +1768,8 @@
     "desc": "Front Axle, Lower Inner 1",
     "app": "AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1060-12-mtk1061-12/"
   },
   {
     "mt": "MTK1060-13 / MTK1061-13",
@@ -1637,7 +1778,8 @@
     "desc": "Front Axle, Lower Inner 2",
     "app": "AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1060-13-mtk1061-13/"
   },
   {
     "mt": "MTK1060-14 / MTK1061-14",
@@ -1646,7 +1788,8 @@
     "desc": "Front Axle, Lower Rear",
     "app": "AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1060-14-mtk1061-14/"
   },
   {
     "mt": "MTP1060",
@@ -1655,7 +1798,8 @@
     "desc": "Front Axle, L/R",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1060/"
   },
   {
     "mt": "MTL1060L",
@@ -1664,7 +1808,8 @@
     "desc": "Front Axle, LH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L) (7P)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1060l/"
   },
   {
     "mt": "MTL1060R",
@@ -1673,7 +1818,8 @@
     "desc": "Front Axle, RH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L) (7P)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1060r/"
   },
   {
     "mt": "MTP1061L",
@@ -1682,7 +1828,8 @@
     "desc": "Rear Axle, LH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1061l/"
   },
   {
     "mt": "MTP1061R",
@@ -1691,7 +1838,8 @@
     "desc": "Rear Axle, RH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1061r/"
   },
   {
     "mt": "MTZ1066L",
@@ -1700,7 +1848,8 @@
     "desc": "Rear Axle, Upper rearward LH",
     "app": "AUDI Q7（4L, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1066l/"
   },
   {
     "mt": "MTZ1066R",
@@ -1709,7 +1858,8 @@
     "desc": "Rear Axle, Upper rearward RH",
     "app": "AUDI Q7（4L, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1066r/"
   },
   {
     "mt": "MTZ1065",
@@ -1718,7 +1868,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "AUDI Q7（4L, VW TOUAREG (7L) (7P), PORSCHE CAYENNE (955) (958)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1065/"
   },
   {
     "mt": "MTZ1067",
@@ -1727,7 +1878,8 @@
     "desc": "Rear Axle, Lower rearward L/R",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1067/"
   },
   {
     "mt": "MTK1069L",
@@ -1736,7 +1888,8 @@
     "desc": "Rear Axle, Lower forward LH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1069l/"
   },
   {
     "mt": "MTK1069R",
@@ -1745,7 +1898,8 @@
     "desc": "Rear Axle, Lower forward RH",
     "app": "AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1069r/"
   },
   {
     "mt": "MTK1802",
@@ -1754,7 +1908,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "PORSCHE PANAMERA(970) 09-14",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1802/"
   },
   {
     "mt": "MTK1800L",
@@ -1763,7 +1918,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "PORSCHE PANAMERA(970) 09-14",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1800l/"
   },
   {
     "mt": "MTK1800R",
@@ -1772,7 +1928,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "PORSCHE PANAMERA(970) 09-14",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1800r/"
   },
   {
     "mt": "MTK1800-12",
@@ -1781,7 +1938,8 @@
     "desc": "Front Axle, Lower",
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1800-12/"
   },
   {
     "mt": "MTK1800-13 / MTK1801-13",
@@ -1790,7 +1948,8 @@
     "desc": "Front Axle, Lower",
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1800-13-mtk1801-13/"
   },
   {
     "mt": "MTK1800-14",
@@ -1799,7 +1958,8 @@
     "desc": "Front Axle, Lower",
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1800-14/"
   },
   {
     "mt": "MTK1803",
@@ -1808,7 +1968,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "PORSCHE PANAMERA(970) 14-16",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1803/"
   },
   {
     "mt": "MTK1803-10",
@@ -1817,7 +1978,8 @@
     "desc": "Front Axle, Upper",
     "app": "PORSCHE PANAMERA(970) 14-16",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1803-10/"
   },
   {
     "mt": "MTK1801L",
@@ -1826,7 +1988,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "PORSCHE PANAMERA(970) 14-16",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1801l/"
   },
   {
     "mt": "MTK1801R",
@@ -1835,7 +1998,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "PORSCHE PANAMERA(970) 14-16",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1801r/"
   },
   {
     "mt": "MTK1801-12",
@@ -1844,7 +2008,8 @@
     "desc": "Front Axle, Lower",
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1801-12/"
   },
   {
     "mt": "MTK1801-14",
@@ -1853,7 +2018,8 @@
     "desc": "Front Axle, Lower",
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1801-14/"
   },
   {
     "mt": "MTK1811",
@@ -1862,7 +2028,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "PORSCHE PANAMERA(971)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1811/"
   },
   {
     "mt": "MTK1811-10",
@@ -1871,7 +2038,8 @@
     "desc": "Front Axle, Upper",
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1811-10/"
   },
   {
     "mt": "MTK1810L",
@@ -1880,7 +2048,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "PORSCHE PANAMERA(971)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810l/"
   },
   {
     "mt": "MTK1810R",
@@ -1889,7 +2058,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "PORSCHE PANAMERA(971)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810r/"
   },
   {
     "mt": "MTK1810-12",
@@ -1898,7 +2068,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810-12/"
   },
   {
     "mt": "MTK1810-13",
@@ -1907,7 +2078,8 @@
     "desc": "Front Axle, Lower",
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810-13/"
   },
   {
     "mt": "MTK1810-14L",
@@ -1916,7 +2088,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810-14l/"
   },
   {
     "mt": "MTK1810-14R",
@@ -1925,7 +2098,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1810-14r/"
   },
   {
     "mt": "MTK1815",
@@ -1934,7 +2108,8 @@
     "desc": "Front Axle， Rear Axle, L/R",
     "app": "PORSCHE, 911 (996) 1997-2005, BOXSTER (986) 1996-2004",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1815/"
   },
   {
     "mt": "MTK1214AL",
@@ -1943,7 +2118,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW CADDY III, GOLF V, JETTA III, TOURAN (1T)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1214al/"
   },
   {
     "mt": "MTK1214AR",
@@ -1952,7 +2128,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW CADDY III, GOLF V, JETTA III, TOURAN (1T)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1214ar/"
   },
   {
     "mt": "MTK1227L",
@@ -1961,7 +2138,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW CADDY III, GOLF V, JETTA III",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1227l/"
   },
   {
     "mt": "MTK1227R",
@@ -1970,7 +2148,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW CADDY III, GOLF V, JETTA III",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1227r/"
   },
   {
     "mt": "MTK1228L",
@@ -1979,7 +2158,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW GOLF VI",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1228l/"
   },
   {
     "mt": "MTK1228R",
@@ -1988,7 +2168,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW GOLF VI",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1228r/"
   },
   {
     "mt": "MTK1210-12 / MTK1227-12 / MTK1213-12",
@@ -1997,7 +2178,8 @@
     "desc": "Front Axle, Lower",
     "app": "VW CADDY III, GOLF V, JETTA III, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1210-12-mtk1227-12-mtk1213-12/"
   },
   {
     "mt": "MTK1214-14L",
@@ -2006,7 +2188,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW CADDY III, GOLF V, VI, JETTA III",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1214-14l/"
   },
   {
     "mt": "MTK1214-14R",
@@ -2015,7 +2198,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW CADDY III, GOLF V, VI, JETTA III",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1214-14r/"
   },
   {
     "mt": "MTQ1213L",
@@ -2024,7 +2208,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW CADDY III, IV, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1213l/"
   },
   {
     "mt": "MTQ1213R",
@@ -2033,7 +2218,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW CADDY III, IV, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1213r/"
   },
   {
     "mt": "MTP1210",
@@ -2042,7 +2228,8 @@
     "desc": "Front Axle, L/R",
     "app": "VW CADDY III, IV, PASSAT B6, B7, B8, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N) (AD1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1210/"
   },
   {
     "mt": "MTL1210-01L",
@@ -2051,7 +2238,8 @@
     "desc": "Front Axle, LH",
     "app": "VW CADDY III, IV, PASSAT B6, B7, B8, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N) (AD1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1210-01l/"
   },
   {
     "mt": "MTL1210-01R",
@@ -2060,7 +2248,8 @@
     "desc": "Front Axle, RH",
     "app": "VW CADDY III, IV, PASSAT B6, B7, B8, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N) (AD1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1210-01r/"
   },
   {
     "mt": "MTL1210-02",
@@ -2069,7 +2258,8 @@
     "desc": "Front Axle, L/R",
     "app": "VW CADDY III, IV, PASSAT B6, B7, GOLF V, VI, VII, JETTA III, IV, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1210-02/"
   },
   {
     "mt": "MTP1218",
@@ -2078,7 +2268,8 @@
     "desc": "Rear Axle, L/R",
     "app": "VW PASSAT B6, B7, GOLF V, VI, JETTA III, IV, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1218/"
   },
   {
     "mt": "MTZ1219L",
@@ -2087,7 +2278,8 @@
     "desc": "Rear Axle, forward LH",
     "app": "VW GOLF V, VI, JETTA III, IV",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1219l/"
   },
   {
     "mt": "MTZ1219R",
@@ -2096,7 +2288,8 @@
     "desc": "Rear Axle, forward RH",
     "app": "VW GOLF V, VI, JETTA III, IV",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1219r/"
   },
   {
     "mt": "MTK1218",
@@ -2105,7 +2298,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "VW PASSAT B6, B7, GOLF V, VI, JETTA III, IV, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1218/"
   },
   {
     "mt": "MTK1210",
@@ -2114,7 +2308,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VW PASSAT B6, B7, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1210/"
   },
   {
     "mt": "MTK1210-14",
@@ -2123,7 +2318,8 @@
     "desc": "Front Axle, Lower",
     "app": "VW PASSAT B6, B7, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1210-14/"
   },
   {
     "mt": "MTQ1210L",
@@ -2132,7 +2328,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW TIGUAN (AD1), GOLF VII & ALU WHEEL BEARING HOUSING",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1210l/"
   },
   {
     "mt": "MTQ1210R",
@@ -2141,7 +2338,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW TIGUAN (AD1), GOLF VII & ALU WHEEL BEARING HOUSING",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1210r/"
   },
   {
     "mt": "MTK1222",
@@ -2150,7 +2348,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VW BORA (1J), GOLF IV (1J1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1222/"
   },
   {
     "mt": "MTQ1222L",
@@ -2159,7 +2358,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW BORA (1J), GOLF IV (1J1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1222l/"
   },
   {
     "mt": "MTQ1222R",
@@ -2168,7 +2368,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW BORA (1J), GOLF IV (1J1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtq1222r/"
   },
   {
     "mt": "MTP1230L",
@@ -2177,7 +2378,8 @@
     "desc": "Front Axle, LH",
     "app": "VW BORA (1J), GOLF IV, BEETLE (9C1,1C1) & RSI 4X4",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1230l/"
   },
   {
     "mt": "MTP1230R",
@@ -2186,7 +2388,8 @@
     "desc": "Front Axle, RH",
     "app": "VW BORA (1J), GOLF IV, BEETLE (9C1,1C1) & RSI 4X4",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1230r/"
   },
   {
     "mt": "MTL1230L",
@@ -2195,7 +2398,8 @@
     "desc": "Front Axle, LH",
     "app": "VW GOLF IV, BEETLE (9C1,1C1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1230l/"
   },
   {
     "mt": "MTL1230R",
@@ -2204,7 +2408,8 @@
     "desc": "Front Axle, RH",
     "app": "VW GOLF IV, BEETLE (9C1,1C1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtl1230r/"
   },
   {
     "mt": "MTP1232",
@@ -2213,7 +2418,8 @@
     "desc": "Rear Axle, L/R",
     "app": "VW BORA (1J), GOLF IV, BEETLE (9C1,1C1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtp1232/"
   },
   {
     "mt": "MTK1220",
@@ -2222,7 +2428,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VW CADDY II (9K9), GOLF II; JETTA II",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1220/"
   },
   {
     "mt": "MTK1224",
@@ -2231,7 +2438,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VW GOLF III, JETTA (MK3)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1224/"
   },
   {
     "mt": "MTK1221L",
@@ -2240,7 +2448,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW GOLF VII",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1221l/"
   },
   {
     "mt": "MTK1221R",
@@ -2249,7 +2458,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW GOLF VII",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1221r/"
   },
   {
     "mt": "MTK1213L",
@@ -2258,7 +2468,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW PASSAT B7, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1213l/"
   },
   {
     "mt": "MTK1213R",
@@ -2267,7 +2478,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW PASSAT B7, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1213r/"
   },
   {
     "mt": "MTK1225",
@@ -2276,7 +2488,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "VW FOX (5Z), POLO (9N) 01-08",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1225/"
   },
   {
     "mt": "MTK1226L",
@@ -2285,7 +2498,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW POLO (6R_, 6C_) 09-, POLO SEDAN (61_) 10-11",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1226l/"
   },
   {
     "mt": "MTK1226R",
@@ -2294,7 +2508,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW POLO (6R_, 6C_) 09-, POLO SEDAN (61_) 10-11",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1226r/"
   },
   {
     "mt": "MTK1255L",
@@ -2303,7 +2518,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW POLO SEDAN (61_) 11-, VENTO (60_) 2010-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1255l/"
   },
   {
     "mt": "MTK1255R",
@@ -2312,7 +2528,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW POLO SEDAN (61_) 11-, VENTO (60_) 2010-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1255r/"
   },
   {
     "mt": "MTK1230L",
@@ -2321,7 +2538,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW JETTA IV",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1230l/"
   },
   {
     "mt": "MTK1230R",
@@ -2330,7 +2548,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW JETTA IV",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1230r/"
   },
   {
     "mt": "MTK1235L",
@@ -2339,7 +2558,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW BEETLE (5C)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1235l/"
   },
   {
     "mt": "MTK1235R",
@@ -2348,7 +2568,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW BEETLE (5C)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1235r/"
   },
   {
     "mt": "MTK1217L",
@@ -2357,7 +2578,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW ARTEON (3H7);, TIGUAN (AD1); TOURAN (5T1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1217l/"
   },
   {
     "mt": "MTK1217R",
@@ -2366,7 +2588,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW ARTEON (3H7);, TIGUAN (AD1); TOURAN (5T1)",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1217r/"
   },
   {
     "mt": "MTK1260L",
@@ -2375,7 +2598,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VOLKSWAGEN, ID.4 (E21) 20-, ID.5 (E39) 21-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1260l/"
   },
   {
     "mt": "MTK1260R",
@@ -2384,7 +2608,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VOLKSWAGEN, ID.4 (E21) 20-, ID.5 (E39) 21-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1260r/"
   },
   {
     "mt": "MTK1250L",
@@ -2393,7 +2618,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW MULTIVAN(7E)（SG, SH）11-15, TRANSPORTER(7E) (SG, SH) 11-15 & 2.6-3.0T",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1250l/"
   },
   {
     "mt": "MTK1250R",
@@ -2402,7 +2628,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW MULTIVAN(7E)（SG, SH）11-15, TRANSPORTER(7E) (SG, SH) 11-15 & 2.6-3.0T",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1250r/"
   },
   {
     "mt": "MTK1270L",
@@ -2411,7 +2638,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "VW ATLAS 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1270l/"
   },
   {
     "mt": "MTK1270R",
@@ -2420,7 +2648,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "VW ATLAS 16-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtk1270r/"
   },
   {
     "mt": "MTZ1260",
@@ -2429,7 +2658,8 @@
     "desc": "Rear Axle, Upper rearward L/R",
     "app": "VOLKSWAGEN, ID.3 (E11) 19-, ID.4 (E21) 20-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1260/"
   },
   {
     "mt": "MTZ1261",
@@ -2438,6 +2668,7 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "VOLKSWAGEN, ID.3 (E11) 19-, ID.4 (E21) 20-",
     "brand": "Audi, VW & Porsche",
-    "slug": "audi-suspension-parts"
+    "slug": "audi-suspension-parts",
+    "part_url": "/parts/audi/mtz1261/"
   }
 ]

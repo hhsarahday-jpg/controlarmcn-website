@@ -6,7 +6,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN X-TRAIL SUV (T30)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5302l/"
   },
   {
     "mt": "MTK5302R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN X-TRAIL SUV (T30)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5302r/"
   },
   {
     "mt": "MTK5305L",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN X-TRAIL (T32) 13-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5305l/"
   },
   {
     "mt": "MTK5305R",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN X-TRAIL (T32) 13-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5305r/"
   },
   {
     "mt": "MTZ5305L",
@@ -42,7 +46,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "NISSAN, QASHQAI 07-, X-TRAIL 07-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5305l/"
   },
   {
     "mt": "MTZ5305R",
@@ -51,7 +56,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "NISSAN, QASHQAI 07-, X-TRAIL 07-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5305r/"
   },
   {
     "mt": "MTK5710L",
@@ -60,7 +66,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN X-TRAIL (T33) 21-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5710l/"
   },
   {
     "mt": "MTK5710R",
@@ -69,7 +76,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN X-TRAIL (T33) 21-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5710r/"
   },
   {
     "mt": "MTK5303L",
@@ -78,7 +86,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN TEANA (J31) 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5303l/"
   },
   {
     "mt": "MTK5303R",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN TEANA (J31) 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5303r/"
   },
   {
     "mt": "MTK5300L",
@@ -96,7 +106,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN TEANA (J32)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5300l/"
   },
   {
     "mt": "MTK5300R",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN TEANA (J32)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5300r/"
   },
   {
     "mt": "MTK5310L",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN Altima 93-97",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5310l/"
   },
   {
     "mt": "MTK5310R",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN Altima 93-97",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5310r/"
   },
   {
     "mt": "MTK5336L",
@@ -132,7 +146,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN MAXIMA 00-03, INFINITI I30, I35",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5336l/"
   },
   {
     "mt": "MTK5336R",
@@ -141,7 +156,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN MAXIMA 00-03, INFINITI I30, I35",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5336r/"
   },
   {
     "mt": "MTK5312L",
@@ -150,7 +166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN ALTIMA(L31) 01-06, MAXIMA(A34) 04-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5312l/"
   },
   {
     "mt": "MTK5312R",
@@ -159,7 +176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN ALTIMA(L31) 01-06, MAXIMA(A34) 04-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5312r/"
   },
   {
     "mt": "MTZ5312L",
@@ -168,7 +186,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "NISSAN ALTIMA(L31) 01-06, MAXIMA(A34) 04-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5312l/"
   },
   {
     "mt": "MTZ5312R",
@@ -177,7 +196,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "NISSAN ALTIMA(L31) 01-06, MAXIMA(A34) 04-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5312r/"
   },
   {
     "mt": "MTK5309L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN ALTIMA(L32) 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5309l/"
   },
   {
     "mt": "MTK5309R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN ALTIMA(L32) 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5309r/"
   },
   {
     "mt": "MTK5306L",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, ALTIMA 2013-2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5306l/"
   },
   {
     "mt": "MTK5306R",
@@ -213,7 +236,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, ALTIMA 2013-2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5306r/"
   },
   {
     "mt": "MTK5301L",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, TEANA(J33) 13-, ALTIMA 2015-2018, MAXIMA(A36) 16-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5301l/"
   },
   {
     "mt": "MTK5301R",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, TEANA(J33) 13-, ALTIMA 2015-2018, MAXIMA(A36) 16-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5301r/"
   },
   {
     "mt": "MTK5308L",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, ALTIMA(L34) 19-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5308l/"
   },
   {
     "mt": "MTK5308R",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, ALTIMA(L34) 19-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5308r/"
   },
   {
     "mt": "MTK5337L",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, MAXIMA(A35) 09-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5337l/"
   },
   {
     "mt": "MTK5337R",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, MAXIMA(A35) 09-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5337r/"
   },
   {
     "mt": "MTK5357L",
@@ -276,7 +306,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN MURANO 03-07",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5357l/"
   },
   {
     "mt": "MTK5357R",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN MURANO 03-07",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5357r/"
   },
   {
     "mt": "MTK5358L",
@@ -294,7 +326,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN MURANO(Z51) 07-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5358l/"
   },
   {
     "mt": "MTK5358R",
@@ -303,7 +336,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN MURANO(Z51) 07-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5358r/"
   },
   {
     "mt": "MTZ5355L",
@@ -312,7 +346,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "NISSAN MURANO(Z51) 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5355l/"
   },
   {
     "mt": "MTZ5355R",
@@ -321,7 +356,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "NISSAN MURANO(Z51) 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5355r/"
   },
   {
     "mt": "MTK5359L",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN MURANO(Z52) 14-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5359l/"
   },
   {
     "mt": "MTK5359R",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN MURANO(Z52) 14-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5359r/"
   },
   {
     "mt": "MTK5317L",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN CUBE (Z12) 09-14, NV200 (ELAVIA BUS M20) 11-, TIIDA (C11) 04-12, VERSA 04-12",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5317l/"
   },
   {
     "mt": "MTK5317R",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN CUBE (Z12) 09-14, NV200 (ELAVIA BUS M20) 11-, TIIDA (C11) 04-12, VERSA 04-12",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5317r/"
   },
   {
     "mt": "MTK5333L",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN KICKS(P15) 17-21, VERSA(N18) 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5333l/"
   },
   {
     "mt": "MTK5333R",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN KICKS(P15) 17-21, VERSA(N18) 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5333r/"
   },
   {
     "mt": "MTK5318L",
@@ -384,7 +426,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN TIIDA (C12)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5318l/"
   },
   {
     "mt": "MTK5318R",
@@ -393,7 +436,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN TIIDA (C12)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5318r/"
   },
   {
     "mt": "MTK5332L",
@@ -402,7 +446,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN MARCH (K13) 11-18, MICRA (K13) 10-, VERSA NOTE (E12) 13-18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5332l/"
   },
   {
     "mt": "MTK5332R",
@@ -411,7 +456,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN MARCH (K13) 11-18, MICRA (K13) 10-, VERSA NOTE (E12) 13-18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5332r/"
   },
   {
     "mt": "MTK5314L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN ALMERA (II N16) 00-06, SENTRA (B15) 00-06, SCALA 10-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5314l/"
   },
   {
     "mt": "MTK5314R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN ALMERA (II N16) 00-06, SENTRA (B15) 00-06, SCALA 10-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5314r/"
   },
   {
     "mt": "MTK5350L",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN JUKE (F15), LEAF（ZE0） 10-17, SENTRA (B18) 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5350l/"
   },
   {
     "mt": "MTK5350R",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN JUKE (F15), LEAF（ZE0） 10-17, SENTRA (B18) 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5350r/"
   },
   {
     "mt": "MTK5730L",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN SYLPHY 19-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5730l/"
   },
   {
     "mt": "MTK5730R",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN SYLPHY 19-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5730r/"
   },
   {
     "mt": "MTK5702L",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN 350Z(Z33) 03-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5702l/"
   },
   {
     "mt": "MTK5702R",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN 350Z(Z33) 03-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5702r/"
   },
   {
     "mt": "MTK5700L",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN 350Z(Z33) 03-09, INFINITI G(G35.V35) 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5700l/"
   },
   {
     "mt": "MTK5700R",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN 350Z(Z33) 03-09, INFINITI G(G35.V35) 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5700r/"
   },
   {
     "mt": "MTK5701L",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN 350Z(Z33) 03-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5701l/"
   },
   {
     "mt": "MTK5701R",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN 350Z(Z33) 03-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5701r/"
   },
   {
     "mt": "MTK5362L",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN 350Z(Z33) 05-09, INFINITI G35(V35) 05-07",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5362l/"
   },
   {
     "mt": "MTK5362R",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN 350Z(Z33) 05-09, INFINITI G35(V35) 05-07",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5362r/"
   },
   {
     "mt": "MTK5360L",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI G35(V35) 03-08, M(Y50.M34.35.V35) 05-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5360l/"
   },
   {
     "mt": "MTK5360R",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI G35(V35) 03-08, M(Y50.M34.35.V35) 05-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5360r/"
   },
   {
     "mt": "MTK5725L",
@@ -564,7 +626,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI QX50 2019-2022, INFINITI QX55 2022",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5725l/"
   },
   {
     "mt": "MTK5725R",
@@ -573,7 +636,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI QX50 2019-2022, INFINITI QX55 2022",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5725r/"
   },
   {
     "mt": "MTK5715L",
@@ -582,7 +646,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "INFINITI G25 11-12, INFINITI G35 2008, INFINITI G37 09-13, INFINITI Q40 2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5715l/"
   },
   {
     "mt": "MTK5715R",
@@ -591,7 +656,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "INFINITI G25 11-12, INFINITI G35 2008, INFINITI G37 09-13, INFINITI Q40 2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5715r/"
   },
   {
     "mt": "MTK5363L",
@@ -600,7 +666,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI G35 07-08, INFINITI G37 08-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5363l/"
   },
   {
     "mt": "MTK5363R",
@@ -609,7 +676,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI G35 07-08, INFINITI G37 08-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5363r/"
   },
   {
     "mt": "MTK5716L",
@@ -618,7 +686,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI G25 11-12, INFINITI G35 2008, INFINITI G37 09-13, INFINITI Q40 2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5716l/"
   },
   {
     "mt": "MTK5716R",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI G25 11-12, INFINITI G35 2008, INFINITI G37 09-13, INFINITI Q40 2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5716r/"
   },
   {
     "mt": "MTK5720L",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "INFINITI M35(Y50) 07-10, INFINITI M45(Y50) 07-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5720l/"
   },
   {
     "mt": "MTK5720R",
@@ -645,7 +716,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "INFINITI M35(Y50) 07-10, INFINITI M45(Y50) 07-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5720r/"
   },
   {
     "mt": "MTK5721L",
@@ -654,7 +726,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI M35(Y50) 07-10, INFINITI M45(Y50) 07-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5721l/"
   },
   {
     "mt": "MTK5721R",
@@ -663,7 +736,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI M35(Y50) 07-10, INFINITI M45(Y50) 07-10",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5721r/"
   },
   {
     "mt": "MTK5369L",
@@ -672,7 +746,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI Q50 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5369l/"
   },
   {
     "mt": "MTK5369R",
@@ -681,7 +756,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI Q50 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5369r/"
   },
   {
     "mt": "MTK5328L",
@@ -690,7 +766,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "INFINITI Q70(S51) 14-17, INFINITI M35(Y51) 11-, INFINITI M37 11-13, INFINITI M56 11-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5328l/"
   },
   {
     "mt": "MTK5328R",
@@ -699,7 +776,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "INFINITI Q70(S51) 14-17, INFINITI M35(Y51) 11-, INFINITI M37 11-13, INFINITI M56 11-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5328r/"
   },
   {
     "mt": "MTK5365L",
@@ -708,7 +786,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI Q70(S51) 14-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5365l/"
   },
   {
     "mt": "MTK5365R",
@@ -717,7 +796,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI Q70(S51) 14-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5365r/"
   },
   {
     "mt": "MTK5366L",
@@ -726,7 +806,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "INFINITI FX35 (S51) 08-13, QX70 (S51) 13-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5366l/"
   },
   {
     "mt": "MTK5366R",
@@ -735,7 +816,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "INFINITI FX35 (S51) 08-13, QX70 (S51) 13-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5366r/"
   },
   {
     "mt": "MTK5329L",
@@ -744,7 +826,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "INFINITI FX35 (S51) 08-13, QX70 (S51) 13-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5329l/"
   },
   {
     "mt": "MTK5329R",
@@ -753,7 +836,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "INFINITI FX35 (S51) 08-13, QX70 (S51) 13-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5329r/"
   },
   {
     "mt": "MTK5361L",
@@ -762,7 +846,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN 370Z(Z34) 09-12, INFINITI G37 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5361l/"
   },
   {
     "mt": "MTK5361R",
@@ -771,7 +856,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN 370Z(Z34) 09-12, INFINITI G37 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5361r/"
   },
   {
     "mt": "MTK5368L",
@@ -780,7 +866,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN 370Z 09-18, INFINITI G37 EX35 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5368l/"
   },
   {
     "mt": "MTK5368R",
@@ -789,7 +876,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN 370Z 09-18, INFINITI G37 EX35 Q60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5368r/"
   },
   {
     "mt": "MTK5367L",
@@ -798,7 +886,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN PATHFINDER 13-19, INFINITI JX35 QX60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5367l/"
   },
   {
     "mt": "MTK5367R",
@@ -807,7 +896,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN PATHFINDER 13-19, INFINITI JX35 QX60",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5367r/"
   },
   {
     "mt": "MTK5382L",
@@ -816,7 +906,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN PATHFINDER 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5382l/"
   },
   {
     "mt": "MTK5382R",
@@ -825,7 +916,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN PATHFINDER 20-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5382r/"
   },
   {
     "mt": "MTK5356L",
@@ -834,7 +926,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN Quest (RE52) 11-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5356l/"
   },
   {
     "mt": "MTK5356R",
@@ -843,7 +936,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN Quest (RE52) 11-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5356r/"
   },
   {
     "mt": "MTK5304L",
@@ -852,7 +946,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, QASHQAI (J10) 07-14, X-TRAIL (T31) 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5304l/"
   },
   {
     "mt": "MTK5304R",
@@ -861,7 +956,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, QASHQAI (J10) 07-14, X-TRAIL (T31) 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5304r/"
   },
   {
     "mt": "MTK5705L",
@@ -870,7 +966,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, QASHQAI (J12) 23-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5705l/"
   },
   {
     "mt": "MTK5705R",
@@ -879,7 +976,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, QASHQAI (J12) 23-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5705r/"
   },
   {
     "mt": "MTK5706L",
@@ -888,7 +986,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN, QASHQAI (J12) 21-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5706l/"
   },
   {
     "mt": "MTK5706R",
@@ -897,7 +996,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN, QASHQAI (J12) 21-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5706r/"
   },
   {
     "mt": "MTK5375L",
@@ -906,7 +1006,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN FRONTIER 98-04 & RWD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5375l/"
   },
   {
     "mt": "MTK5375R",
@@ -915,7 +1016,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN FRONTIER 98-04 & RWD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5375r/"
   },
   {
     "mt": "MTK5377L",
@@ -924,7 +1026,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN PICKUP (D22) 1998-2005 & 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5377l/"
   },
   {
     "mt": "MTK5377R",
@@ -933,7 +1036,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN PICKUP (D22) 1998-2005 & 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5377r/"
   },
   {
     "mt": "MIK5390L",
@@ -942,7 +1046,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN FRONTIER 98-04 & 4WD, XTERRA 00-04 & 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mik5390l/"
   },
   {
     "mt": "MIK5390R",
@@ -951,7 +1056,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN FRONTIER 98-04 & 4WD, XTERRA 00-04 & 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mik5390r/"
   },
   {
     "mt": "MTK5324L",
@@ -960,7 +1066,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN FRONTIER(D40) 05-14, PATHFINDER(R51) 05-14, XTERRA(N50) 05-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5324l/"
   },
   {
     "mt": "MTK5324R",
@@ -969,7 +1076,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN FRONTIER(D40) 05-14, PATHFINDER(R51) 05-14, XTERRA(N50) 05-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5324r/"
   },
   {
     "mt": "MTK5321L",
@@ -978,7 +1086,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN FRONTIER (D40) 05-15, NAVARA (D40) 05-14 & 4 GEAR, PATHFINDER (R51) 05-14, XTERRA 05-18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5321l/"
   },
   {
     "mt": "MTK5321R",
@@ -987,7 +1096,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN FRONTIER (D40) 05-15, NAVARA (D40) 05-14 & 4 GEAR, PATHFINDER (R51) 05-14, XTERRA 05-18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5321r/"
   },
   {
     "mt": "MTK5322L",
@@ -996,7 +1106,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "NISSAN NAVARA (D40) 6 GEAR 4WD 05-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5322l/"
   },
   {
     "mt": "MTK5322R",
@@ -1005,7 +1116,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "NISSAN NAVARA (D40) 6 GEAR 4WD 05-09",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5322r/"
   },
   {
     "mt": "MTK5327L",
@@ -1014,7 +1126,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "NISSAN ARMADA(TA60) 04-15, TITAN(A60) 03-15, INFINITI QX56(JA60, Z62) 04-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5327l/"
   },
   {
     "mt": "MTK5327R",
@@ -1023,7 +1136,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "NISSAN ARMADA(TA60) 04-15, TITAN(A60) 03-15, INFINITI QX56(JA60, Z62) 04-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5327r/"
   },
   {
     "mt": "MTK5050L",
@@ -1032,7 +1146,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "HONDA ACCORD VI 98-02",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5050l/"
   },
   {
     "mt": "MTK5050R",
@@ -1041,7 +1156,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "HONDA ACCORD VI 98-02",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5050r/"
   },
   {
     "mt": "MTK5004L",
@@ -1050,7 +1166,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "HONDA ACCORD VII",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5004l/"
   },
   {
     "mt": "MTK5004R",
@@ -1059,7 +1176,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "HONDA ACCORD VII",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5004r/"
   },
   {
     "mt": "MTK5000L",
@@ -1068,7 +1186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA ACCORD VII",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5000l/"
   },
   {
     "mt": "MTK5000R",
@@ -1077,7 +1196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA ACCORD VII",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5000r/"
   },
   {
     "mt": "MTK5007L",
@@ -1086,7 +1206,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5007l/"
   },
   {
     "mt": "MTK5007R",
@@ -1095,7 +1216,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5007r/"
   },
   {
     "mt": "MTK5001L",
@@ -1104,7 +1226,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5001l/"
   },
   {
     "mt": "MTK5001R",
@@ -1113,7 +1236,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5001r/"
   },
   {
     "mt": "MTZ5007L",
@@ -1122,7 +1246,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5007l/"
   },
   {
     "mt": "MTZ5007R",
@@ -1131,7 +1256,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "HONDA ACCORD (VIII), ACURA TL 09-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5007r/"
   },
   {
     "mt": "MTK5006L",
@@ -1140,7 +1266,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA ACCORD 13-17, ACURA TLX 15-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5006l/"
   },
   {
     "mt": "MTK5006R",
@@ -1149,7 +1276,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA ACCORD 13-17, ACURA TLX 15-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5006r/"
   },
   {
     "mt": "MTK5009L",
@@ -1158,7 +1286,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA ACCORD 18-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5009l/"
   },
   {
     "mt": "MTK5009R",
@@ -1167,7 +1296,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA ACCORD 18-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5009r/"
   },
   {
     "mt": "MTK5005L",
@@ -1176,7 +1306,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "HONDA, ODYSSEY RB 05-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5005l/"
   },
   {
     "mt": "MTK5005R",
@@ -1185,7 +1316,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "HONDA, ODYSSEY RB 05-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5005r/"
   },
   {
     "mt": "MTK5002L",
@@ -1194,7 +1326,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA, ODYSSEY RB 05-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5002l/"
   },
   {
     "mt": "MTK5002R",
@@ -1203,7 +1336,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA, ODYSSEY RB 05-14",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5002r/"
   },
   {
     "mt": "MTK5003L",
@@ -1212,7 +1346,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA, ODYSSEY RC 15-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5003l/"
   },
   {
     "mt": "MTK5003R",
@@ -1221,7 +1356,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA, ODYSSEY RC 15-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5003r/"
   },
   {
     "mt": "MTK5011L",
@@ -1230,7 +1366,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA, PILOT 2009-2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5011l/"
   },
   {
     "mt": "MTK5011R",
@@ -1239,7 +1376,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA, PILOT 2009-2015",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5011r/"
   },
   {
     "mt": "MTK5015L",
@@ -1248,7 +1386,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "ACURA, MDX(YD2) 2007-2013, ZDX 2010-2013",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5015l/"
   },
   {
     "mt": "MTK5015R",
@@ -1257,7 +1396,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "ACURA, MDX(YD2) 2007-2013, ZDX 2010-2013",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5015r/"
   },
   {
     "mt": "MTK5010L",
@@ -1266,7 +1406,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "ACURA, MDX (YD3) 2014-2020, HONDA, PASSPORT 2019-, PILOT 2016-, RIDGELINE 2017-2020",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5010l/"
   },
   {
     "mt": "MTK5010R",
@@ -1275,7 +1416,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "ACURA, MDX (YD3) 2014-2020, HONDA, PASSPORT 2019-, PILOT 2016-, RIDGELINE 2017-2020",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5010r/"
   },
   {
     "mt": "MTK5025L",
@@ -1284,7 +1426,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA, JAZZ II (GD)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5025l/"
   },
   {
     "mt": "MTK5025R",
@@ -1293,7 +1436,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA, JAZZ II (GD)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5025r/"
   },
   {
     "mt": "MTK5027L",
@@ -1302,7 +1446,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA FIT 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5027l/"
   },
   {
     "mt": "MTK5027R",
@@ -1311,7 +1456,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA FIT 07-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5027r/"
   },
   {
     "mt": "MTK5026L",
@@ -1320,7 +1466,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA, FIT 14-19, JAZZ IV (GK) 13-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5026l/"
   },
   {
     "mt": "MTK5026R",
@@ -1329,7 +1476,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA, FIT 14-19, JAZZ IV (GK) 13-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5026r/"
   },
   {
     "mt": "MTK5030L",
@@ -1338,7 +1486,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CR-V III (RE) 06-12",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5030l/"
   },
   {
     "mt": "MTK5030R",
@@ -1347,7 +1496,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CR-V III (RE) 06-12",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5030r/"
   },
   {
     "mt": "MTK5034L",
@@ -1356,7 +1506,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CR-V (RW_, RT_) 17-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5034l/"
   },
   {
     "mt": "MTK5034R",
@@ -1365,7 +1516,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CR-V (RW_, RT_) 17-21",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5034r/"
   },
   {
     "mt": "MTK5024L",
@@ -1374,7 +1526,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CIVIC VIII (FD-FA), ACURA CSX 05-11",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5024l/"
   },
   {
     "mt": "MTK5024R",
@@ -1383,7 +1536,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CIVIC VIII (FD-FA), ACURA CSX 05-11",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5024r/"
   },
   {
     "mt": "MTK5023L",
@@ -1392,7 +1546,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CIVIC 2012",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5023l/"
   },
   {
     "mt": "MTK5023R",
@@ -1401,7 +1556,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CIVIC 2012",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5023r/"
   },
   {
     "mt": "MTK5022L",
@@ -1410,7 +1566,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CIVIC X (FC-FK)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5022l/"
   },
   {
     "mt": "MTK5022R",
@@ -1419,7 +1576,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CIVIC X (FC-FK)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5022r/"
   },
   {
     "mt": "MTK5031L",
@@ -1428,7 +1586,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CR-V II (RD) 02-06",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5031l/"
   },
   {
     "mt": "MTK5031R",
@@ -1437,7 +1596,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CR-V II (RD) 02-06",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5031r/"
   },
   {
     "mt": "MTK5033L",
@@ -1446,7 +1606,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CR-V IV (RM) 12-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5033l/"
   },
   {
     "mt": "MTK5033R",
@@ -1455,7 +1616,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CR-V IV (RM) 12-15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5033r/"
   },
   {
     "mt": "MTK5032L",
@@ -1464,7 +1626,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HONDA CR-V IV (RM) 15-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5032l/"
   },
   {
     "mt": "MTK5032R",
@@ -1473,7 +1636,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HONDA CR-V IV (RM) 15-17",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5032r/"
   },
   {
     "mt": "MTK5130L",
@@ -1482,7 +1646,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA ECHO (XP10) 99-03, YARIS (P1) 03-05",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5130l/"
   },
   {
     "mt": "MTK5130R",
@@ -1491,7 +1656,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA ECHO (XP10) 99-03, YARIS (P1) 03-05",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5130r/"
   },
   {
     "mt": "MTK5132L",
@@ -1500,7 +1666,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA ECHO (XP10), YARIS (P1) 99-03",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5132l/"
   },
   {
     "mt": "MTK5132R",
@@ -1509,7 +1676,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA ECHO (XP10), YARIS (P1) 99-03",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5132r/"
   },
   {
     "mt": "MTK5131L",
@@ -1518,7 +1686,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA YARIS (P9) (P13)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5131l/"
   },
   {
     "mt": "MTK5131R",
@@ -1527,7 +1696,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA YARIS (P9) (P13)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5131r/"
   },
   {
     "mt": "MTK5133L",
@@ -1536,7 +1706,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA YARIS/VIOS Saloon (P15)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5133l/"
   },
   {
     "mt": "MTK5133R",
@@ -1545,7 +1716,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA YARIS/VIOS Saloon (P15)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5133r/"
   },
   {
     "mt": "MTK5136L",
@@ -1554,7 +1726,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA, RAV4 III (_A3_) 05-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5136l/"
   },
   {
     "mt": "MTK5136R",
@@ -1563,7 +1736,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA, RAV4 III (_A3_) 05-13",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5136r/"
   },
   {
     "mt": "MTK5135L",
@@ -1572,7 +1746,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA, RAV4 V (_A5_,_H5_)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5135l/"
   },
   {
     "mt": "MTK5135R",
@@ -1581,7 +1756,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA, RAV4 V (_A5_,_H5_)",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5135r/"
   },
   {
     "mt": "MTK5211L",
@@ -1590,7 +1766,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "LEXUS, GS(S190) 06-11, TOYOTA, CROWN 05-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5211l/"
   },
   {
     "mt": "MTK5211R",
@@ -1599,7 +1776,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "LEXUS, GS(S190) 06-11, TOYOTA, CROWN 05-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5211r/"
   },
   {
     "mt": "MTK5210L",
@@ -1608,7 +1786,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA, REIZ 05-, CROWN 05-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5210l/"
   },
   {
     "mt": "MTK5210R",
@@ -1617,7 +1796,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA, REIZ 05-, CROWN 05-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5210r/"
   },
   {
     "mt": "MTK5126L",
@@ -1626,7 +1806,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA HILUX 2WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5126l/"
   },
   {
     "mt": "MTK5126R",
@@ -1635,7 +1816,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA HILUX 2WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5126r/"
   },
   {
     "mt": "MTK5125L",
@@ -1644,7 +1826,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA VIGO 2WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5125l/"
   },
   {
     "mt": "MTK5125R",
@@ -1653,7 +1836,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA VIGO 2WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5125r/"
   },
   {
     "mt": "MTK5128L",
@@ -1662,7 +1846,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA VIGO 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5128l/"
   },
   {
     "mt": "MTK5128R",
@@ -1671,7 +1856,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA VIGO 4WD",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5128r/"
   },
   {
     "mt": "MTK5161L",
@@ -1680,7 +1866,8 @@
     "desc": "Front Axle, Lower LH, 03-08 and 09-13, different ball joint",
     "app": "TOYOTA COROLLA (E12U, E12J), MATRIX 03-08, PONTIAC VIBE 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5161l/"
   },
   {
     "mt": "MTK5161R",
@@ -1689,7 +1876,8 @@
     "desc": "Front Axle, Lower RH, 03-08 and 09-13, different ball joint",
     "app": "TOYOTA COROLLA (E12U, E12J), MATRIX 03-08, PONTIAC VIBE 03-08",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5161r/"
   },
   {
     "mt": "MTK5158L",
@@ -1698,7 +1886,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA COROLLA E15 E18, AURIS E15 E18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5158l/"
   },
   {
     "mt": "MTK5158R",
@@ -1707,7 +1896,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA COROLLA E15 E18, AURIS E15 E18",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5158r/"
   },
   {
     "mt": "MTK5159L",
@@ -1716,7 +1906,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA COROLLA E21 19-, PRIUS VW50 16–22",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5159l/"
   },
   {
     "mt": "MTK5159R",
@@ -1725,7 +1916,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA COROLLA E21 19-, PRIUS VW50 16–22",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5159r/"
   },
   {
     "mt": "MTK5176L",
@@ -1734,7 +1926,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA CAMRY V30 V40 V50, PREVIA R3",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5176l/"
   },
   {
     "mt": "MTK5176R",
@@ -1743,7 +1936,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA CAMRY V30 V40 V50, PREVIA R3",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5176r/"
   },
   {
     "mt": "MTK5177L",
@@ -1752,7 +1946,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA CAMRY V7 18-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5177l/"
   },
   {
     "mt": "MTK5177R",
@@ -1761,7 +1956,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA CAMRY V7 18-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5177r/"
   },
   {
     "mt": "MTK5195L",
@@ -1770,7 +1966,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA HIGHLANDER U4, U5, KLUGER U4, U5, VENZA V1, LEXUS RX270 RX350 RX450H RX350",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5195l/"
   },
   {
     "mt": "MTK5195R",
@@ -1779,7 +1976,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA HIGHLANDER U4, U5, KLUGER U4, U5, VENZA V1, LEXUS RX270 RX350 RX450H RX350",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5195r/"
   },
   {
     "mt": "MTK5187L",
@@ -1788,7 +1986,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "TOYOTA HIACE 06-19",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5187l/"
   },
   {
     "mt": "MTK5187R",
@@ -1797,7 +1996,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "TOYOTA HIACE 06-19",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5187r/"
   },
   {
     "mt": "",
@@ -1806,7 +2006,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA 4RUNNER N18, TACOMA 95-04",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/48630-35020/"
   },
   {
     "mt": "",
@@ -1815,7 +2016,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA 4RUNNER N18, TACOMA 95-04",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/48610-35040/"
   },
   {
     "mt": "MTK5105L",
@@ -1824,7 +2026,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA 4RUNNER N21, N28, LAND CRUISER 200 J20, LEXUS GXJ12, GXURJ15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5105l/"
   },
   {
     "mt": "MTK5105R",
@@ -1833,7 +2036,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA 4RUNNER N21, N28, LAND CRUISER 200 J20, LEXUS GXJ12, GXURJ15",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5105r/"
   },
   {
     "mt": "MTK5221L",
@@ -1842,7 +2046,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA LAND CRUISER 100 J10, LEXUS LXJ100",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5221l/"
   },
   {
     "mt": "MTK5221R",
@@ -1851,7 +2056,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA LAND CRUISER 100 J10, LEXUS LXJ100",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5221r/"
   },
   {
     "mt": "MTK5223L",
@@ -1860,7 +2066,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "TOYOTA LAND CRUISER 08-19, LEXUS LX570",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5223l/"
   },
   {
     "mt": "MTK5223R",
@@ -1869,7 +2076,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "TOYOTA LAND CRUISER 08-19, LEXUS LX570",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5223r/"
   },
   {
     "mt": "MTK5103L",
@@ -1878,7 +2086,8 @@
     "desc": "Front Axle, Upper rearward LH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5103l/"
   },
   {
     "mt": "MTK5103R",
@@ -1887,7 +2096,8 @@
     "desc": "Front Axle, Upper rearward RH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5103r/"
   },
   {
     "mt": "MTK5104L",
@@ -1896,7 +2106,8 @@
     "desc": "Front Axle, Upper forward LH",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5104l/"
   },
   {
     "mt": "MTK5104R",
@@ -1905,7 +2116,8 @@
     "desc": "Front Axle, Upper forward RH",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5104r/"
   },
   {
     "mt": "MTK5200L",
@@ -1914,7 +2126,8 @@
     "desc": "Front Axle, Upper rearward LH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5200l/"
   },
   {
     "mt": "MTK5200R",
@@ -1923,7 +2136,8 @@
     "desc": "Front Axle, Upper rearward RH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5200r/"
   },
   {
     "mt": "MTK5101L",
@@ -1932,7 +2146,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5101l/"
   },
   {
     "mt": "MTK5101R",
@@ -1941,7 +2156,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5101r/"
   },
   {
     "mt": "MTK5102L",
@@ -1950,7 +2166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5102l/"
   },
   {
     "mt": "MTK5102R",
@@ -1959,7 +2176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5102r/"
   },
   {
     "mt": "MTK5202L",
@@ -1968,7 +2186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5202l/"
   },
   {
     "mt": "MTK5202R",
@@ -1977,7 +2196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5202r/"
   },
   {
     "mt": "MTK5201L",
@@ -1986,7 +2206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5201l/"
   },
   {
     "mt": "MTK5201R",
@@ -1995,7 +2216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "LEXUS LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5201r/"
   },
   {
     "mt": "MTZ5100L",
@@ -2004,7 +2226,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5100l/"
   },
   {
     "mt": "MTZ5100R",
@@ -2013,7 +2236,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "LEXUS LS460",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5100r/"
   },
   {
     "mt": "MTZ5102L",
@@ -2022,7 +2246,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5102l/"
   },
   {
     "mt": "MTZ5102R",
@@ -2031,7 +2256,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5102r/"
   },
   {
     "mt": "MTZ5101",
@@ -2040,7 +2266,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5101/"
   },
   {
     "mt": "MTZ5103",
@@ -2049,7 +2276,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5103/"
   },
   {
     "mt": "MTZ5104",
@@ -2058,7 +2286,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "LEXUS LS460 LS600H",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5104/"
   },
   {
     "mt": "MTZ5230L",
@@ -2067,7 +2296,8 @@
     "desc": "Rear Axle, LH",
     "app": "LEXUS GS200T 13-, GS300 (L10) 11-20, GS350 (L10) 13-, GS450H (L10) 11-20, IS200T (XE30) 14-, IS250 (XE30) 14-, IS300 (XE30) 14-, IS350 (XE30) 14-, RC (XC10) 15-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5230l/"
   },
   {
     "mt": "MTZ5230R",
@@ -2076,7 +2306,8 @@
     "desc": "Rear Axle, RH",
     "app": "LEXUS GS200T 13-, GS300 (L10) 11-20, GS350 (L10) 13-, GS450H (L10) 11-20, IS200T (XE30) 14-, IS250 (XE30) 14-, IS300 (XE30) 14-, IS350 (XE30) 14-, RC (XC10) 15-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5230r/"
   },
   {
     "mt": "MTZ5231L",
@@ -2085,7 +2316,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "LEXUS GS200T 13-, GS300 (L10) 11-20, GS350 (L10) 13-, GS450H (L10) 11-20, IS200T (XE30) 14-, IS250 (XE30) 14-, IS300 (XE30) 14-, IS350 (XE30) 14-, RC (XC10) 15-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5231l/"
   },
   {
     "mt": "MTZ5231R",
@@ -2094,7 +2326,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "LEXUS GS200T 13-, GS300 (L10) 11-20, GS350 (L10) 13-, GS450H (L10) 11-20, IS200T (XE30) 14-, IS250 (XE30) 14-, IS300 (XE30) 14-, IS350 (XE30) 14-, RC (XC10) 15-",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtz5231r/"
   },
   {
     "mt": "MTK5230L",
@@ -2103,7 +2336,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "LEXUS GS300 06, LEXUS GS350 07-11, LEXUS IS250 06-15, LEXUS IS300 16-20, LEXUS IS350 11-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5230l/"
   },
   {
     "mt": "MTK5230R",
@@ -2112,6 +2346,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "LEXUS GS300 06, LEXUS GS350 07-11, LEXUS IS250 06-15, LEXUS IS300 16-20, LEXUS IS350 11-20",
     "brand": "Japanese Cars (Toyota, Honda, Nissan, Lexus)",
-    "slug": "japanese-car-suspension-parts"
+    "slug": "japanese-car-suspension-parts",
+    "part_url": "/parts/japanese/mtk5230r/"
   }
 ]

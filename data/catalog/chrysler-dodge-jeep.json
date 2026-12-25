@@ -6,7 +6,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CHRYSLER 300C 04-11, 300 12-19, DODGE CHALLENGER 08-, CHARGER 06-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4501l/"
   },
   {
     "mt": "MTK4501R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CHRYSLER 300C 04-11, 300 12-19, DODGE CHALLENGER 08-, CHARGER 06-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4501r/"
   },
   {
     "mt": "MTK4503L",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 300C 04-11, DODGE CHALLENGER 08-10, CHARGER 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4503l/"
   },
   {
     "mt": "MTK4503R",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 300C 04-11, DODGE CHALLENGER 08-10, CHARGER 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4503r/"
   },
   {
     "mt": "MTK4502",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "CHRYSLER 300C 04-11, DODGE CHALLENGER 08-10, CHARGER 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4502/"
   },
   {
     "mt": "MTK4500L",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 300 12-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4500l/"
   },
   {
     "mt": "MTK4500R",
@@ -60,7 +66,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 300 12-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4500r/"
   },
   {
     "mt": "MTK4504",
@@ -69,7 +76,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "CHRYSLER 300 12-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4504/"
   },
   {
     "mt": "MTK4505L",
@@ -78,7 +86,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "CHRYSLER 300 2005-2019, DODGE CHALLENGER 2017-2019, DODGE CHARGER 2007-2019, DODGE MAGNUM 2005-2008",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4505l/"
   },
   {
     "mt": "MTK4505R",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "CHRYSLER 300 2005-2019, DODGE CHALLENGER 2017-2019, DODGE CHARGER 2007-2019, DODGE MAGNUM 2005-2008",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4505r/"
   },
   {
     "mt": "MTK4507L",
@@ -96,7 +106,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 300 AWD 05-11, DODGE CHARGER AWD 07-12, MAGNUM AWD 05-08",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4507l/"
   },
   {
     "mt": "MTK4507R",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 300 AWD 05-11, DODGE CHARGER AWD 07-12, MAGNUM AWD 05-08",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4507r/"
   },
   {
     "mt": "MTK4506L",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 300 AWD 12-19, DODGE CHALLENGER AWD 17-19, CHARGER AWD 13-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4506l/"
   },
   {
     "mt": "MTK4506R",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 300 AWD 12-19, DODGE CHALLENGER AWD 17-19, CHARGER AWD 13-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4506r/"
   },
   {
     "mt": "MTZ4501",
@@ -132,7 +146,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "CHRYSLER 300 05-19, DODGE CHALLENGER 08-19, CHARGER 06-19, MAGNUM 05-08",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4501/"
   },
   {
     "mt": "MTZ4500",
@@ -141,7 +156,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "CHRYSLER, 300 2005-2019, DODGE, CHALLENGER 2008-2019, CHARGER 2006-2019, MAGNUM 2005-2008",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4500/"
   },
   {
     "mt": "MTL4502L",
@@ -150,7 +166,8 @@
     "desc": "Rear Axle, Lower rearward LH",
     "app": "CHRYSLER 300 05-19, DODGE CHALLENGER 08-19, CHARGER 06-19, MAGNUM 05-08",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtl4502l/"
   },
   {
     "mt": "MTL4502R",
@@ -159,7 +176,8 @@
     "desc": "Rear Axle, Lower rearward RH",
     "app": "CHRYSLER 300 05-19, DODGE CHALLENGER 08-19, CHARGER 06-19, MAGNUM 05-08",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtl4502r/"
   },
   {
     "mt": "MTK4600L",
@@ -168,7 +186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 200 11-14, SEBRING 07-10, DODGE AVENGER 08-14, JOURNEY 09-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4600l/"
   },
   {
     "mt": "MTK4600R",
@@ -177,7 +196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 200 11-14, SEBRING 07-10, DODGE AVENGER 08-14, JOURNEY 09-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4600r/"
   },
   {
     "mt": "MTK4515L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER 200 15-17, DODGE DART 13-16",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4515l/"
   },
   {
     "mt": "MTK4515R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER 200 15-17, DODGE DART 13-16",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4515r/"
   },
   {
     "mt": "MTP4515",
@@ -204,7 +226,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "CHRYSLER, 200 2011-2014, DODGE, JOURNEY 2011-2019, AVENGER 2011-2014",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4515/"
   },
   {
     "mt": "MTP4516",
@@ -213,7 +236,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "CHRYSLER, 200 2011-2014, DODGE, JOURNEY 2011-2019, AVENGER 2011-2014",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4516/"
   },
   {
     "mt": "MTK4520L",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER TOWN & COUNTRY 01-07 & Heavy Duty, CHRYSLER VOYAGER 01-02, DODGE GRAND CARAVAN 01-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4520l/"
   },
   {
     "mt": "MTK4520R",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER TOWN & COUNTRY 01-07 & Heavy Duty, CHRYSLER VOYAGER 01-02, DODGE GRAND CARAVAN 01-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4520r/"
   },
   {
     "mt": "MTK4521L",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER TOWN & COUNTRY 08-16, DODGE GRAND CARAVAN 08-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4521l/"
   },
   {
     "mt": "MTK4521R",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER TOWN & COUNTRY 08-16, DODGE GRAND CARAVAN 08-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4521r/"
   },
   {
     "mt": "MTK4510L",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "CHRYSLER PT CRUISER 01-10, DODGE NEON 03-05",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4510l/"
   },
   {
     "mt": "MTK4510R",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "CHRYSLER PT CRUISER 01-10, DODGE NEON 03-05",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4510r/"
   },
   {
     "mt": "MTZ4602",
@@ -276,7 +306,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "CHRYSLER SEBRING 07-10, DODGE AVENGER 08-10, JOURNEY 09-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4602/"
   },
   {
     "mt": "MTZ4603",
@@ -285,7 +316,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "CHRYSLER SEBRING 07-10, DODGE AVENGER 08-10, JOURNEY 09-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4603/"
   },
   {
     "mt": "MTZ4601L",
@@ -294,7 +326,8 @@
     "desc": "Rear Axle, LH",
     "app": "CHRYSLER 200 11-14, SEBRING 07-10, DODGE AVENGER 08-14, JOURNEY 09-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4601l/"
   },
   {
     "mt": "MTZ4601R",
@@ -303,7 +336,8 @@
     "desc": "Rear Axle, RH",
     "app": "CHRYSLER 200 11-14, SEBRING 07-10, DODGE AVENGER 08-14, JOURNEY 09-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4601r/"
   },
   {
     "mt": "MTZ4600",
@@ -312,7 +346,8 @@
     "desc": "Rear Axle, Lower rearward L/R",
     "app": "DODGE JOURNEY 09-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4600/"
   },
   {
     "mt": "MTK4605",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "CHRYSLER ASPEN 07-09, DODGE DURANGO 04-09, RAM 1500 PICKUP 02-05",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4605/"
   },
   {
     "mt": "",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "DODGE DAKOTA 05-10, MITSUBISHI RAIDER 06-09, RAM DAKOTA 2011",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/52855100ac/"
   },
   {
     "mt": "MTP4670",
@@ -339,7 +376,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "DODGE NITRO 07-12, JEEP LIBERTY 08-13",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4670/"
   },
   {
     "mt": "MTK4670",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "JEEP LIBERTY 02-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4670/"
   },
   {
     "mt": "MTK4672L",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP LIBERTY 02-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4672l/"
   },
   {
     "mt": "MTK4672R",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP LIBERTY 02-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4672r/"
   },
   {
     "mt": "MTZ4670",
@@ -375,7 +416,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JEEP LIBERTY 02-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4670/"
   },
   {
     "mt": "",
@@ -384,7 +426,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JEEP LIBERTY 04-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/52128866aa/"
   },
   {
     "mt": "MTZ4672",
@@ -393,7 +436,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "JEEP LIBERTY 02-07",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4672/"
   },
   {
     "mt": "MTK4671L",
@@ -402,7 +446,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "DODGE NITRO 07-11, JEEP LIBERTY 08-12",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4671l/"
   },
   {
     "mt": "MTK4671R",
@@ -411,7 +456,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "DODGE NITRO 07-11, JEEP LIBERTY 08-12",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4671r/"
   },
   {
     "mt": "MTK4673L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "DODGE NITRO 07-12, JEEP LIBERTY 08-13",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4673l/"
   },
   {
     "mt": "MTK4673R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "DODGE NITRO 07-12, JEEP LIBERTY 08-13",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4673r/"
   },
   {
     "mt": "MTK4655L",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "DODGE CALIBER 07-15, JEEP COMPASS MK49 06-15, JEEP PATRIOT 07-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4655l/"
   },
   {
     "mt": "MTK4655R",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "DODGE CALIBER 07-15, JEEP COMPASS MK49 06-15, JEEP PATRIOT 07-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4655r/"
   },
   {
     "mt": "MTP4680",
@@ -456,7 +506,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "DODGE Caliber 07-12, JEEP COMPASS 06-15, PATRIOT 07-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4680/"
   },
   {
     "mt": "MTZ4655",
@@ -465,7 +516,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "DODGE CALIBER 07-15, JEEP COMPASS 06-15, PATRIOT 07-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4655/"
   },
   {
     "mt": "MTZ4680",
@@ -474,7 +526,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "DODGE CALIBER 07-15, JEEP COMPASS 06-15, JEEP PATRIOT 07-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4680/"
   },
   {
     "mt": "MTK4656L",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP COMPASS 2017-2019",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4656l/"
   },
   {
     "mt": "MTK4656R",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP COMPASS 2017-2019",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4656r/"
   },
   {
     "mt": "MTK4606L",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "DODGE RAM 1500 PICKUP 09-10, RAM 1500 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4606l/"
   },
   {
     "mt": "MTK4606R",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "DODGE RAM 1500 PICKUP 09-10, RAM 1500 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4606r/"
   },
   {
     "mt": "MTK4608L",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "RAM 1500 13-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4608l/"
   },
   {
     "mt": "MTK4608R",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "RAM 1500 13-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4608r/"
   },
   {
     "mt": "MTZ4606",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "DODGE RAM 1500 PICKUP 06-08, DODGE RAM 2500 PICKUP 03-10, DODGE RAM 3500 PICKUP 03-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4606/"
   },
   {
     "mt": "",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "DODGE RAM 1500 PICKUP 06-08, DODGE RAM 2500 PICKUP 03-10, DODGE RAM 3500 PICKUP 03-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/52106784aa/"
   },
   {
     "mt": "MTZ4605",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "DODGE RAM 3500 PICKUP 2010, RAM 2500 11-13, RAM 3500 11-13",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4605/"
   },
   {
     "mt": "MTZ4660",
@@ -564,7 +626,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "JEEP, CHEROKEE 1984-2001, GRAND CHEROKEE 1991-1999, WRANGLER 1996-2008",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4660/"
   },
   {
     "mt": "MTZ4661",
@@ -573,7 +636,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "JEEP, CHEROKEE 1984-2001, GRAND CHEROKEE 1991-1999, WRANGLER 1996-2008",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4661/"
   },
   {
     "mt": "MTZ4662",
@@ -582,7 +646,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "JEEP GRAND CHEROKEE 99-04",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4662/"
   },
   {
     "mt": "MTZ4663",
@@ -591,7 +656,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "JEEP GRAND CHEROKEE 99-04",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4663/"
   },
   {
     "mt": "MTZ4664",
@@ -600,7 +666,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JEEP GRAND CHEROKEE 99-04",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4664/"
   },
   {
     "mt": "MTZ4650",
@@ -609,7 +676,8 @@
     "desc": "Rear Axle, Center L/R",
     "app": "JEEP GRAND CHEROKEE 99-04",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4650/"
   },
   {
     "mt": "MTK4653",
@@ -618,7 +686,8 @@
     "desc": "Front Axle, Upper L/R",
     "app": "JEEP GRAND CHEROKEE 05-10, Commander 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4653/"
   },
   {
     "mt": "MTK4654L",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 05-10, Commander 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4654l/"
   },
   {
     "mt": "MTK4654R",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 05-10, Commander 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4654r/"
   },
   {
     "mt": "MTZ4671",
@@ -645,7 +716,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JEEP Liberty 08-12, GRAND CHEROKEE 05-10, COMMANDER 06-10, DODGE Nitro 07-11",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4671/"
   },
   {
     "mt": "MTZ4665",
@@ -654,7 +726,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "JEEP GRAND CHEROKEE 05-10, Commander 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4665/"
   },
   {
     "mt": "MTP4665",
@@ -663,7 +736,8 @@
     "desc": "Front Axle, L/R",
     "app": "JEEP GRAND CHEROKEE 05-10, Commander 06-10",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4665/"
   },
   {
     "mt": "MTK4650AL",
@@ -672,7 +746,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JEEP GRAND CHEROKEE 11-15, DODGE DURANGO 11-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4650al/"
   },
   {
     "mt": "MTK4650AR",
@@ -681,7 +756,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JEEP GRAND CHEROKEE 11-15, DODGE DURANGO 11-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4650ar/"
   },
   {
     "mt": "MTK4651L",
@@ -690,7 +766,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 11-15, DODGE DURANGO 11-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4651l/"
   },
   {
     "mt": "MTK4651R",
@@ -699,7 +776,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 11-15, DODGE DURANGO 11-15",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4651r/"
   },
   {
     "mt": "MTK4691L",
@@ -708,7 +786,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JEEP GRAND CHEROKEE 16-19, DODGE DURANGO 16-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4691l/"
   },
   {
     "mt": "MTK4691R",
@@ -717,7 +796,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JEEP GRAND CHEROKEE 16-19, DODGE DURANGO 16-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4691r/"
   },
   {
     "mt": "MTK4652L",
@@ -726,7 +806,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 16-19, DODGE DURANGO 16-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4652l/"
   },
   {
     "mt": "MTK4652R",
@@ -735,7 +816,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 16-19, DODGE DURANGO 16-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4652r/"
   },
   {
     "mt": "MTZ4652L",
@@ -744,7 +826,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4652l/"
   },
   {
     "mt": "MTZ4652R",
@@ -753,7 +836,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4652r/"
   },
   {
     "mt": "MTZ4651",
@@ -762,7 +846,8 @@
     "desc": "Rear Axle, Upper rearward L/R",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4651/"
   },
   {
     "mt": "MTZ4653",
@@ -771,7 +856,8 @@
     "desc": "Rear Axle, L/R",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4653/"
   },
   {
     "mt": "MTK4690L",
@@ -780,7 +866,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4690l/"
   },
   {
     "mt": "MTK4690R",
@@ -789,7 +876,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 11-19, DODGE DURANGO 11-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4690r/"
   },
   {
     "mt": "MTK4692L",
@@ -798,7 +886,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4692l/"
   },
   {
     "mt": "MTK4692R",
@@ -807,7 +896,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4692r/"
   },
   {
     "mt": "MTK4693L",
@@ -816,7 +906,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4693l/"
   },
   {
     "mt": "MTK4693R",
@@ -825,7 +916,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4693r/"
   },
   {
     "mt": "MTK4694L",
@@ -834,7 +926,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4694l/"
   },
   {
     "mt": "MTK4694R",
@@ -843,7 +936,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4694r/"
   },
   {
     "mt": "MTZ4692L",
@@ -852,7 +946,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4692l/"
   },
   {
     "mt": "MTZ4692R",
@@ -861,7 +956,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4692r/"
   },
   {
     "mt": "MTZ4691L",
@@ -870,7 +966,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4691l/"
   },
   {
     "mt": "MTZ4691R",
@@ -879,7 +976,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4691r/"
   },
   {
     "mt": "MTZ4693L",
@@ -888,7 +986,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4693l/"
   },
   {
     "mt": "MTZ4693R",
@@ -897,7 +996,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4693r/"
   },
   {
     "mt": "MTP4691",
@@ -906,7 +1006,8 @@
     "desc": "Rear Axle, L/R",
     "app": "JEEP GRAND CHEROKEE 21-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtp4691/"
   },
   {
     "mt": "MTK4661L",
@@ -915,7 +1016,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP CHEROKEE KL 14-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4661l/"
   },
   {
     "mt": "MTK4661R",
@@ -924,7 +1026,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP CHEROKEE KL 14-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4661r/"
   },
   {
     "mt": "MTZ4518",
@@ -933,7 +1036,8 @@
     "desc": "Rear Axle, Lower L/R",
     "app": "JEEP CHEROKEE 14-19, CHRYSLER 200 15-17",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4518/"
   },
   {
     "mt": "MTZ4517",
@@ -942,7 +1046,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "JEEP CHEROKEE 14-19, CHRYSLER 200 15-17",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4517/"
   },
   {
     "mt": "MTZ4515L",
@@ -951,7 +1056,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "JEEP CHEROKEE 14-19, CHRYSLER 200 15-17",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4515l/"
   },
   {
     "mt": "MTZ4515R",
@@ -960,7 +1066,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "JEEP CHEROKEE 14-19, CHRYSLER 200 15-17",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4515r/"
   },
   {
     "mt": "MTZ4666L",
@@ -969,7 +1076,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "JEEP CHEROKEE 14-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4666l/"
   },
   {
     "mt": "MTZ4666R",
@@ -978,7 +1086,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "JEEP CHEROKEE 14-19",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtz4666r/"
   },
   {
     "mt": "MTK4675L",
@@ -987,7 +1096,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP RENEGADE 14-, FIAT 500X 15-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4675l/"
   },
   {
     "mt": "MTK4675R",
@@ -996,7 +1106,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP RENEGADE 14-, FIAT 500X 15-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4675r/"
   },
   {
     "mt": "MTK4676L",
@@ -1005,7 +1116,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP RENEGADE 4WD 14-, FIAT 500X 4WD 15-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4676l/"
   },
   {
     "mt": "MTK4676R",
@@ -1014,7 +1126,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP RENEGADE 4WD 14-, FIAT 500X 4WD 15-",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4676r/"
   },
   {
     "mt": "MTK4525L",
@@ -1023,7 +1136,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "JEEP GRAND WAGONEER 2022-2024, JEEP WAGONEER 2022-2024, RAM 1500 2019-2023",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4525l/"
   },
   {
     "mt": "MTK4525R",
@@ -1032,6 +1146,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "JEEP GRAND WAGONEER 2022-2024, JEEP WAGONEER 2022-2024, RAM 1500 2019-2023",
     "brand": "Chrysler, Dodge, Jeep & RAM",
-    "slug": "chrysler-dodge-jeep"
+    "slug": "chrysler-dodge-jeep",
+    "part_url": "/parts/chrysler-dodge-jeep/mtk4525r/"
   }
 ]

@@ -6,7 +6,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD MONDEO(B5Y, B4Y, BWY) 00-07",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk2026l/"
   },
   {
     "mt": "MTK2026R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD MONDEO(B5Y, B4Y, BWY) 00-07",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk2026r/"
   },
   {
     "mt": "MTK4400L",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FUSION 13-19, MONDEO(CNG) 14-, LINCOLN MKZ 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4400l/"
   },
   {
     "mt": "MTK4400R",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FUSION 13-19, MONDEO(CNG) 14-, LINCOLN MKZ 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4400r/"
   },
   {
     "mt": "MTK4411L",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD EDGE 07-14, LINCOLN MKX 07-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4411l/"
   },
   {
     "mt": "MTK4411R",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD EDGE 07-14, LINCOLN MKX 07-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4411r/"
   },
   {
     "mt": "MTP4410",
@@ -60,7 +66,8 @@
     "desc": "Rear Axle, L/R",
     "app": "FORD EDGE 07-10, LINCOLN MKX 07-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtp4410/"
   },
   {
     "mt": "MTZ4410",
@@ -69,7 +76,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "FORD EDGE 07-10, LINCOLN MKX 07-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4410/"
   },
   {
     "mt": "MTZ4411",
@@ -78,7 +86,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "FORD EDGE 11-14, LINCOLN MKX 11-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4411/"
   },
   {
     "mt": "MTZ4412",
@@ -87,7 +96,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "FORD EDGE 11-14, LINCOLN MKX 11-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4412/"
   },
   {
     "mt": "MTZ4413L",
@@ -96,7 +106,8 @@
     "desc": "Rear Axle, L",
     "app": "FORD EDGE 11-14, LINCOLN MKX 11-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4413l/"
   },
   {
     "mt": "MTZ4413R",
@@ -105,7 +116,8 @@
     "desc": "Rear Axle, R",
     "app": "FORD EDGE 11-14, LINCOLN MKX 11-15",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4413r/"
   },
   {
     "mt": "MTK4410L",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD EDGE 15-, LINCOLN MKX 16-18",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4410l/"
   },
   {
     "mt": "MTK4410R",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD EDGE 15-, LINCOLN MKX 16-18",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4410r/"
   },
   {
     "mt": "MTK4450L",
@@ -132,7 +146,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FOCUS 12-18, C-MAX 13-18",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4450l/"
   },
   {
     "mt": "MTK4450R",
@@ -141,7 +156,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FOCUS 12-18, C-MAX 13-18",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4450r/"
   },
   {
     "mt": "MTK4452L",
@@ -150,7 +166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FOCUS IV (CGE)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4452l/"
   },
   {
     "mt": "MTK4452R",
@@ -159,7 +176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FOCUS IV (CGE)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4452r/"
   },
   {
     "mt": "MTK4421L",
@@ -168,7 +186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FLEX 13-19, TAURUS 13-18, LINCOLN MKT 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4421l/"
   },
   {
     "mt": "MTK4421R",
@@ -177,7 +196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FLEX 13-19, TAURUS 13-18, LINCOLN MKT 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4421r/"
   },
   {
     "mt": "MTK4420L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FLEX 10-19, TAURUS 10-12, LINCOLN MKT 10-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4420l/"
   },
   {
     "mt": "MTK4420R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FLEX 10-19, TAURUS 10-12, LINCOLN MKT 10-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4420r/"
   },
   {
     "mt": "MTK4460L",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD EXPEDITION 07-17, F-150 04-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4460l/"
   },
   {
     "mt": "MTK4460R",
@@ -213,7 +236,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD EXPEDITION 07-17, F-150 04-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4460r/"
   },
   {
     "mt": "MTK4462L",
@@ -222,7 +246,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD, F-150 12th 09-13, EXPEDITION 3rd (U324) 07-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4462l/"
   },
   {
     "mt": "MTK4462R",
@@ -231,7 +256,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD, F-150 12th 09-13, EXPEDITION 3rd (U324) 07-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4462r/"
   },
   {
     "mt": "MTK4435L",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, F-150 12th 10-14 & SVT RAPTOR",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4435l/"
   },
   {
     "mt": "MTK4435R",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD, F-150 12th 10-14 & SVT RAPTOR",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4435r/"
   },
   {
     "mt": "MTK4437L",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4437l/"
   },
   {
     "mt": "MTK4437R",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4437r/"
   },
   {
     "mt": "MTK4438L",
@@ -276,7 +306,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4438l/"
   },
   {
     "mt": "MTK4438R",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4438r/"
   },
   {
     "mt": "MTK4439L",
@@ -294,7 +326,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4439l/"
   },
   {
     "mt": "MTK4439R",
@@ -303,7 +336,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD, F-150 13th 15-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4439r/"
   },
   {
     "mt": "MTK4464L",
@@ -312,7 +346,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, F-150 17-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4464l/"
   },
   {
     "mt": "MTK4464R",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD, F-150 17-20",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4464r/"
   },
   {
     "mt": "MTK4480L",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, F-150 21-24",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4480l/"
   },
   {
     "mt": "MTK4480R",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD, F-150 21-24",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4480r/"
   },
   {
     "mt": "MTK4449L",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD ESCAPE 2001-2004, MAZDA TRIBUTE 2001-2004",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4449l/"
   },
   {
     "mt": "MTK4449R",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD ESCAPE 2001-2004, MAZDA TRIBUTE 2001-2004",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4449r/"
   },
   {
     "mt": "MTK4448L",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD ESCAPE 04-12, MAZDA TRIBUTE 05-11, MERCURY MARINER 05-11",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4448l/"
   },
   {
     "mt": "MTK4448R",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD ESCAPE 04-12, MAZDA TRIBUTE 05-11, MERCURY MARINER 05-11",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4448r/"
   },
   {
     "mt": "MTK4447L",
@@ -384,7 +426,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD ESCAPE 13-19, KUGA 13-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4447l/"
   },
   {
     "mt": "MTK4447R",
@@ -393,7 +436,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD ESCAPE 13-19, KUGA 13-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4447r/"
   },
   {
     "mt": "MTZ4446L",
@@ -402,7 +446,8 @@
     "desc": "Rear Axle, LH",
     "app": "FORD ESCAPE 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4446l/"
   },
   {
     "mt": "MTZ4446R",
@@ -411,7 +456,8 @@
     "desc": "Rear Axle, RH",
     "app": "FORD ESCAPE 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4446r/"
   },
   {
     "mt": "MTZ4450",
@@ -420,7 +466,8 @@
     "desc": "Rear Axle, Lower forward L/R",
     "app": "FORD C-MAX 07-10, FOCUS 00-17, MAZDA 3, 5",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4450/"
   },
   {
     "mt": "MTK4445L",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD, ESCAPE 20-, LINCOLN, CORSAIR 20-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4445l/"
   },
   {
     "mt": "MTK4445R",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD, ESCAPE 20-, LINCOLN, CORSAIR 20-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4445r/"
   },
   {
     "mt": "MTK4446L",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD KUGA(CX482) 19-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4446l/"
   },
   {
     "mt": "MTK4446R",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD KUGA(CX482) 19-",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4446r/"
   },
   {
     "mt": "MTK4467L",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD, EXPLORER(UN105/UN150) 95-01, RANGER I 98-11 & Torsion Bar springs",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4467l/"
   },
   {
     "mt": "MTZ4430L",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD EXPLORER(U152) 02-05, LINCOLN AVIATOR(UN152) 03-05, MERCURY MOUNTAINEER 02-05",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4430l/"
   },
   {
     "mt": "MTZ4430R",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD EXPLORER(U152) 02-05, LINCOLN AVIATOR(UN152) 03-05, MERCURY MOUNTAINEER 02-05",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4430r/"
   },
   {
     "mt": "MTK4433L",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD EXPLORER(U152) 02-05, MERCURY MOUNTAINEER 01-05",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4433l/"
   },
   {
     "mt": "MTK4433R",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD EXPLORER(U152) 02-05, MERCURY MOUNTAINEER 01-05",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4433r/"
   },
   {
     "mt": "MTK4430L",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD EXPLORER(U251) 06-10, MERCURY MOUNTAINEER 06-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4430l/"
   },
   {
     "mt": "MTK4430R",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD EXPLORER(U251) 06-10, MERCURY MOUNTAINEER 06-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4430r/"
   },
   {
     "mt": "MTK4434L",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD EXPLORER(U251) 06-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4434l/"
   },
   {
     "mt": "MTK4434R",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD EXPLORER(U251) 06-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4434r/"
   },
   {
     "mt": "MTK4431L",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD EXPLORER(U502) 11-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4431l/"
   },
   {
     "mt": "MTK4431R",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD EXPLORER(U502) 11-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4431r/"
   },
   {
     "mt": "MTK4432L",
@@ -564,7 +626,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "FORD EXPLORER(U502) 11-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4432l/"
   },
   {
     "mt": "MTK4432R",
@@ -573,7 +636,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "FORD EXPLORER(U502) 11-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4432r/"
   },
   {
     "mt": "MTZ4431",
@@ -582,7 +646,8 @@
     "desc": "Rear Axle, Upper forward L/R",
     "app": "FORD EXPLORER(U502) 11-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4431/"
   },
   {
     "mt": "MTK4455L",
@@ -591,7 +656,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD ESCORT 2015",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4455l/"
   },
   {
     "mt": "MTK4455R",
@@ -600,7 +666,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD ESCORT 2015",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4455r/"
   },
   {
     "mt": "MTK4471L",
@@ -609,7 +676,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FIESTA (JH_) 01-08, FORD FUSION 02-12, MAZDA 2 03-07",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4471l/"
   },
   {
     "mt": "MTK4471R",
@@ -618,7 +686,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FIESTA (JH_) 01-08, FORD FUSION 02-12, MAZDA 2 03-07",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4471r/"
   },
   {
     "mt": "MTK4470L",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FIESTA(CB1-CCN) 09-18, MAZDA 2 07-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4470l/"
   },
   {
     "mt": "MTK4470R",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FIESTA(CB1-CCN) 09-18, MAZDA 2 07-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4470r/"
   },
   {
     "mt": "",
@@ -645,7 +716,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD ECOSPORT 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/cn153051aa/"
   },
   {
     "mt": "",
@@ -654,7 +726,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD ECOSPORT 13-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/cn153042aa/"
   },
   {
     "mt": "MTK4440L",
@@ -663,7 +736,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD MUSTANG 05-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4440l/"
   },
   {
     "mt": "MTK4440R",
@@ -672,7 +746,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD MUSTANG 05-10",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4440r/"
   },
   {
     "mt": "MTK4441L",
@@ -681,7 +756,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD MUSTANG 10-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4441l/"
   },
   {
     "mt": "MTK4441R",
@@ -690,7 +766,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD MUSTANG 10-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4441r/"
   },
   {
     "mt": "MTK4442L",
@@ -699,7 +776,8 @@
     "desc": "Front Axle, Lower forward LH",
     "app": "FORD MUSTANG 15-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4442l/"
   },
   {
     "mt": "MTK4442R",
@@ -708,7 +786,8 @@
     "desc": "Front Axle, Lower forward RH",
     "app": "FORD MUSTANG 15-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4442r/"
   },
   {
     "mt": "MTZ4440L",
@@ -717,7 +796,8 @@
     "desc": "Front Axle, Lower rearward LH",
     "app": "FORD MUSTANG 15-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4440l/"
   },
   {
     "mt": "MTZ4440R",
@@ -726,7 +806,8 @@
     "desc": "Front Axle, Lower rearward RH",
     "app": "FORD MUSTANG 15-19",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtz4440r/"
   },
   {
     "mt": "MTK4425L",
@@ -735,7 +816,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD CROWN VICTORIA 03-11, GRAND MARQUIS 03-11, LINCOLN TOWN CAR 03-11",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4425l/"
   },
   {
     "mt": "MTK4425R",
@@ -744,7 +826,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD CROWN VICTORIA 03-11, GRAND MARQUIS 03-11, LINCOLN TOWN CAR 03-11",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk4425r/"
   },
   {
     "mt": "MTK8145L",
@@ -753,7 +836,8 @@
     "desc": "Front Axle, Lower LH, ball joint Φ18",
     "app": "FORD C-MAX I (CB3, DM2), FOCUS II (CAP, CB4, CA5), VOLVO S40 (MS)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk8145l/"
   },
   {
     "mt": "MTK8145R",
@@ -762,7 +846,8 @@
     "desc": "Front Axle, Lower RH, ball joint Φ18",
     "app": "FORD C-MAX I (CB3, DM2), FOCUS II (CAP, CB4, CA5), VOLVO S40 (MS)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk8145r/"
   },
   {
     "mt": "MTK8146L",
@@ -771,7 +856,8 @@
     "desc": "Front Axle, Lower LH, ball joint Φ15",
     "app": "FORD C-MAX 03-07, FOCUS MK2 04-12",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk8146l/"
   },
   {
     "mt": "MTK8146R",
@@ -780,7 +866,8 @@
     "desc": "Front Axle, Lower RH, ball joint Φ15",
     "app": "FORD C-MAX 03-07, FOCUS MK2 04-12",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk8146r/"
   },
   {
     "mt": "MTK5425L",
@@ -789,7 +876,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "MAZDA, CX-5 (KE) 2011-2017, 6 (GJ) 2013-2016",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5425l/"
   },
   {
     "mt": "MTK5425R",
@@ -798,7 +886,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "MAZDA, CX-5 (KE) 2011-2017, 6 (GJ) 2013-2016",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5425r/"
   },
   {
     "mt": "MTK5430L",
@@ -807,7 +896,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "MAZDA CX-7 (ER) 06-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5430l/"
   },
   {
     "mt": "MTK5430R",
@@ -816,7 +906,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "MAZDA CX-7 (ER) 06-14",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5430r/"
   },
   {
     "mt": "MTK5410L",
@@ -825,7 +916,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "MAZDA 3 (BK), 5 (CR19) (CW)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5410l/"
   },
   {
     "mt": "MTK5410R",
@@ -834,7 +926,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "MAZDA 3 (BK), 5 (CR19) (CW)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5410r/"
   },
   {
     "mt": "MTK5411L",
@@ -843,7 +936,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "MAZDA 3 (BL)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5411l/"
   },
   {
     "mt": "MTK5411R",
@@ -852,7 +946,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "MAZDA 3 (BL)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5411r/"
   },
   {
     "mt": "MTK5401",
@@ -861,7 +956,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "MAZDA 6 (GG)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5401/"
   },
   {
     "mt": "MTK5400L",
@@ -870,7 +966,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "FORD FUSION 06-12, LINCOLN MKZ 07-10, MAZDA 6 03-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5400l/"
   },
   {
     "mt": "MTK5400R",
@@ -879,7 +976,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "FORD FUSION 06-12, LINCOLN MKZ 07-10, MAZDA 6 03-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5400r/"
   },
   {
     "mt": "MTK5403L",
@@ -888,7 +986,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "FORD FUSION 06-12, LINCOLN MKZ 07-12, MAZDA 6 03-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5403l/"
   },
   {
     "mt": "MTK5403R",
@@ -897,7 +996,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "FORD FUSION 06-12, LINCOLN MKZ 07-12, MAZDA 6 03-08",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5403r/"
   },
   {
     "mt": "MTK5402L",
@@ -906,7 +1006,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "Mazda 6 (GH)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5402l/"
   },
   {
     "mt": "MTK5402R",
@@ -915,6 +1016,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "Mazda 6 (GH)",
     "brand": "Ford, Lincoln & Mazda",
-    "slug": "ford-lincoln-suspension-parts"
+    "slug": "ford-lincoln-suspension-parts",
+    "part_url": "/parts/ford-lincoln/mtk5402r/"
   }
 ]

@@ -6,7 +6,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6815l/"
   },
   {
     "mt": "MTK6815R",
@@ -15,7 +16,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6815r/"
   },
   {
     "mt": "MTK6816L",
@@ -24,7 +26,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6816l/"
   },
   {
     "mt": "MTK6816R",
@@ -33,7 +36,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6816r/"
   },
   {
     "mt": "MTK6817L",
@@ -42,7 +46,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6817l/"
   },
   {
     "mt": "MTK6817R",
@@ -51,7 +56,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6817r/"
   },
   {
     "mt": "MTZ6815L",
@@ -60,7 +66,8 @@
     "desc": "Rear Axle, Lower LH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6815l/"
   },
   {
     "mt": "MTZ6815R",
@@ -69,7 +76,8 @@
     "desc": "Rear Axle, Lower RH",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6815r/"
   },
   {
     "mt": "MTZ6816",
@@ -78,7 +86,8 @@
     "desc": "Rear Axle, Upper L/R",
     "app": "GENESIS GV80 20-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6816/"
   },
   {
     "mt": "MTK6825",
@@ -87,7 +96,8 @@
     "desc": "Front Axle, Lower L/R",
     "app": "GENESIS G70",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6825/"
   },
   {
     "mt": "MTK6826L",
@@ -96,7 +106,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "GENESIS G70",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6826l/"
   },
   {
     "mt": "MTK6826R",
@@ -105,7 +116,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "GENESIS G70",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6826r/"
   },
   {
     "mt": "MTK6850L",
@@ -114,7 +126,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, I40 (VF) 2012-2015",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6850l/"
   },
   {
     "mt": "MTK6850R",
@@ -123,7 +136,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, I40 (VF) 2012-2015",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6850r/"
   },
   {
     "mt": "MTK6851L",
@@ -132,7 +146,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, I40 (VF) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6851l/"
   },
   {
     "mt": "MTK6851R",
@@ -141,7 +156,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, I40 (VF) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6851r/"
   },
   {
     "mt": "MTK6855L",
@@ -150,7 +166,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, NIRO (DE) 2016-, HYUNDAI, IONIQ (AE) 2016-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6855l/"
   },
   {
     "mt": "MTK6855R",
@@ -159,7 +176,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, NIRO (DE) 2016-, HYUNDAI, IONIQ (AE) 2016-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6855r/"
   },
   {
     "mt": "MTK6824L",
@@ -168,7 +186,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI Sonata 20-21, KIA K5 21-22",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6824l/"
   },
   {
     "mt": "MTK6824R",
@@ -177,7 +196,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI Sonata 20-21, KIA K5 21-22",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6824r/"
   },
   {
     "mt": "MTK6823L",
@@ -186,7 +206,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, OPTIMA 2013-2015, HYUNDAI, SONATA 2013-2015",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6823l/"
   },
   {
     "mt": "MTK6823R",
@@ -195,7 +216,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, OPTIMA 2013-2015, HYUNDAI, SONATA 2013-2015",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6823r/"
   },
   {
     "mt": "MTK6820L",
@@ -204,7 +226,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI SONATA 15-19, KIA OPTIMA 16-20",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6820l/"
   },
   {
     "mt": "MTK6820R",
@@ -213,7 +236,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI SONATA 15-19, KIA OPTIMA 16-20",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6820r/"
   },
   {
     "mt": "MTZ6820L",
@@ -222,7 +246,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "HYUNDAI SONATA(LF) 16-17, KIA OPTIMA(JF) 16-20",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6820l/"
   },
   {
     "mt": "MTZ6820R",
@@ -231,7 +256,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "HYUNDAI SONATA(LF) 16-17, KIA OPTIMA(JF) 16-20",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6820r/"
   },
   {
     "mt": "MTK6822L",
@@ -240,7 +266,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, OPTIMA (JF) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6822l/"
   },
   {
     "mt": "MTK6822R",
@@ -249,7 +276,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, OPTIMA (JF) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6822r/"
   },
   {
     "mt": "MTK6860L",
@@ -258,7 +286,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "KIA, MAGENTIS (GD, MS) 2001-2005, OPTIMA 2001-2005, HYUNDAI, SONATA III (EF) 1998-2001, SONATA IV (EF) 2001-2005",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6860l/"
   },
   {
     "mt": "MTK6860R",
@@ -267,7 +296,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "KIA, MAGENTIS (GD, MS) 2001-2005, OPTIMA 2001-2005, HYUNDAI, SONATA III (EF) 1998-2001, SONATA IV (EF) 2001-2005",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6860r/"
   },
   {
     "mt": "MTK6861L",
@@ -276,7 +306,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, SONATA IV 1998-2001",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6861l/"
   },
   {
     "mt": "MTK6861R",
@@ -285,7 +316,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, SONATA IV 1998-2001",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6861r/"
   },
   {
     "mt": "MTZ6861L",
@@ -294,7 +326,8 @@
     "desc": "Rear Axle, Upper LH",
     "app": "HYUNDAI, SONATA IV 1998-2001, XG (XG) 1998-2005",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6861l/"
   },
   {
     "mt": "MTZ6861R",
@@ -303,7 +336,8 @@
     "desc": "Rear Axle, Upper RH",
     "app": "HYUNDAI, SONATA IV 1998-2001, XG (XG) 1998-2005",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtz6861r/"
   },
   {
     "mt": "MTK6863L",
@@ -312,7 +346,8 @@
     "desc": "Front Axle, Upper LH",
     "app": "HYUNDAI, SONATA V (NF) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6863l/"
   },
   {
     "mt": "MTK6863R",
@@ -321,7 +356,8 @@
     "desc": "Front Axle, Upper RH",
     "app": "HYUNDAI, SONATA V (NF) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6863r/"
   },
   {
     "mt": "MTK6821L",
@@ -330,7 +366,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, SONATA V (NF) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6821l/"
   },
   {
     "mt": "MTK6821R",
@@ -339,7 +376,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, SONATA V (NF) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6821r/"
   },
   {
     "mt": "MTK6806L",
@@ -348,7 +386,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, ACCENT I (X-3) 1994-2000, EXCEL (X-3) 1994-2000, PONY (X-3) 1994-2000",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6806l/"
   },
   {
     "mt": "MTK6806R",
@@ -357,7 +396,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, ACCENT I (X-3) 1994-2000, EXCEL (X-3) 1994-2000, PONY (X-3) 1994-2000",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6806r/"
   },
   {
     "mt": "MTK6915L",
@@ -366,7 +406,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, FORTE 2009-2017",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6915l/"
   },
   {
     "mt": "MTK6915R",
@@ -375,7 +416,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, FORTE 2009-2017",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6915r/"
   },
   {
     "mt": "MTK6804L",
@@ -384,7 +426,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, ELANTRA (XD) 2000-2006",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6804l/"
   },
   {
     "mt": "MTK6804R",
@@ -393,7 +436,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, ELANTRA (XD) 2000-2006",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6804r/"
   },
   {
     "mt": "MTK6800L",
@@ -402,7 +446,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, ELANTRA (MD/UD) 2010-, VELOSTER (FS) 2011-2017",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6800l/"
   },
   {
     "mt": "MTK6800R",
@@ -411,7 +456,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, ELANTRA (MD/UD) 2010-, VELOSTER (FS) 2011-2017",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6800r/"
   },
   {
     "mt": "MTK6803L",
@@ -420,7 +466,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, ELANTRA (AD) 2016-, KONA (OS_) 2017-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6803l/"
   },
   {
     "mt": "MTK6803R",
@@ -429,7 +476,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, ELANTRA (AD) 2016-, KONA (OS_) 2017-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6803r/"
   },
   {
     "mt": "MTK6901L",
@@ -438,7 +486,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, RIO II (JB) 2005-2011, HYUNDAI, ACCENT III (MC) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6901l/"
   },
   {
     "mt": "MTK6901R",
@@ -447,7 +496,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, RIO II (JB) 2005-2011, HYUNDAI, ACCENT III (MC) 2005-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6901r/"
   },
   {
     "mt": "MTK6910L",
@@ -456,7 +506,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, CERATO (LD) 2004-2009",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6910l/"
   },
   {
     "mt": "MTK6910R",
@@ -465,7 +516,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, CERATO (LD) 2004-2009",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6910r/"
   },
   {
     "mt": "MTK6906L",
@@ -474,7 +526,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, SPORTAGE (JE_) 2004-2010, HYUNDAI, TUCSON (JM) 2004-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6906l/"
   },
   {
     "mt": "MTK6906R",
@@ -483,7 +536,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, SPORTAGE (JE_) 2004-2010, HYUNDAI, TUCSON (JM) 2004-2010",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6906r/"
   },
   {
     "mt": "MTK6907L",
@@ -492,7 +546,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, SPORTAGE (SL) 2010-, HYUNDAI, IX35 (LM) 2010-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6907l/"
   },
   {
     "mt": "MTK6907R",
@@ -501,7 +556,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, SPORTAGE (SL) 2010-, HYUNDAI, IX35 (LM) 2010-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6907r/"
   },
   {
     "mt": "MTK6841L",
@@ -510,7 +566,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, SPORTAGE (QL) 2015-, HYUNDAI, TUCSON (TL) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6841l/"
   },
   {
     "mt": "MTK6841R",
@@ -519,7 +576,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, SPORTAGE (QL) 2015-, HYUNDAI, TUCSON (TL) 2015-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6841r/"
   },
   {
     "mt": "MTK6831L",
@@ -528,7 +586,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, SANTA FE II (CM) 2006-2012",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6831l/"
   },
   {
     "mt": "MTK6831R",
@@ -537,7 +596,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, SANTA FE II (CM) 2006-2012",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6831r/"
   },
   {
     "mt": "MTK6920L",
@@ -546,7 +606,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, SORENTO II (XM) 2009-2012",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6920l/"
   },
   {
     "mt": "MTK6920R",
@@ -555,7 +616,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, SORENTO II (XM) 2009-2012",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6920r/"
   },
   {
     "mt": "MTK6832L",
@@ -564,7 +626,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA, SORENTO II (XM) FACELIFT 2012-, HYUNDAI, SANTA FE III (DM) 2012-2018",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6832l/"
   },
   {
     "mt": "MTK6832R",
@@ -573,7 +636,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA, SORENTO II (XM) FACELIFT 2012-, HYUNDAI, SANTA FE III (DM) 2012-2018",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6832r/"
   },
   {
     "mt": "MTK6870L",
@@ -582,7 +646,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI VERNA 10-, KIA K2 11-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6870l/"
   },
   {
     "mt": "MTK6870R",
@@ -591,7 +656,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI VERNA 10-, KIA K2 11-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6870r/"
   },
   {
     "mt": "MTK6902L",
@@ -600,7 +666,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "KIA K2 17-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6902l/"
   },
   {
     "mt": "MTK6902R",
@@ -609,7 +676,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "KIA K2 17-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6902r/"
   },
   {
     "mt": "MTK6845L",
@@ -618,7 +686,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, MISTRA 14-, KIA, K4 14-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6845l/"
   },
   {
     "mt": "MTK6845R",
@@ -627,7 +696,8 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, MISTRA 14-, KIA, K4 14-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6845r/"
   },
   {
     "mt": "MTK6810L",
@@ -636,7 +706,8 @@
     "desc": "Front Axle, Lower LH",
     "app": "HYUNDAI, H-1 (CARGO / TRAVEL) 2008-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6810l/"
   },
   {
     "mt": "MTK6810R",
@@ -645,6 +716,7 @@
     "desc": "Front Axle, Lower RH",
     "app": "HYUNDAI, H-1 (CARGO / TRAVEL) 2008-",
     "brand": "Hyundai, Kia & Genesis",
-    "slug": "hyundai-and-kia-suspension-parts"
+    "slug": "hyundai-and-kia-suspension-parts",
+    "part_url": "/parts/hyundai-kia/mtk6810r/"
   }
 ]
