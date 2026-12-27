@@ -38,7 +38,7 @@ PRODUCT_TYPES = [
         "h1": "Forged Aluminum Control Arms — OEM & Aftermarket Wholesale Manufacturer",
         "lead": (
             "Hot-forged 6061-T6, 6082-T6, and 7075 aluminum control arms engineered on 650T–3,000T presses "
-            "with in-house T6 heat treatment, ±0.02mm 4/5-axis CNC machining, and 24-month / 60,000 km warranty."
+            "with in-house T6 heat treatment, ±0.02mm 4/5-axis CNC machining, and 24-month / 100,000 km warranty."
         ),
         "spec_rows": [
             ("Alloy Grades", "6061-T6, 6082-T6, and 7075 forged aluminum (plus heavy-duty stamped/cast iron OEM-spec where required)"),
@@ -88,7 +88,7 @@ PRODUCT_TYPES = [
             ("Do MingTu control arms come with bushings and ball joints pre-installed?",
              "Yes. Most SKUs are supplied as complete ready-to-install assemblies with OE-spec or heavy-duty rubber/hydraulic bushings and pre-greased ball joints with corrosion-resistant hardware. Bare forged arms or separate replacement bushings are also available on request."),
             ("What warranty and shipping terms are included?",
-             "Every MingTu control arm carries a 24-month or 60,000 km warranty against manufacturing defects. We ship globally under FOB Ningbo/Shanghai/Guangzhou, CIF, EXW, and door-to-door DDP terms to the USA, Germany, Europe, Mexico, UAE, and worldwide."),
+             "Every MingTu control arm carries a 24-month or 100,000 km warranty against manufacturing defects. We ship globally under FOB Ningbo/Shanghai/Guangzhou, CIF, EXW, and door-to-door DDP terms to the USA, Germany, Europe, Mexico, UAE, and worldwide."),
         ],
     },
     {
@@ -112,7 +112,7 @@ PRODUCT_TYPES = [
             ("Anti-Corrosion Coating", "Anodized/passivated aluminum or Geomet / Zn-Ni plated steel tested to 720–1,000h+ ASTM B117 neutral salt spray"),
             ("Testing Validation", "Pull-out & push-out force testing, mud-slurry sealing test, torque uniformity & high/low-temperature cycling"),
             ("Certifications", "IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 & ISO 45001:2018"),
-            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 60,000 km warranty • FOB / CIF / DDP / EXW"),
+            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 100,000 km warranty • FOB / CIF / DDP / EXW"),
         ],
         "body_html": """
         <h2>Engineering Silent, High-Durability Stabilizer Links for Modern Suspensions</h2>
@@ -163,7 +163,7 @@ PRODUCT_TYPES = [
             ("Safety Validation", "Axial pull-out & push-out load testing, radial impact testing, 3D CMM taper gauge check & crack detection"),
             ("Corrosion Resistance", "Zn-Ni / Geomet / black electrophoretic coating validated to 720–1,000h+ ASTM B117 neutral salt spray"),
             ("Certifications", "IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 & ISO 45001:2018"),
-            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 60,000 km warranty • FOB / CIF / DDP / EXW"),
+            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 100,000 km warranty • FOB / CIF / DDP / EXW"),
         ],
         "body_html": """
         <h2>Safety-Critical Ball Joint Engineering for High-Load Chassis</h2>
@@ -217,7 +217,7 @@ PRODUCT_TYPES = [
             ("Corrosion Protection", "Geomet / Zn-Ni / e-coat / anodized anti-corrosion finish validated to 720–1,000h+ ASTM B117 salt spray"),
             ("Testing Validation", "Axial pull-out strength, buckling resistance, thread gauge 100% check, rotational torque & dust-boot sealing"),
             ("Certifications", "IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 & ISO 45001:2018"),
-            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 60,000 km warranty • FOB / CIF / DDP / EXW"),
+            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 100,000 km warranty • FOB / CIF / DDP / EXW"),
         ],
         "body_html": """
         <h2>Steering Precision Starts at the Tie Rod End &amp; Axial Rack End</h2>
@@ -236,7 +236,7 @@ PRODUCT_TYPES = [
         <p>Modern vehicles equipped with Electric Power Steering (EPS), lane-keeping assist, and radar-based ADAS require tight steering-linkage concentricity and low friction hysteresis. Sticky or inconsistently crimped outer tie rod ends interfere with steering-angle sensor return-to-center behavior and force technicians to perform repeated four-wheel alignments. MingTu calibrates every steering ball pin's rotational and articulation torque to match OEM curves, packs every joint with cold-flow synthetic grease, and includes corrosion-protected jam nuts and wrench flats so technicians can lock toe geometry accurately on the first alignment pass.</p>
 
         <h2>One-Stop Steering &amp; Suspension Supply for B2B Importers</h2>
-        <p>Pairing tie rod ends and rack ends with our forged control arms, stabilizer links, and bushings allows wholesalers to streamline supplier audits, reduce per-unit freight costs, and offer complete front-end rebuild kits under their own brand. Every stocked SKU is available from <strong>MOQ 1 full carton</strong> with laser-etched branding, custom packaging, 24-month / 60,000 km warranty coverage, and DDP / FOB / CIF / EXW shipping worldwide.</p>
+        <p>Pairing tie rod ends and rack ends with our forged control arms, stabilizer links, and bushings allows wholesalers to streamline supplier audits, reduce per-unit freight costs, and offer complete front-end rebuild kits under their own brand. Every stocked SKU is available from <strong>MOQ 1 full carton</strong> with laser-etched branding, custom packaging, 24-month / 100,000 km warranty coverage, and DDP / FOB / CIF / EXW shipping worldwide.</p>
         """,
         "faqs": [
             ("What is the difference between a tie rod end, a rack end, and a tie rod assembly?",
@@ -246,7 +246,7 @@ PRODUCT_TYPES = [
             ("Can you supply complete front-end kits combining control arms, tie rod ends, and sway bar links?",
              "Yes. Many of our European and North American distributors order custom-kitted chassis sets (for example, 8-piece to 14-piece Audi, BMW, Mercedes, or Tesla front suspension kits) packed in branded master boxes."),
             ("What warranty and lead time apply to wholesale steering parts?",
-             "All MingTu tie rod ends, rack ends, and assemblies include a 24-month / 60,000 km warranty. Stocked SKUs ship in 7–15 days (MOQ 1 full carton), and custom production orders ship in 30–45 days."),
+             "All MingTu tie rod ends, rack ends, and assemblies include a 24-month / 100,000 km warranty. Stocked SKUs ship in 7–15 days (MOQ 1 full carton), and custom production orders ship in 30–45 days."),
         ],
     },
     {
@@ -270,7 +270,7 @@ PRODUCT_TYPES = [
             ("NVH & Fatigue Validation", "Radial/axial stiffness curve testing, Shore-A durometer check, ozone aging & 500,000–1,000,000 cycle fatigue testing"),
             ("Application Fitment", "Direct press-in replacement bushings for forged aluminum control arms, subframes, and trailing arms"),
             ("Certifications", "IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 & ISO 45001:2018"),
-            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 60,000 km warranty • FOB / CIF / DDP / EXW"),
+            ("MOQ & Warranty", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) • 24-month / 100,000 km warranty • FOB / CIF / DDP / EXW"),
         ],
         "body_html": """
         <h2>Why Control Arm Bushings Define Ride Comfort, Braking Stability &amp; Tire Life</h2>
@@ -289,7 +289,7 @@ PRODUCT_TYPES = [
         <p>Even the strongest suspension bushing will fail prematurely if tightened while the vehicle wheels are hanging freely on a workshop lift—locking permanent torsional preload into the rubber before the car even touches the ground. All MingTu replacement bushings are engineered to OEM orientation marks (clocking arrows) so technicians align voided compliance channels accurately and torque pivot bolts strictly at normal ride height. For distributors operating in extreme desert climates (Middle East, Mexico, Southwest USA) or rough unpaved road networks, MingTu also supports custom ODM Shore-A durometer tuning and reinforced solid-core compliance bushings alongside standard OEM comfort hydro-bushings.</p>
 
         <h2>Direct Cross-Reference Coverage for High-Demand Aftermarket Platforms</h2>
-        <p>Our online bushing catalog covers high-replacement compliance and wishbone bushings for Audi/VW (B8/B9, Q5, Q7), BMW (E/F/G Series &amp; X5/X6), Mercedes-Benz (W204/W205/W212/W213/W166), Land Rover Range Rover / Discovery / Evoque / Jaguar XF &amp; F-Pace, Volvo SPA &amp; P3, Tesla Model 3/Y/S/X, plus American, Korean, and Japanese vehicles. Every SKU links to its static specification sheet below with OE numbers and 1-click RFQ cart quoting (MOQ 1 carton stocked, 24-month / 60,000 km warranty).</p>
+        <p>Our online bushing catalog covers high-replacement compliance and wishbone bushings for Audi/VW (B8/B9, Q5, Q7), BMW (E/F/G Series &amp; X5/X6), Mercedes-Benz (W204/W205/W212/W213/W166), Land Rover Range Rover / Discovery / Evoque / Jaguar XF &amp; F-Pace, Volvo SPA &amp; P3, Tesla Model 3/Y/S/X, plus American, Korean, and Japanese vehicles. Every SKU links to its static specification sheet below with OE numbers and 1-click RFQ cart quoting (MOQ 1 carton stocked, 24-month / 100,000 km warranty).</p>
         """,
         "faqs": [
             ("Can I buy replacement bushings separately without buying the complete control arm?",
@@ -369,7 +369,7 @@ NEWS_ARTICLES = [
 
         <h2>Surging Global Demand for Tesla Model 3, Model Y, Model S &amp; Model X Chassis Parts</h2>
         <p>The single most-inspected display on Booth K67 was our complete heavy-duty <a href="/products/tesla-suspension-parts/">Tesla Suspension Parts Series</a>. Distributors from North America, Western Europe, Scandinavia, the UAE, and Latin America all reported the same workshop trend: millions of 2017–2024 Tesla Model 3 and Model Y vehicles have now passed the 60,000–120,000 km service threshold, creating massive replacement volume for front upper wishbones (such as <a href="/parts/tesla/mtk4702l/">OE 1044321-00-F / MTK4702L</a>), front lower compliance and lateral links, and rear multi-link arms.</p>
-        <p>Buyers inspecting our cross-sectioned forged 6061-T6 and 6082-T6 aluminum arms highlighted two persistent pain points with generic low-cost aftermarket suppliers: premature upper ball-joint squeaking caused by poor boot sealing, and inner bushing tearing under heavy EV battery mass and instant regenerative braking torque. At the booth, our engineers walked importers through MingTu's multi-lip dust-boot sealing protocol, in-house T6 heat treatment, and 3D CMM ±0.02mm machining verification—showing exactly why our parts carry a <strong>24-month / 60,000 km warranty</strong>.</p>
+        <p>Buyers inspecting our cross-sectioned forged 6061-T6 and 6082-T6 aluminum arms highlighted two persistent pain points with generic low-cost aftermarket suppliers: premature upper ball-joint squeaking caused by poor boot sealing, and inner bushing tearing under heavy EV battery mass and instant regenerative braking torque. At the booth, our engineers walked importers through MingTu's multi-lip dust-boot sealing protocol, in-house T6 heat treatment, and 3D CMM ±0.02mm machining verification—showing exactly why our parts carry a <strong>24-month / 100,000 km warranty</strong>.</p>
 
         <h2>European Multi-Link Consolidation: Audi, BMW, Mercedes-Benz &amp; Land Rover</h2>
         <p>Alongside Tesla EV demand, traditional European chassis distributors emphasized vendor consolidation. Rather than managing four separate factories for control arms, stabilizer links, ball joints, tie rod ends, and bushings, importers want one audited <strong>IATF 16949:2016</strong> partner (NQA Cert #0559540, valid to Dec 19, 2027) capable of shipping mixed containers with a low <strong>MOQ of 1 full carton</strong> on stocked SKUs.</p>
@@ -414,7 +414,7 @@ NEWS_ARTICLES = [
         <p>European buying groups are also placing stronger emphasis on verifiable environmental compliance during supplier onboarding. Because Zhejiang MingTu holds <strong>ISO 14001</strong> environmental certification alongside <strong>ISO 45001:2018</strong> occupational safety certification, our closed-loop aluminum forging scrap recovery and controlled surface-treatment wastewater systems directly answer European ESG questionnaires without requiring costly third-party remediation. Combining environmental compliance with factory-direct forging economics gives European brand owners a decisive competitive edge when bidding on national fleet and workshop network contracts.</p>
 
         <h2>Streamlined DDP &amp; FOB Logistics Into Europe</h2>
-        <p>Supply-chain predictability was the other cornerstone topic in Frankfurt. Importers appreciated our flexible commercial model: <strong>MOQ 1 full carton</strong> on stocked SKUs for rapid replenishment, <strong>200 pcs</strong> for custom ODM runs, private-label laser etching and custom European-language retail boxes, and reliable <strong>FOB, CIF, EXW, or door-to-door DDP</strong> shipping with full customs and Certificate of Origin paperwork. Every part ships with our standard <strong>24-month / 60,000 km warranty</strong>. Distributors looking to consolidate Audi, BMW, Mercedes-Benz, Volvo, Land Rover, and Tesla chassis parts into fewer containers can review full shipping and packaging tiers in our <a href="/guides/moq-lead-time-packaging-shipping-mingtu/">MOQ, Lead Time &amp; Incoterms Guide</a>.</p>
+        <p>Supply-chain predictability was the other cornerstone topic in Frankfurt. Importers appreciated our flexible commercial model: <strong>MOQ 1 full carton</strong> on stocked SKUs for rapid replenishment, <strong>200 pcs</strong> for custom ODM runs, private-label laser etching and custom European-language retail boxes, and reliable <strong>FOB, CIF, EXW, or door-to-door DDP</strong> shipping with full customs and Certificate of Origin paperwork. Every part ships with our standard <strong>24-month / 100,000 km warranty</strong>. Distributors looking to consolidate Audi, BMW, Mercedes-Benz, Volvo, Land Rover, and Tesla chassis parts into fewer containers can review full shipping and packaging tiers in our <a href="/guides/moq-lead-time-packaging-shipping-mingtu/">MOQ, Lead Time &amp; Incoterms Guide</a>.</p>
         <p>We sincerely thank all our partners who visited Booth 10.1 E83 in Frankfurt. To follow up on sample requests, OEM cross-reference matching, or container quotations, contact Sarah Song at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or visit our <a href="/guides/how-to-audit-chinese-control-arm-supplier/">12-Point Chinese Control Arm Supplier Audit Guide</a>.</p>
         """,
     },
@@ -451,7 +451,7 @@ NEWS_ARTICLES = [
 
         <h2>From Reverse Engineering to Export Packing Under One Roof</h2>
         <p>What truly surprises visiting European and North American buyers during a Ruian plant walkthrough is how tightly R&amp;D connects to mass production. When a distributor brings a new EV or luxury SUV control arm sample to our lab, our engineers perform 3D optical scanning, run Finite Element Analysis (FEA) to verify stress margins under heavy axle loads, cut new H13 forging dies in-house, and deliver first-article forged samples within <strong>20–35 days</strong>. Once approved, every production arm receives a permanent laser-etched traceability code linking it back to its raw billet heat number and T6 furnace cycle.</p>
-        <p>Before export dispatch, finished assemblies are packed in protective poly-bags, individual branded or neutral inner cartons, double-wall export master boxes, and ISPM-15 export pallets ready for Ningbo, Shanghai, or Guangzhou departure under FOB, CIF, EXW, or door-to-door DDP terms. Stocked SKUs ship from just <strong>MOQ 1 full carton</strong> with our standard <strong>24-month / 60,000 km warranty</strong> so importers can verify our craftsmanship on a trial order before scaling up.</p>
+        <p>Before export dispatch, finished assemblies are packed in protective poly-bags, individual branded or neutral inner cartons, double-wall export master boxes, and ISPM-15 export pallets ready for Ningbo, Shanghai, or Guangzhou departure under FOB, CIF, EXW, or door-to-door DDP terms. Stocked SKUs ship from just <strong>MOQ 1 full carton</strong> with our standard <strong>24-month / 100,000 km warranty</strong> so importers can verify our craftsmanship on a trial order before scaling up.</p>
 
         <h2>7,000+ SKUs Backed by Direct Factory Accountability</h2>
         <p>Over ten years of continuous die development have built a tooling archive of <strong>7,000+ suspension and steering SKUs</strong>—with <strong>1,837 verified SKUs published online</strong> as individual specification pages across <a href="/products/control-arms/">control arms</a>, <a href="/products/stabilizer-links/">stabilizer links</a>, <a href="/products/ball-joints/">ball joints</a>, <a href="/products/tie-rod-ends/">tie rod ends</a>, and <a href="/products/bushings/">bushings</a>. Whether you plan to audit our factory in person in Ruian or via live video walkthrough, explore our <a href="/visit-mt-factory/">Visit MT Factory</a> and <a href="/visit-mt-factory/quality-gate/">Quality Gate</a> pages or contact Sarah Song directly at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or WhatsApp <strong>+86-13587992001</strong> to schedule your inspection.</p>
@@ -491,7 +491,7 @@ NEWS_ARTICLES = [
           <li><strong>1,000,000+ Cycle Fatigue &amp; Pull-Out Testing:</strong> Validates structural arm life and upgraded ball-joint retention under heavy EV load spectra.</li>
           <li><strong>Upgraded Elastomers &amp; Weather Sealing:</strong> High-durometer natural rubber bushings and multi-lip CR dust boots combat premature squeaking and tearing.</li>
         </ul>
-        <p>Distributors positioning for the EV service wave can source stocked EV control arms directly from MingTu starting at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 60,000 km warranty</strong> and 20–35 day rapid ODM tooling for emerging platforms. Contact Sarah Song at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) to request our complete EV cross-reference spreadsheet and container rates.</p>
+        <p>Distributors positioning for the EV service wave can source stocked EV control arms directly from MingTu starting at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 100,000 km warranty</strong> and 20–35 day rapid ODM tooling for emerging platforms. Contact Sarah Song at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) to request our complete EV cross-reference spreadsheet and container rates.</p>
         """,
     },
     {
@@ -558,7 +558,7 @@ NEWS_ARTICLES = [
         <p>Across the UAE, Saudi Arabia, Norway, Germany, Mexico, Uzbekistan, and Latin America, independent repair garages face long dealer backorders and steep dealership markups whenever a Zeekr, NIO, Li Auto, Hongqi, or BYD requires collision or wear-and-tear suspension replacement. Distributors who stock OE-matched forged aluminum control arms early capture high-margin workshop loyalty before generic aftermarket competition crowds the category. Because these luxury electric sedans and EREV SUVs carry 2,000–2,600 kg curb weights and complex air-suspension multi-link geometries, workshops refuse flimsy cast substitutes and specifically ask for forged aluminum replacements with OE-spec bushings and ball joints.</p>
 
         <h2>Built to the Exact Same IATF 16949 Standard as Our European &amp; Tesla Lines</h2>
-        <p>Many emerging EV parts on the market come from small job shops with unverified castings and inconsistent rubber bushings. Every SKU in MingTu's 2026 Chinese NEV launch is produced in-house inside our <strong>30,000 m&sup2; IATF 16949:2016 certified plant</strong> (NQA Cert #0559540, valid to Dec 19, 2027) using certified 6061-T6 and 6082-T6 forged aluminum, in-house T6 heat treatment, 3-step anti-corrosion surface finishing, and 3D CMM dimensional auditing—backed by our standard <strong>24-month / 60,000 km warranty</strong> and laser-etched lot traceability.</p>
+        <p>Many emerging EV parts on the market come from small job shops with unverified castings and inconsistent rubber bushings. Every SKU in MingTu's 2026 Chinese NEV launch is produced in-house inside our <strong>30,000 m&sup2; IATF 16949:2016 certified plant</strong> (NQA Cert #0559540, valid to Dec 19, 2027) using certified 6061-T6 and 6082-T6 forged aluminum, in-house T6 heat treatment, 3-step anti-corrosion surface finishing, and 3D CMM dimensional auditing—backed by our standard <strong>24-month / 100,000 km warranty</strong> and laser-etched lot traceability.</p>
 
         <h2>Private-Label Packaging, Mixed Container Consolidation &amp; Export Support</h2>
         <p>Distributors do not need to order full containers of Chinese EV arms alone to get started. Because stocked NEV SKUs share our standard <strong>MOQ 1 full carton</strong> policy, you can pack Hongqi, Zeekr, NIO, and Li Auto forged arms right alongside fast-moving Audi, BMW, Mercedes-Benz, and Tesla SKUs in one shipment—complete with laser-etched brand logos, custom retail boxes, Certificate of Origin paperwork, and FOB Ningbo/Shanghai, CIF, EXW, or door-to-door DDP delivery.</p>
@@ -603,7 +603,7 @@ NEWS_ARTICLES = [
         <p>Running an in-house mould-making and refurbishment shop does more than protect ongoing batch consistency—it gives B2B buyers direct control over new-product launches. Instead of queuing behind external die makers, our 30+ R&amp;D engineers move straight from 3D sample scanning and FEA simulation to CNC die sinking and first-article forging trials in <strong>20–35 days</strong>. And when an existing die needs a rapid tune-up between high-volume container runs, refurbishment happens inside the same 30,000 m&sup2; building without delaying shipping schedules.</p>
 
         <h2>What Tooling Discipline Means for Your Brand &amp; Warranty Rate</h2>
-        <p>When you buy forged control arms from MingTu in year one and reorder the same SKU in year four, strict mould maintenance guarantees that batch #40 matches batch #1 in wall thickness, weight, grain structure, and ±0.02mm CNC finish. That repeatability is the hidden foundation behind our <strong>1,000,000+ cycle fatigue validation</strong> and <strong>24-month / 60,000 km warranty</strong>. Learn how to evaluate tooling discipline during your own factory audit in our <a href="/guides/how-to-audit-chinese-control-arm-supplier/">12-Point Chinese Control Arm Supplier Audit Checklist</a>.</p>
+        <p>When you buy forged control arms from MingTu in year one and reorder the same SKU in year four, strict mould maintenance guarantees that batch #40 matches batch #1 in wall thickness, weight, grain structure, and ±0.02mm CNC finish. That repeatability is the hidden foundation behind our <strong>1,000,000+ cycle fatigue validation</strong> and <strong>24-month / 100,000 km warranty</strong>. Learn how to evaluate tooling discipline during your own factory audit in our <a href="/guides/how-to-audit-chinese-control-arm-supplier/">12-Point Chinese Control Arm Supplier Audit Checklist</a>.</p>
         """,
     },
     {
@@ -634,7 +634,7 @@ NEWS_ARTICLES = [
         <p>One of the biggest advantages of meeting MingTu at international trade shows is what happens after the exhibition ends: complete manufacturing transparency. Because our <strong>30,000 m&sup2; vertically integrated facility</strong> in Ruian houses our 650T–3,000T forging presses, in-house T6 heat treatment, 40+ sets of 4/5-axis CNC centers, and 3D CMM testing lab under one roof, buyers we meet in Shanghai, Frankfurt, or Dubai routinely follow up with an on-site audit or live video shop-floor tour to confirm every specification firsthand.</p>
 
         <h2>From First Handshake to Multi-Year Container Programs</h2>
-        <p>Many of our closest wholesale partners first met Sarah Song and our engineering team at an Automechanika booth with a small list of problem SKUs—parts where their previous vendor struggled with late lead times, inconsistent bushing fitment, or high warranty claims. By starting with a low-risk trial order (<strong>MOQ 1 full carton</strong> for stocked SKUs), verifying ±0.02mm CNC fitment in their own workshops, and scaling into private-label container shipments backed by our <strong>IATF 16949:2016</strong> quality system (NQA Cert #0559540, valid to Dec 19, 2027) and <strong>24-month / 60,000 km warranty</strong>, those first booth conversations grew into multi-year strategic partnerships.</p>
+        <p>Many of our closest wholesale partners first met Sarah Song and our engineering team at an Automechanika booth with a small list of problem SKUs—parts where their previous vendor struggled with late lead times, inconsistent bushing fitment, or high warranty claims. By starting with a low-risk trial order (<strong>MOQ 1 full carton</strong> for stocked SKUs), verifying ±0.02mm CNC fitment in their own workshops, and scaling into private-label container shipments backed by our <strong>IATF 16949:2016</strong> quality system (NQA Cert #0559540, valid to Dec 19, 2027) and <strong>24-month / 100,000 km warranty</strong>, those first booth conversations grew into multi-year strategic partnerships.</p>
 
         <h2>Meet Us at Our Next Exhibition—or Visit Ruian Anytime</h2>
         <p>Whether you want to book a private booth meeting at the next Automechanika Frankfurt, Dubai, or Shanghai—or schedule a direct factory tour at No. 655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang—our doors are always open. Reach out to Sarah Song via <a href="/contact-us-now/">our contact page</a>, email <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>), or message WhatsApp <strong>+86-13587992001</strong>.</p>
@@ -703,7 +703,7 @@ GEO_GUIDES = [
               <tr><td><strong>09</strong></td><td>Surface &amp; Salt-Spray QA</td><td>Sand-blasting, passivation line &amp; ASTM B117 chamber</td><td>Sa 2.5 blast + passivation achieving 720–1,000h+ salt spray</td></tr>
               <tr><td><strong>10</strong></td><td>Bushing &amp; Boot Quality</td><td>Durometer tests, pull-apart bond tests, CR/PU boots</td><td>Virgin NR rubber, zero delamination, dual-clip dust seals</td></tr>
               <tr><td><strong>11</strong></td><td>PPAP Level 3 &amp; Traceability</td><td>Sample PPAP package + laser-etched batch codes</td><td>Part-level laser lot traceability linked to raw billet heat number</td></tr>
-              <tr><td><strong>12</strong></td><td>Warranty &amp; Export Terms</td><td>Written warranty policy + export CO / Incoterms</td><td>24-month / 60,000 km warranty, clear FOB/CIF/DDP, low trial MOQ</td></tr>
+              <tr><td><strong>12</strong></td><td>Warranty &amp; Export Terms</td><td>Written warranty policy + export CO / Incoterms</td><td>24-month / 100,000 km warranty, clear FOB/CIF/DDP, low trial MOQ</td></tr>
             </tbody>
           </table>
         </div>
@@ -939,7 +939,7 @@ GEO_GUIDES = [
             "Zhejiang MingTu supports low-risk B2B ordering starting at MOQ 1 full carton for stocked SKUs "
             "(7–15 days dispatch) and 200 pcs per SKU for custom ODM production runs (30–45 days; new mold "
             "first-article samples in 20–35 days). We provide neutral or private-label laser etching & custom "
-            "boxes, a 24-month / 60,000 km warranty, and FOB, CIF, EXW, or door-to-door DDP shipping worldwide."
+            "boxes, a 24-month / 100,000 km warranty, and FOB, CIF, EXW, or door-to-door DDP shipping worldwide."
         ),
         "body_html": """
         <h2>What Is MingTu's Minimum Order Quantity (MOQ) for Wholesale Buyers?</h2>
@@ -1004,9 +1004,9 @@ GEO_GUIDES = [
           </table>
         </div>
 
-        <h2>How Does MingTu's 24-Month / 60,000 km Warranty &amp; Export Documentation Work?</h2>
+        <h2>How Does MingTu's 24-Month / 100,000 km Warranty &amp; Export Documentation Work?</h2>
         <div class="geo-answer-box">
-          <strong>Direct Answer:</strong> Every MingTu suspension component is covered by a 24-month or 60,000 km warranty against manufacturing defects, supported by commercial invoices, packing lists, Bill of Lading, Certificate of Origin (CO / Form E / EUR.1 guidance), and optional pre-shipment inspection reports.
+          <strong>Direct Answer:</strong> Every MingTu suspension component is covered by a 24-month or 100,000 km warranty against manufacturing defects, supported by commercial invoices, packing lists, Bill of Lading, Certificate of Origin (CO / Form E / EUR.1 guidance), and optional pre-shipment inspection reports.
         </div>
         <p>In the rare event of a verified manufacturing defect, simply send a photograph of the laser-etched batch code and defect description to Sarah Song. Approved claims are credited or replaced immediately in your next shipment with zero bureaucratic friction. Ready to price your next order? Build your part list in our <a href="/products/">searchable online catalog</a> or send your OE Excel sheet directly to <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or WhatsApp <strong>+86-13587992001</strong> for a 24-hour factory quotation.</p>
 

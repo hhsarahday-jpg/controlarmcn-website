@@ -98,7 +98,7 @@ html = f"""<!DOCTYPE html>
       <div class="stat"><b>30,000 m&sup2;</b><span>Integrated Plant</span></div>
       <div class="stat"><b>650T&ndash;3,000T</b><span>Hot Forging Presses</span></div>
       <div class="stat"><b>40+ Sets</b><span>4/5-Axis CNC (&plusmn;0.02mm)</span></div>
-      <div class="stat"><b>24 Mo / 60k km</b><span>Factory Warranty</span></div>
+      <div class="stat"><b>24 Mo / 100k km</b><span>Factory Warranty</span></div>
     </div>
   </div>
 
@@ -120,7 +120,7 @@ html = f"""<!DOCTYPE html>
         <li><strong>MOQ:</strong> 1 full carton (stocked SKUs) / 200 pcs (ODM)</li>
         <li><strong>Lead Time:</strong> 7&ndash;15 days (stocked) / 30&ndash;45 days (production)</li>
         <li><strong>Custom Tooling:</strong> 20&ndash;35 days first-article sample</li>
-        <li><strong>Shipping:</strong> FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW</li>
+        <li><strong>Shipping:</strong> FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW (35+ countries across Europe, North &amp; South America, Middle East, Asia &amp; Africa)</li>
         <li><strong>Email:</strong> sarah@controlarmcn.com &bull; sarah@zjmingtu.com</li>
         <li><strong>WhatsApp:</strong> +86-13587992001 &bull; <strong>Tel:</strong> +86-577-66751198</li>
       </ul>

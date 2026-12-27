@@ -29,6 +29,8 @@ from phase5_content import (
     ES_CHINESE_EV,
     ES_PRODUCT_TYPES,
     ES_TO_EN,
+    EXPORT_REGIONS_EN,
+    EXPORT_REGIONS_ES,
     HREFLANG_PAIRS,
     TESTIMONIALS_EN,
     TESTIMONIALS_ES,
@@ -1039,15 +1041,30 @@ def write_page(rel_path, html_str):
 # ==========================================================================
 def render_trust_strip(lang="en"):
     is_es = (lang == "es")
-    export_placeholder = (
-        "Exportado a: [Lista de Pa&iacute;ses por Confirmar]"
+    export_pill = (
+        "Exportado a 35+ Pa&iacute;ses en 6 Regiones"
         if is_es
-        else "Exported to: [Country List Pending Confirmation]"
+        else "Exported to 35+ Countries Worldwide"
     )
     since_lbl = "Desde 2015 &bull; Planta 30,000 m&sup2;" if is_es else "Since 2015 &bull; 30,000 m&sup2; Plant"
     cert1 = "IATF 16949:2016 (NQA #0559540 — Ver Certificado)" if is_es else "IATF 16949:2016 (NQA #0559540 — View Scan)"
     cert2 = "ISO 14001:2015 (Ver Certificado)" if is_es else "ISO 14001:2015 (View Scan)"
     cert3 = "ISO 45001:2018 (Ver Certificado)" if is_es else "ISO 45001:2018 (View Scan)"
+    regions = EXPORT_REGIONS_ES if is_es else EXPORT_REGIONS_EN
+    regions_html = "\n".join(
+        f'<div class="export-region-item"><strong>{esc(rname)}</strong><span>{esc(countries)}</span></div>'
+        for rname, countries in regions
+    )
+    export_box_title = (
+        "Exportamos a M&aacute;s de 35 Pa&iacute;ses en 6 Regiones"
+        if is_es
+        else "Exported to 35+ Countries Across 6 Regions"
+    )
+    export_box_sub = (
+        "FOB Ningbo / Shanghai / Guangzhou &bull; CIF &bull; DDP &bull; EXW"
+        if is_es
+        else "Global B2B Distribution &bull; FOB / CIF / DDP / EXW"
+    )
     booths = [
         ("news-1", "Automechanika Shanghai — Booth Hall 3, K67", "Automechanika Shanghai (Hall 3, K67)"),
         ("news-2", "Automechanika Frankfurt — Booth 10.1 E83", "Automechanika Frankfurt (10.1 E83)"),
@@ -1075,7 +1092,16 @@ def render_trust_strip(lang="en"):
             <span>{cert3}</span>
           </a>
           <span class="trust-pill-meta"><strong>{since_lbl}</strong></span>
-          <span class="trust-pill-meta">{export_placeholder}</span>
+          <span class="trust-pill-meta trust-pill-verified">{export_pill}</span>
+        </div>
+        <div class="export-markets-box">
+          <div class="export-markets-head">
+            <span class="export-markets-title">{export_box_title}</span>
+            <span class="export-markets-sub">{export_box_sub}</span>
+          </div>
+          <div class="export-regions-grid">
+            {regions_html}
+          </div>
         </div>
         <div class="booth-strip">
           {booth_html}
@@ -1293,16 +1319,19 @@ def build_home(canonical_path="/"):
       <div class="container">
         <div class="grid-2" style="align-items:center;">
           <div>
-            <span class="section-eyebrow">About Zhejiang MingTu Auto Parts Co., Ltd.</span>
-            <h2>An Engineering Powerhouse Built for Global Suspension Supply</h2>
+            <span class="section-eyebrow">About Us &bull; Zhejiang MingTu Auto Parts Co., Ltd.</span>
+            <h2>Proven in China&rsquo;s Domestic Market, Trusted for Global Suspension Supply</h2>
             <p>
-              Founded in 2015 in Ruian, Zhejiang, China, <strong>Zhejiang MingTu Auto Parts Co., Ltd. (MT)</strong> specializes exclusively in high-performance forged aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings—with 7,000+ SKUs serving the global automotive aftermarket and OEM sectors.
+              We are a Chinese manufacturer whose business has grown from the domestic market. We already have a substantial business in China, and our products enjoy a strong reputation there, with agents established in major cities across the country.
             </p>
             <p>
-              Our 30,000 m&sup2; facility integrates 650T&ndash;3,000T precision forging presses, over 40 sets of 4-axis and 5-axis CNC machining centers, in-house T6 heat treatment, and a full metallurgical lab operating strictly under <strong>IATF 16949:2016</strong>.
+              We believe this is an important indication of the reliability and consistency of our products. A factory that has served the Chinese domestic market for many years, with consistent quality and responsibility, has been tested by long-term local demand. By contrast, a factory that produces only for export may not always demonstrate the same level of quality consistency.
             </p>
             <p>
-              We also run a <strong>Closed-Loop Aluminum Recycling</strong> program recovering 100% of our CNC aluminum scrap for a cleaner, more cost-efficient supply chain.
+              Therefore, our existing presence in China also reflects the stability and reliability of our manufacturing. New and existing customers from all over the world are welcome to contact us with confidence.
+            </p>
+            <p>
+              Founded in 2015 in Ruian, Zhejiang, China, <strong>Zhejiang MingTu Auto Parts Co., Ltd. (MT)</strong> operates a 30,000 m&sup2; facility integrating 650T&ndash;3,000T precision forging presses, over 40 sets of 4-axis and 5-axis CNC machining centers, in-house T6 heat treatment, and a full metallurgical lab operating strictly under <strong>IATF 16949:2016</strong> across 7,000+ SKUs of forged aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings.
             </p>
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
               <a class="btn btn-primary" href="/visit-mt-factory/">Visit Our Factory</a>
@@ -1395,7 +1424,7 @@ def build_home(canonical_path="/"):
           <div class="grid-2" style="gap:16px;">
             <div class="card"><div class="card-body"><h3>Direct Factory Access</h3><p style="font-size:14px; margin:0;">No trading company middlemen. Factory-direct pricing and direct engineering communication.</p></div></div>
             <div class="card"><div class="card-body"><h3>Custom ODM / OEM R&amp;D</h3><p style="font-size:14px; margin:0;">Develop new forged control arms from your samples or 3D drawings in just 20&ndash;35 days first-article.</p></div></div>
-            <div class="card"><div class="card-body"><h3>24-Month Warranty</h3><p style="font-size:14px; margin:0;">24-month or 60,000 km quality warranty against manufacturing defects with PPAP Level 3 support.</p></div></div>
+            <div class="card"><div class="card-body"><h3>24-Month Warranty</h3><p style="font-size:14px; margin:0;">24-month or 100,000 km quality warranty against manufacturing defects with PPAP Level 3 support.</p></div></div>
             <div class="card"><div class="card-body"><h3>Global Export Logistics</h3><p style="font-size:14px; margin:0;">Experienced with FOB, CIF, DDP, and EXW shipments via Ningbo, Shanghai, and Guangzhou.</p></div></div>
           </div>
         </div>
@@ -1803,7 +1832,7 @@ def build_brand_page(b):
             <div class="prose">
               <span class="section-eyebrow">OEM-Grade Replacement Coverage</span>
               <h2>Precision Forged &amp; Stamped Suspension Solutions for {esc(brand)}</h2>
-              <p>As part of our 7,000+ SKU catalog, Zhejiang MingTu manufactures OEM-spec control arms, stabilizer links, ball joints, tie rod ends, and bushings covering major {esc(brand)} passenger cars, SUVs, and commercial platforms. Every unit is built under our IATF 16949 quality system with &plusmn;0.02mm CNC accuracy and 24-month / 60,000 km warranty coverage.</p>
+              <p>As part of our 7,000+ SKU catalog, Zhejiang MingTu manufactures OEM-spec control arms, stabilizer links, ball joints, tie rod ends, and bushings covering major {esc(brand)} passenger cars, SUVs, and commercial platforms. Every unit is built under our IATF 16949 quality system with &plusmn;0.02mm CNC accuracy and 24-month / 100,000 km warranty coverage.</p>
               <p>Stocked SKUs are available with low MOQ starting from <strong>1 full carton</strong>, while custom private-label branding and new mold development take just 30&ndash;45 days.</p>
             </div>
           </div>
@@ -1859,7 +1888,7 @@ def build_brand_page(b):
                         "additionalProperty": [
                             {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016"},
                             {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
-                            {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 60,000 km"},
+                            {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 100,000 km"},
                             {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked)"},
                         ],
                     },
@@ -1988,7 +2017,7 @@ def build_brand_page(b):
             </div>
             <div class="geo-fact-item">
               <dt>MOQ, Warranty &amp; Branding</dt>
-              <dd>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) &bull; 24-month / 60,000 km warranty &bull; Laser private label</dd>
+              <dd>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) &bull; 24-month / 100,000 km warranty &bull; Laser private label</dd>
             </div>
             <div class="geo-fact-item">
               <dt>Global Export &amp; Sample OE Ref</dt>
@@ -2009,7 +2038,7 @@ def build_brand_page(b):
         ),
         (
             f"What is the MOQ and warranty for wholesale {brand} forged control arms?",
-            f"For stocked {brand} SKUs, Minimum Order Quantity (MOQ) is just 1 full carton so importers and distributors can run low-risk trial orders. For custom ODM or new production runs, MOQ is 200 pieces per model. Every part carries a 24-month or 60,000 km warranty against manufacturing defects.",
+            f"For stocked {brand} SKUs, Minimum Order Quantity (MOQ) is just 1 full carton so importers and distributors can run low-risk trial orders. For custom ODM or new production runs, MOQ is 200 pieces per model. Every part carries a 24-month or 100,000 km warranty against manufacturing defects.",
         ),
         (
             f"Are MingTu {brand} control arms compatible with OEM bushings and ball joints?",
@@ -2197,7 +2226,7 @@ def build_faqs():
             ("What is the standard lead time for a bulk order?",
              "Standard lead time is 7–45 days depending on whether models are pulled from ready stock or scheduled for a dedicated forging run and your total order volume."),
             ("What is your product warranty policy?",
-             "We provide a 24-month or 60,000 km warranty against manufacturing defects."),
+             "We provide a 24-month or 100,000 km warranty against manufacturing defects."),
         ]),
         ("Logistics & International Export", [
             ("Which shipping and Incoterms do you support?",
@@ -2950,7 +2979,7 @@ def build_part_page(row, brand_info, related_rows):
         {"@type": "PropertyValue", "name": "Mounting Position", "value": desc_raw or pos_text},
         {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016 (NQA #0559540)"},
         {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
-        {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 60,000 km"},
+        {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 100,000 km"},
         {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked) / 200 pcs (ODM)"},
     ]
     product_ld = {
@@ -3024,7 +3053,7 @@ def build_part_page(row, brand_info, related_rows):
             </div>
 
             <div class="part-guarantees">
-              <div><strong>Warranty:</strong> 24 Months / 60,000 km</div>
+              <div><strong>Warranty:</strong> 24 Months / 100,000 km</div>
               <div><strong>MOQ:</strong> 1 Carton (Stocked) / 200 pcs ODM</div>
               <div><strong>Lead Time:</strong> 7&ndash;45 Days (FOB / CIF / DDP / EXW)</div>
               <div><strong>Precision:</strong> &plusmn;0.02mm 5-Axis CNC &amp; 3D CMM</div>
@@ -3052,7 +3081,7 @@ def build_part_page(row, brand_info, related_rows):
               <tr><th scope="row">Manufacturing Process</th><td>{esc(process_text)}</td></tr>
               <tr><th scope="row">Vehicle Fitment (Models &amp; Years)</th><td>{esc(app_raw)}</td></tr>
               <tr><th scope="row">Quality Certification</th><td>IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 &amp; ISO 45001:2018</td></tr>
-              <tr><th scope="row">Product Warranty</th><td>24 Months or 60,000 km against manufacturing defects</td></tr>
+              <tr><th scope="row">Product Warranty</th><td>24 Months or 100,000 km against manufacturing defects</td></tr>
               <tr><th scope="row">MOQ, Lead Time &amp; Incoterms</th><td>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM production) &bull; 7&ndash;45 days lead time &bull; FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW</td></tr>
               <tr><th scope="row">Factory Direct Contact</th><td>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a> / <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a> &bull; WhatsApp <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">+86-13587992001</a> &bull; Tel <a href="tel:+8657766751198">+86-577-66751198 / 66751197</a></td></tr>
             </tbody>
@@ -3534,7 +3563,7 @@ def build_chinese_ev_page():
           <p>Chinese electric vehicles and extended-range electric SUVs (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng, and Leapmotor) are entering European, Middle Eastern, Latin American, and CIS workshops in record numbers. Because these platforms pair 2,000&ndash;2,600 kg battery curb weights with multi-link aluminum double-wishbone suspensions and instant electric motor torque, generic gravity-cast aftermarket parts suffer premature fatigue cracking and bushing tearing.</p>
           <p>At <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong>, our Chinese EV control arms follow the exact same engineering discipline as our <a href="/products/tesla-suspension-parts/">Tesla Model 3/Y/S/X</a> and German luxury lines: certified <strong>6061-T6 and 6082-T6 forged aluminum billets</strong>, closed-die hot forging on <strong>650T&ndash;3,000T presses</strong>, <strong>in-house T6 heat treatment</strong>, <strong>&plusmn;0.02mm 4/5-axis CNC machining</strong>, 3-step Sa 2.5 sand blasting &amp; acid passivation (720&ndash;1,000h+ ASTM B117 salt spray), and 3D CMM verification.</p>
           <h2>Rapid 20&ndash;35 Day ODM Tooling for New EV Models</h2>
-          <p>Need a BYD, Xpeng, Zeekr, NIO, or Xiaomi EV control arm that is not yet widely available in your local aftermarket? Our <strong>30+ R&amp;D engineers</strong> perform 3D optical scanning, Finite Element Analysis (FEA), and in-house forging die sinking to deliver first-article forged samples in <strong>20&ndash;35 days</strong>. Stocked EV SKUs start at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 60,000 km warranty</strong> and global FOB, CIF, EXW, or door-to-door DDP logistics.</p>
+          <p>Need a BYD, Xpeng, Zeekr, NIO, or Xiaomi EV control arm that is not yet widely available in your local aftermarket? Our <strong>30+ R&amp;D engineers</strong> perform 3D optical scanning, Finite Element Analysis (FEA), and in-house forging die sinking to deliver first-article forged samples in <strong>20&ndash;35 days</strong>. Stocked EV SKUs start at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 100,000 km warranty</strong> and global FOB, CIF, EXW, or door-to-door DDP logistics.</p>
         </div>
       </div>
     </section>
@@ -3993,7 +4022,7 @@ def build_es_home():
           </div>
           <div class="spec-item">
             <div class="spec-val">24<span> Meses</span></div>
-            <div class="spec-label">Garant&iacute;a o 60,000 km</div>
+            <div class="spec-label">Garant&iacute;a o 100,000 km</div>
           </div>
         </div>
       </div>
@@ -4002,6 +4031,18 @@ def build_es_home():
     {render_trust_strip("es")}
 
     <section class="section">
+      <div class="container">
+        <div class="prose" style="max-width:920px;">
+          <span class="section-eyebrow">Sobre Nosotros &bull; Zhejiang MingTu Auto Parts Co., Ltd.</span>
+          <h2>Respaldados por el Mercado Interno Chino y Confiables para Clientes Globales</h2>
+          <p>Somos un fabricante chino cuyo negocio ha crecido desde el mercado interno. Contamos con una operaci&oacute;n s&oacute;lida en China, donde nuestros productos gozan de una excelente reputaci&oacute;n y disponemos de agentes establecidos en las principales ciudades del pa&iacute;s.</p>
+          <p>Creemos que esto constituye un indicador importante de la fiabilidad y consistencia de nuestros productos. Una f&aacute;brica que ha atendido al mercado interno chino durante muchos a&ntilde;os, con calidad constante y responsabilidad, ha sido puesta a prueba por la demanda local a largo plazo. En contraste, una f&aacute;brica que produce &uacute;nicamente para exportaci&oacute;n no siempre demuestra el mismo nivel de constancia en su calidad.</p>
+          <p>Por ello, nuestra presencia consolidada en China tambi&eacute;n refleja la estabilidad y confiabilidad de nuestra fabricaci&oacute;n. Invitamos con total confianza a clientes nuevos y actuales de todo el mundo a ponerse en contacto con nosotros.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header-row">
           <div>
@@ -4368,7 +4409,7 @@ def build_es_brand_page(eb):
     es_faqs = [
         (
             f"¿Cuál es el pedido mínimo (MOQ) y la garantía para brazos de control {brand_es}?",
-            f"Para referencias {brand_es} en inventario, el pedido mínimo (MOQ) es de solo 1 caja completa para facilitar pruebas de mercado. Para desarrollos ODM o lotes dedicados, el MOQ es de 200 piezas por modelo. Todos nuestros productos cuentan con garantía de fábrica de 24 meses o 60,000 km.",
+            f"Para referencias {brand_es} en inventario, el pedido mínimo (MOQ) es de solo 1 caja completa para facilitar pruebas de mercado. Para desarrollos ODM o lotes dedicados, el MOQ es de 200 piezas por modelo. Todos nuestros productos cuentan con garantía de fábrica de 24 meses o 100,000 km.",
         ),
         (
             f"¿Qué aleación y proceso utilizan en los brazos de suspensión {brand_es}?",
@@ -4542,7 +4583,7 @@ def build_es_product_type_page(pt):
         ),
         (
             f"¿Cuál es el pedido mínimo (MOQ) y la garantía en {pt['short_name'].lower()}?",
-            "Ofrecemos MOQ desde 1 caja completa en referencias en stock (200 piezas por modelo para producción dedicada/ODM) y garantía de fábrica de 24 meses o 60,000 km.",
+            "Ofrecemos MOQ desde 1 caja completa en referencias en stock (200 piezas por modelo para producción dedicada/ODM) y garantía de fábrica de 24 meses o 100,000 km.",
         ),
     ]
     faq_html = "\n".join(
@@ -4719,7 +4760,7 @@ def build_es_chinese_ev():
         <div class="prose" style="max-width:none;">
           <h2>Suministro Directo para Flotas BYD, Zeekr, NIO, Li Auto, Hongqi y Xpeng en M&eacute;xico, Latinoam&eacute;rica y Europa</h2>
           <p>El r&aacute;pido crecimiento de veh&iacute;culos el&eacute;ctricos chinos en M&eacute;xico, Brasil, Chile, Colombia, Espa&ntilde;a y Europa ha generado una fuerte demanda de repuestos de suspensi&oacute;n con calidad de equipo original. Sus bater&iacute;as de 2,000&ndash;2,600 kg y alto par instant&aacute;neo requieren <strong>brazos de control de aluminio forjado 6061-T6 / 6082-T6</strong> con tratamiento t&eacute;rmico T6 en planta y tolerancia CNC &plusmn;0.02 mm.</p>
-          <p>Zhejiang MingTu ofrece MOQ desde <strong>1 caja completa</strong> en referencias disponibles, desarrollo ODM de moldes nuevos en <strong>20&ndash;35 d&iacute;as</strong>, garant&iacute;a de <strong>24 meses / 60,000 km</strong> y env&iacute;os FOB, CIF, EXW o DDP.</p>
+          <p>Zhejiang MingTu ofrece MOQ desde <strong>1 caja completa</strong> en referencias disponibles, desarrollo ODM de moldes nuevos en <strong>20&ndash;35 d&iacute;as</strong>, garant&iacute;a de <strong>24 meses / 100,000 km</strong> y env&iacute;os FOB, CIF, EXW o DDP.</p>
         </div>
         <div style="margin-top:36px;">
           <span class="section-eyebrow">Preguntas Frecuentes</span>
@@ -5014,10 +5055,10 @@ Sitemap: {SITE_URL}/sitemap.xml
 
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
-> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 60,000 km warranty, and global DDP / FOB / CIF / EXW export.
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 100,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
 ## Company Fact Sheet
-Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated automotive chassis manufacturer operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / 200 pcs (ODM), 20–35 day first-article mold development, a 24-month / 60,000 km warranty, and FOB / CIF / EXW / DDP global shipping. Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
+Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated Chinese automotive chassis manufacturer whose business has grown from a substantial domestic business across China (with agents established in major cities nationwide). Operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / 200 pcs (ODM), 20–35 day first-article mold development, a 24-month / 100,000 km warranty, and FOB / CIF / EXW / DDP shipping exported to 35+ countries across Europe (Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia), North America (United States, Canada, Mexico), South America (Brazil, Argentina, Chile, Colombia, Peru), Middle East (United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), Asia (India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines), and Africa (South Africa, Egypt, Morocco). Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
 
 ## Product-Type Landing Pages & Chinese EV Program
 {chr(10).join(ptype_lines)}
