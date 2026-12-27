@@ -31,6 +31,27 @@ EN_TO_ES = {en: es for en, es in HREFLANG_PAIRS}
 ES_TO_EN = {es: en for en, es in HREFLANG_PAIRS}
 
 # ==========================================================================
+# VERIFIED GLOBAL EXPORT FOOTPRINT (~35+ / 38 COUNTRIES ACROSS 6 REGIONS)
+# ==========================================================================
+EXPORT_REGIONS_EN = [
+    ("Europe", "Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia"),
+    ("North America", "United States, Canada, Mexico"),
+    ("South America", "Brazil, Argentina, Chile, Colombia, Peru"),
+    ("Middle East", "United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain"),
+    ("Asia", "India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines"),
+    ("Africa", "South Africa, Egypt, Morocco"),
+]
+
+EXPORT_REGIONS_ES = [
+    ("Europa", "Alemania, Finlandia, Suiza, Italia, República Checa, Reino Unido, Francia, España, Países Bajos, Polonia, Suecia, Ucrania, Georgia"),
+    ("Norteamérica", "Estados Unidos, Canadá, México"),
+    ("Sudamérica", "Brasil, Argentina, Chile, Colombia, Perú"),
+    ("Medio Oriente", "Emiratos Árabes Unidos, Arabia Saudita, Catar, Kuwait, Omán, Baréin"),
+    ("Asia", "India, Pakistán, Bangladés, Indonesia, Tailandia, Vietnam, Malasia, Filipinas"),
+    ("África", "Sudáfrica, Egipto, Marruecos"),
+]
+
+# ==========================================================================
 # WHY MINGTU VS TYPICAL TRADERS COMPARISON TABLE (EN & ES)
 # ==========================================================================
 WHY_MINGTU_ROWS_EN = [
@@ -39,7 +60,7 @@ WHY_MINGTU_ROWS_EN = [
     ("CNC Machining Precision", "40+ sets of 4-axis & 5-axis CNC centers holding ±0.02mm bore & taper tolerances", "Subcontracted machining with loose fitment tolerances and alignment drift"),
     ("PPAP & Traceability", "Full PPAP Level 3 documentation + laser-etched batch codes tied to raw billet heat lots", "Generic commercial invoices with zero metallurgical or batch traceability"),
     ("Crack & Lab Inspection", "100% crack inspection, 3D CMM check, 1,000,000+ cycle fatigue & 1,000h+ salt-spray lab", "Visual spot checks only; defects discovered only after customer installation"),
-    ("Warranty & Commercial Terms", "24-month / 60,000 km factory warranty • MOQ 1 carton (stocked) • Direct factory pricing", "Unclear warranty claims • Trading-company markups & slow engineering support"),
+    ("Warranty & Commercial Terms", "24-month / 100,000 km factory warranty • MOQ 1 carton (stocked) • Direct factory pricing", "Unclear warranty claims • Trading-company markups & slow engineering support"),
 ]
 
 WHY_MINGTU_ROWS_ES = [
@@ -48,7 +69,7 @@ WHY_MINGTU_ROWS_ES = [
     ("Precisión CNC", "Más de 40 centros CNC de 4 y 5 ejes con tolerancia de ±0.02 mm en alojamientos y conos", "Mecanizado tercerizado con holguras que afectan la alineación"),
     ("PPAP y Trazabilidad", "Documentación PPAP Nivel 3 completa y código láser de lote trazable hasta el lingote", "Facturas genéricas sin trazabilidad metalúrgica ni respaldo técnico"),
     ("Inspección de Grietas y Lab", "Inspección de grietas al 100%, CMM 3D, fatiga >1,000,000 ciclos y cámara salina >1,000 h", "Solo revisión visual básica; fallas detectadas tras la instalación"),
-    ("Garantía y Condiciones", "Garantía de fábrica de 24 meses / 60,000 km • MOQ 1 caja (stock) • Precio directo de fábrica", "Reclamos de garantía lentos y márgenes ocultos de intermediarios"),
+    ("Garantía y Condiciones", "Garantía de fábrica de 24 meses / 100,000 km • MOQ 1 caja (stock) • Precio directo de fábrica", "Reclamos de garantía lentos y márgenes ocultos de intermediarios"),
 ]
 
 # ==========================================================================
@@ -134,7 +155,7 @@ ES_BRAND_PAGES = [
         "title": "Brazos de Control y Suspensión Tesla Model 3, Y, S y X | Zhejiang MingTu",
         "description": "Fabricante IATF 16949 de brazos de control de aluminio forjado 6061-T6 / 6082-T6 para Tesla Model 3, Model Y, Model S y Model X. 31 SKUs en línea, MOQ 1 caja.",
         "h1": "Brazos de Control y Piezas de Suspensión para Tesla (Model 3 / Y / S / X)",
-        "lead": "Brazos de control de aluminio forjado de alta resistencia diseñados para soportar el peso de baterías EV y el par instantáneo de Tesla, con mecanizado CNC ±0.02 mm y garantía de 24 meses / 60,000 km.",
+        "lead": "Brazos de control de aluminio forjado de alta resistencia diseñados para soportar el peso de baterías EV y el par instantáneo de Tesla, con mecanizado CNC ±0.02 mm y garantía de 24 meses / 100,000 km.",
         "models_es": "Tesla Model 3 (5YJ3), Model Y (5YJY), Model S (5YJS) y Model X (5YJX)",
         "prose_html": """
         <h2>Ingeniería de Aluminio Forjado para el Alto Desgaste de Suspensión en Vehículos Tesla</h2>
@@ -163,7 +184,7 @@ ES_BRAND_PAGES = [
         <ul>
           <li><strong>Compatibilidad OE 1:1:</strong> Verificación tridimensional en máquina CMM 3D y precisión CNC ±0.02 mm.</li>
           <li><strong>Bujes Hidráulicos y Reforzados:</strong> Opciones con buje hidráulico OE o caucho sólido reforzado (HD) para carreteras exigentes en Latinoamérica y Europa.</li>
-          <li><strong>Garantía y Consolidación:</strong> 24 meses / 60,000 km de garantía y MOQ desde 1 caja en inventario disponible.</li>
+          <li><strong>Garantía y Consolidación:</strong> 24 meses / 100,000 km de garantía y MOQ desde 1 caja en inventario disponible.</li>
         </ul>
         """,
     },
@@ -201,7 +222,7 @@ ES_BRAND_PAGES = [
         <ul>
           <li><strong>Control Total en Planta Propia (30,000 m&sup2;):</strong> Forjado 650T–3,000T, tratamiento T6 interno, mecanizado CNC de 4/5 ejes (±0.02 mm) e inspección CMM 3D.</li>
           <li><strong>Protección Anticorrosiva:</strong> Acabado pasivado probado 720–1,000+ horas en cámara salina ASTM B117.</li>
-          <li><strong>Condiciones B2B Flexibles:</strong> MOQ desde 1 caja en stock, garantía de 24 meses / 60,000 km y logística global FOB / CIF / DDP.</li>
+          <li><strong>Condiciones B2B Flexibles:</strong> MOQ desde 1 caja en stock, garantía de 24 meses / 100,000 km y logística global FOB / CIF / DDP.</li>
         </ul>
         """,
     },
@@ -230,7 +251,7 @@ ES_PRODUCT_TYPES = [
           <li><strong>Tratamiento Térmico T6 Propio:</strong> Control térmico automatizado y prueba de dureza Brinell en planta.</li>
           <li><strong>Mecanizado CNC de 4 y 5 Ejes (40+ Centros):</strong> Tolerancia de ±0.02 mm en alojamientos de bujes y conos de rótula.</li>
           <li><strong>Tratamiento Superficial de 3 Pasos:</strong> Granallado Sa 2.5, acabado vibratorio y pasivado ácido con resistencia de 720–1,000+ horas en prueba salina ASTM B117.</li>
-          <li><strong>Condiciones Comerciales B2B:</strong> MOQ 1 caja completa en stock / 200 pzas ODM, garantía de 24 meses / 60,000 km y envíos FOB, CIF, EXW o DDP.</li>
+          <li><strong>Condiciones Comerciales B2B:</strong> MOQ 1 caja completa en stock / 200 pzas ODM, garantía de 24 meses / 100,000 km y envíos FOB, CIF, EXW o DDP.</li>
         </ul>
         """,
     },
@@ -270,7 +291,7 @@ ES_PRODUCT_TYPES = [
         <ul>
           <li><strong>Verificación 3D CMM y Detección de Grietas:</strong> Garantía de acople 1:1 en manguetas de aluminio y hierro fundido.</li>
           <li><strong>Tornillería Completa Incluida:</strong> Suministradas con tuercas autoblocantes, seguros y pernos anticorrosivos según especificación OE.</li>
-          <li><strong>Respaldo Directo de Fábrica:</strong> Garantía de 24 meses / 60,000 km y MOQ desde 1 caja en stock.</li>
+          <li><strong>Respaldo Directo de Fábrica:</strong> Garantía de 24 meses / 100,000 km y MOQ desde 1 caja en stock.</li>
         </ul>
         """,
     },
