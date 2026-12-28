@@ -1874,24 +1874,8 @@ def build_brand_page(b):
                 {
                     "@type": "ListItem",
                     "position": idx,
-                    "item": {
-                        "@type": "Product",
-                        "name": f"{r['mt']} {r['item']} ({r['desc']}) for {r['app']}",
-                        "sku": r["mt"],
-                        "mpn": oe_primary or r["mt"],
-                        "url": f"{SITE_URL}{part_url}",
-                        "material": "Forged 6061-T6 / 6082-T6 Aluminum Alloy",
-                        "description": r.get("alt") or f"{r['item']} {r['desc']} — OE {r['oe']}",
-                        "image": f"{SITE_URL}{r['img']}",
-                        "brand": {"@type": "Brand", "name": "MingTu"},
-                        "manufacturer": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
-                        "additionalProperty": [
-                            {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016"},
-                            {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
-                            {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 100,000 km"},
-                            {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked)"},
-                        ],
-                    },
+                    "url": f"{SITE_URL}{part_url}",
+                    "name": f"{brand} {r['item']} OE {oe_primary or r['mt']} (MT {r['mt']})",
                 }
             )
 
@@ -2112,6 +2096,9 @@ def build_brand_page(b):
                 "height": 900,
                 "caption": icon_alt,
                 "creditText": "Zhejiang MingTu Auto Parts Co., Ltd.",
+                "copyrightNotice": "© Zhejiang MingTu Auto Parts Co., Ltd.",
+                "license": f"{SITE_URL}/contact-us-now/",
+                "acquireLicensePage": f"{SITE_URL}/contact-us-now/",
                 "creator": {"@type": "Organization", "name": "Zhejiang MingTu Auto Parts Co., Ltd."},
             },
         }
