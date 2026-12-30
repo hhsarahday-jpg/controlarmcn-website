@@ -34,7 +34,7 @@ PRODUCT_TYPES = [
         "item_matches": ["Control Arm"],
         "hero_img": "home-cap-1",
         "title": "Forged Aluminum Control Arms Manufacturer (6061-T6 / 6082-T6) | MingTu",
-        "description": "IATF 16949 forged aluminum control arms factory in China. 1,284+ online SKUs (7,000+ total) for Tesla, BMW, Audi, Mercedes, Land Rover & Volvo. MOQ 1 carton.",
+        "description": "IATF 16949 forged aluminum control arm factory in China. 1,284+ SKUs for Tesla, BMW, Audi, Mercedes & Volvo. Stocked MOQ 1 carton, ODM 100 pcs.",
         "h1": "Forged Aluminum Control Arms — OEM & Aftermarket Wholesale Manufacturer",
         "lead": (
             "Hot-forged 6061-T6, 6082-T6, and 7075 aluminum control arms engineered on 650T–3,000T presses "
@@ -48,7 +48,7 @@ PRODUCT_TYPES = [
             ("Surface & Corrosion Protection", "3-step Sa 2.5 sand blasting, vibratory deburring, and acid passivation / anodizing (720–1,000h+ ASTM B117 salt spray)"),
             ("Dynamic & Static Testing", "1,000,000+ cycle fatigue endurance, 3D CMM full-dimension check, ball-joint pull-out & crack inspection"),
             ("Certifications", "IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 & ISO 45001:2018"),
-            ("MOQ & Lead Time", "MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM production) • 7–45 days • FOB / CIF / DDP / EXW"),
+            ("MOQ & Lead Time", "MOQ 1 full carton (stocked) / 100 pcs ODM (control arms) • 7–45 days • FOB / CIF / DDP / EXW"),
         ],
         "body_html": """
         <h2>Why Forged Aluminum Control Arms Outperform Cast &amp; Stamped Replacements</h2>
@@ -82,7 +82,7 @@ PRODUCT_TYPES = [
             ("What aluminum alloys does Zhejiang MingTu use for forged control arms?",
              "We manufacture forged aluminum control arms primarily from 6061-T6, 6082-T6, and 7075 aluminum alloys depending on OEM structural specifications. All forgings undergo in-house T6 solution heat treatment and artificial aging for verified yield strength and fatigue durability."),
             ("What is the minimum order quantity (MOQ) for wholesale control arms?",
-             "For stocked SKUs, our MOQ is 1 full carton per part number so importers can consolidate mixed containers or validate quality with minimal inventory risk. For custom ODM or non-stocked production runs, MOQ is 200 pieces per SKU."),
+             "For stocked SKUs, MOQ is 1 full carton per part number for low-risk trial orders. For custom ODM production runs, MOQ is 100 pcs for control arms and 200 pcs for tie rod ends, stabilizer links, bushings, and ball joints."),
             ("How do you verify control arm fitment and dimensional accuracy?",
              "Every forging run is machined on 4-axis and 5-axis CNC centers to ±0.02mm tolerance and inspected via 3D Coordinate Measuring Machines (CMM) against OEM master CAD models and physical gauges, ensuring 1:1 bolt-on alignment without camber or caster drift."),
             ("Do MingTu control arms come with bushings and ball joints pre-installed?",
@@ -149,7 +149,7 @@ PRODUCT_TYPES = [
         "item_matches": ["Ball Joint"],
         "hero_img": "qual-2",
         "title": "Suspension Ball Joints Manufacturer (IATF 16949 OEM Spec) | MingTu",
-        "description": "IATF 16949 suspension ball joints manufacturer in China. Heavy-duty 40Cr studs, ±0.02mm CNC housings & pull-out tested for BMW, Mercedes, Audi, Land Rover & more.",
+        "description": "IATF 16949 suspension ball joints factory in China. 40Cr studs, ±0.02mm CNC housings & pull-out tested for BMW, Mercedes, Audi & more. ODM MOQ 200 pcs.",
         "h1": "Suspension Ball Joints — Precision Forged & Pull-Out Tested B2B Supply",
         "lead": (
             "Safety-critical upper and lower suspension ball joints engineered with forged alloy housings, "
@@ -310,7 +310,7 @@ PRODUCT_TYPES = [
 CHINESE_EV_PAGE = {
     "slug": "chinese-ev-suspension-parts",
     "title": "Chinese EV Suspension Parts Manufacturer — BYD, Zeekr, NIO, Li Auto, Hongqi & Xpeng | MingTu",
-    "description": "IATF 16949 forged aluminum control arms for Chinese EVs: BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi H5/H9/HS5 & Xpeng. 30+ new 2026 molds, MOQ 1 carton.",
+    "description": "IATF 16949 forged aluminum control arms for Chinese EVs: BYD, Zeekr 007, NIO, Li Auto L6, Hongqi & Xpeng. 30+ new 2026 molds, ODM MOQ 100 pcs.",
     "h1": "Chinese EV & NEV Suspension Parts — BYD, Zeekr, NIO, Li Auto, Hongqi & Xpeng",
     "lead": (
         "Factory-direct forged 6061-T6 & 6082-T6 aluminum control arms and multi-link chassis components "
@@ -362,7 +362,7 @@ NEWS_ARTICLES = [
         "category": "Trade Show Recap • Booth Hall 3, K67",
         "photo": "news-1",
         "title": "Automechanika Shanghai 2026 Recap: Booming Demand for Tesla & EV Control Arms",
-        "meta_desc": "Recap of Zhejiang MingTu at Automechanika Shanghai 2026 (Hall 3, Booth K67): surging global B2B demand for forged Tesla Model 3/Y/S/X and European control arms.",
+        "meta_desc": "Zhejiang MingTu at Automechanika Shanghai 2026 (Hall 3, K67): rising global B2B demand for forged Tesla Model 3/Y/S/X & European control arms.",
         "excerpt": "Highlights from Booth Hall 3, K67 showcasing heavy-duty EV forged aluminum arms for Tesla Model 3/Y/S/X and European platforms.",
         "body_html": """
         <p>Following four high-energy days at <strong>Automechanika Shanghai 2026 (Hall 3, Booth K67)</strong>, the international sales and engineering team at <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong> returned to our 30,000 m&sup2; Ruian factory with a clear message from the global aftermarket: demand for OEM-grade forged aluminum electric vehicle suspension components has entered a sustained multi-year expansion.</p>
@@ -393,7 +393,7 @@ NEWS_ARTICLES = [
         "category": "Trade Show Recap • Booth 10.1 E83",
         "photo": "news-2",
         "title": "Navigating the Future of Chassis Engineering: MingTu at Automechanika Frankfurt 2026",
-        "meta_desc": "Zhejiang MingTu recap from Automechanika Frankfurt 2026 (Booth 10.1 E83): European distributor partnerships, IATF 16949 metallurgy, and NEV chassis expansion.",
+        "meta_desc": "Zhejiang MingTu at Automechanika Frankfurt 2026 (Booth 10.1 E83): European distributor partnerships, IATF 16949 metallurgy & EV chassis expansion.",
         "excerpt": "Booth 10.1 E83 recap covering European distributor partnerships and expanding NEV chassis supply for Tesla, BYD, NIO, XPENG & Zeekr.",
         "body_html": """
         <p>At <strong>Automechanika Frankfurt 2026 (Hall 10.1, Booth E83)</strong>, Zhejiang MingTu Auto Parts Co., Ltd. spent five intensive days meeting with long-standing European Tier-1 aftermarket distributors, national buying groups, and independent chassis brand owners from Germany, the Netherlands, Poland, France, Spain, Italy, the UK, and the Nordic region.</p>
@@ -414,7 +414,7 @@ NEWS_ARTICLES = [
         <p>European buying groups are also placing stronger emphasis on verifiable environmental compliance during supplier onboarding. Because Zhejiang MingTu holds <strong>ISO 14001</strong> environmental certification alongside <strong>ISO 45001:2018</strong> occupational safety certification, our closed-loop aluminum forging scrap recovery and controlled surface-treatment wastewater systems directly answer European ESG questionnaires without requiring costly third-party remediation. Combining environmental compliance with factory-direct forging economics gives European brand owners a decisive competitive edge when bidding on national fleet and workshop network contracts.</p>
 
         <h2>Streamlined DDP &amp; FOB Logistics Into Europe</h2>
-        <p>Supply-chain predictability was the other cornerstone topic in Frankfurt. Importers appreciated our flexible commercial model: <strong>MOQ 1 full carton</strong> on stocked SKUs for rapid replenishment, <strong>200 pcs</strong> for custom ODM runs, private-label laser etching and custom European-language retail boxes, and reliable <strong>FOB, CIF, EXW, or door-to-door DDP</strong> shipping with full customs and Certificate of Origin paperwork. Every part ships with our standard <strong>24-month / 100,000 km warranty</strong>. Distributors looking to consolidate Audi, BMW, Mercedes-Benz, Volvo, Land Rover, and Tesla chassis parts into fewer containers can review full shipping and packaging tiers in our <a href="/guides/moq-lead-time-packaging-shipping-mingtu/">MOQ, Lead Time &amp; Incoterms Guide</a>.</p>
+        <p>Supply-chain predictability was the other cornerstone topic in Frankfurt. Importers appreciated our flexible commercial model: <strong>MOQ 1 full carton</strong> on stocked SKUs for rapid replenishment, <strong>100 pcs</strong> for ODM control arms (<strong>200 pcs</strong> for tie rod ends, stabilizer links, bushings, and ball joints), private-label laser etching and custom European-language retail boxes, and reliable <strong>FOB, CIF, EXW, or door-to-door DDP</strong> shipping with full customs and Certificate of Origin paperwork. Every part ships with our standard <strong>24-month / 100,000 km warranty</strong>. Distributors looking to consolidate Audi, BMW, Mercedes-Benz, Volvo, Land Rover, and Tesla chassis parts into fewer containers can review full shipping and packaging tiers in our <a href="/guides/moq-lead-time-packaging-shipping-mingtu/">MOQ, Lead Time &amp; Incoterms Guide</a>.</p>
         <p>We sincerely thank all our partners who visited Booth 10.1 E83 in Frankfurt. To follow up on sample requests, OEM cross-reference matching, or container quotations, contact Sarah Song at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or visit our <a href="/guides/how-to-audit-chinese-control-arm-supplier/">12-Point Chinese Control Arm Supplier Audit Guide</a>.</p>
         """,
     },
@@ -426,7 +426,7 @@ NEWS_ARTICLES = [
         "category": "Factory Feature",
         "photo": "news-3",
         "title": "Inside Zhejiang MingTu Auto Parts Co., Ltd.: A Decade of Suspension Manufacturing Excellence",
-        "meta_desc": "Tour Zhejiang MingTu's 30,000 m² IATF 16949 control arm factory in Ruian, Zhejiang: 650T–3,000T forging lines, 40+ 4/5-axis CNC centers, in-house T6 & testing lab.",
+        "meta_desc": "Tour Zhejiang MingTu's 30,000 m² IATF 16949 control arm plant in Ruian, China: 650T–3,000T forging, 40+ 4/5-axis CNC, in-house T6 & CMM lab.",
         "excerpt": "A complete behind-the-scenes look at our 30,000 m² facility, 40+ sets of 4/5-axis CNC centers, 650T–3,000T forging lines, and in-house quality lab.",
         "body_html": """
         <p>When B2B importers evaluate suspension suppliers in China, the single biggest distinction separates genuine vertically integrated manufacturers from export trading companies. Founded in <strong>2015</strong> in Ruian City, Zhejiang—one of China's premier automotive component engineering hubs—<strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong> has spent over a decade investing in in-house metallurgy, forging, CNC machining, and quality validation.</p>
@@ -502,7 +502,7 @@ NEWS_ARTICLES = [
         "category": "Metallurgy & Coating",
         "photo": "news-5",
         "title": "How MingTu's 3-Step Surface Treatment Redefines Control Arm Longevity",
-        "meta_desc": "Inside Zhejiang MingTu's 3-step anti-corrosion protocol on 6082-T6 forged control arms: Sa 2.5 sand blasting, vibratory finishing & acid passivation (720–1,000h+ salt spray).",
+        "meta_desc": "MingTu's 3-step anti-corrosion process on 6082-T6 forged control arms: Sa 2.5 sand blasting, vibratory finishing & passivation (720–1,000h+ salt spray).",
         "excerpt": "Precision Sa 2.5 sand blasting, low-stress vibratory finishing on 6082-T6, and acid passivation delivering 720–1,000+ hour salt-spray protection.",
         "body_html": """
         <p>Aluminum alloys are naturally more corrosion-resistant than raw carbon steel, yet anyone who has serviced a five-year-old European sedan or EV in Germany, Sweden, Canada, or the US Snow Belt knows that untreated or poorly finished aluminum suspension arms still suffer severe white-oxide pitting and galvanic corrosion—especially where steel bolts, tapered studs, and winter magnesium-chloride road de-icers meet.</p>
@@ -576,7 +576,7 @@ NEWS_ARTICLES = [
         "category": "Engineering Blog • Tooling & Quality",
         "photo": "blog-1",
         "title": "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
-        "meta_desc": "Why disciplined forging die and mould maintenance prevents dimensional drift and guarantees 1,000,000-cycle forged control arm precision at Zhejiang MingTu.",
+        "meta_desc": "How disciplined forging die & mould maintenance prevents dimensional drift and ensures 1,000,000-cycle forged control arm accuracy at MingTu.",
         "excerpt": "Engineering deep-dive on preventing dimensional drift, preserving surface finish, and maintaining accuracy across 1,000,000 cycles.",
         "body_html": """
         <p>In the high-stakes world of automotive aftermarket and OEM chassis manufacturing, buyers naturally focus on alloy grades, CNC tolerances, and final assembly aesthetics. Yet inside any serious forging plant, seasoned engineers know a quieter truth: <strong>the quality of a forged aluminum control arm is ultimately governed by the health of the forging die (mould) that shapes it</strong>.</p>
@@ -614,7 +614,7 @@ NEWS_ARTICLES = [
         "category": "Trade Show Calendar • Global Partnerships",
         "photo": "event-2",
         "title": "Ten Years of Trust: Why Consistency at Automechanika Defines Our Quality",
-        "meta_desc": "Over a decade of exhibiting at Automechanika Frankfurt, Dubai & Shanghai—why face-to-face accountability builds lasting B2B suspension partnerships since 2015.",
+        "meta_desc": "Exhibiting at Automechanika Frankfurt, Dubai & Shanghai since 2015—how direct factory accountability builds lasting B2B chassis partnerships.",
         "excerpt": "A decade of exhibiting globally across Automechanika Frankfurt, Dubai, and Shanghai—building long-term distributor trust since 2015.",
         "body_html": """
         <p>In international automotive parts sourcing, anyone can launch a polished storefront or send out aggressive price lists for a single season. What truly separates a dependable long-term manufacturing partner from a short-lived broker is <strong>showing up face to face, year after year, standing behind every shipment</strong>. Since founding <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong> in 2015, exhibiting consistently at <strong>Automechanika Frankfurt, Automechanika Dubai, and Automechanika Shanghai</strong> has been the cornerstone of how we build enduring B2B partnerships.</p>
@@ -649,7 +649,7 @@ GEO_GUIDES = [
     {
         "slug": "how-to-audit-chinese-control-arm-supplier",
         "title": "How to Audit a Chinese Control Arm Supplier: 12-Point Checklist | MingTu",
-        "description": "Practical 12-point B2B audit checklist for verifying Chinese forged control arm factories: IATF 16949, forging presses, in-house T6 heat treatment, 3D CMM & PPAP.",
+        "description": "12-point B2B audit checklist for Chinese forged control arm factories: IATF 16949, forging presses, in-house T6 heat treatment, 3D CMM & PPAP.",
         "h1": "How to Audit a Chinese Control Arm Supplier: 12-Point Checklist",
         "date_iso": "2026-12-20",
         "photo": "home-quality-1",
@@ -752,7 +752,7 @@ GEO_GUIDES = [
     {
         "slug": "forged-vs-cast-vs-stamped-control-arms",
         "title": "Forged vs Cast vs Stamped Control Arms: Strength, Weight & Cost | MingTu",
-        "description": "Engineering comparison of forged aluminum, cast aluminum/iron, and stamped steel control arms: grain structure, fatigue life, unsprung weight, and B2B cost.",
+        "description": "Forged aluminum vs cast aluminum/iron vs stamped steel control arms: grain flow, fatigue life, unsprung weight & B2B aftermarket lifecycle value.",
         "h1": "Forged vs Cast vs Stamped Control Arms: Strength, Weight, Cost",
         "date_iso": "2026-12-20",
         "photo": "proc-4",
@@ -839,7 +839,7 @@ GEO_GUIDES = [
     {
         "slug": "6061-t6-vs-6082-t6-vs-7075-suspension-parts",
         "title": "6061-T6 vs 6082-T6 vs 7075 Aluminum for Suspension Parts | MingTu",
-        "description": "Engineering guide comparing 6061-T6, 6082-T6, and 7075-T6 aluminum alloys for forged control arms: yield strength, elongation, corrosion resistance & OEM selection.",
+        "description": "Compare 6061-T6, 6082-T6 & 7075 aluminum alloys for forged control arms: yield strength, elongation, salt-spray corrosion & OEM platform selection.",
         "h1": "6061-T6 vs 6082-T6 vs 7075 for Suspension Parts",
         "date_iso": "2026-12-20",
         "photo": "qual-1",
@@ -927,7 +927,7 @@ GEO_GUIDES = [
     {
         "slug": "moq-lead-time-packaging-shipping-mingtu",
         "title": "MOQ, Lead Time, Packaging & Shipping (FOB/CIF/DDP) from MingTu",
-        "description": "Complete B2B commercial guide to ordering forged control arms from Zhejiang MingTu: MOQ 1 carton stocked / 200 pcs ODM, 7–45 day lead times, custom packaging & FOB/CIF/DDP.",
+        "description": "MingTu B2B ordering guide: MOQ 1 carton stocked, ODM 100 pcs control arms / 200 pcs other parts, 7–45 day lead times, packaging & FOB/CIF/DDP.",
         "h1": "MOQ, Lead Time, Packaging & Shipping (FOB/CIF/DDP) from MingTu",
         "date_iso": "2026-12-20",
         "photo": "home-factory-1",
@@ -937,14 +937,14 @@ GEO_GUIDES = [
         ),
         "tldr": (
             "Zhejiang MingTu supports low-risk B2B ordering starting at MOQ 1 full carton for stocked SKUs "
-            "(7–15 days dispatch) and 200 pcs per SKU for custom ODM production runs (30–45 days; new mold "
+            "(7–15 days dispatch) and ODM MOQ of 100 pcs for control arms or 200 pcs for tie rod ends, stabilizer links, bushings & ball joints (30–45 days; new mold "
             "first-article samples in 20–35 days). We provide neutral or private-label laser etching & custom "
             "boxes, a 24-month / 100,000 km warranty, and FOB, CIF, EXW, or door-to-door DDP shipping worldwide."
         ),
         "body_html": """
         <h2>What Is MingTu's Minimum Order Quantity (MOQ) for Wholesale Buyers?</h2>
         <div class="geo-answer-box">
-          <strong>Direct Answer:</strong> Stocked SKUs across our 7,000+ SKU catalog have a low MOQ of just 1 full carton per part number (typically 4–10 control arms or 20–50 stabilizer links/bushings per master carton). Custom ODM or non-stocked manufacturing runs carry an MOQ of 200 pieces per SKU.
+          <strong>Direct Answer:</strong> Stocked SKUs across our 7,000+ SKU catalog have a low MOQ of just 1 full carton per part number (typically 4–10 control arms or 20–50 stabilizer links/bushings per master carton). Custom ODM or non-stocked manufacturing runs carry an MOQ of <strong>100 pcs per SKU for control arms</strong> and <strong>200 pcs per SKU for tie rod ends, stabilizer links, bushings, and ball joints</strong>.
         </div>
         <p>Many large forging factories force importers to commit to 300–500 pieces per single part number—locking up cash flow on slow-moving luxury SKUs. Because <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong> maintains rolling warehouse inventory of high-velocity <a href="/products/audi-suspension-parts/">Audi/VW</a>, <a href="/products/bmw-suspension-parts/">BMW</a>, <a href="/products/mercedes-suspension-parts/">Mercedes-Benz</a>, <a href="/products/tesla-suspension-parts/">Tesla</a>, <a href="/products/land-rover-jaguar-suspension-parts/">Land Rover</a>, and <a href="/products/volvo-suspension-parts/">Volvo</a> parts, distributors can consolidate 30 to 150+ mixed SKUs in a single shipment starting at <strong>1 full carton per SKU</strong>.</p>
 
@@ -965,7 +965,7 @@ GEO_GUIDES = [
             <tbody>
               <tr><td><strong>Sample Evaluation Order</strong></td><td>1–4 pcs (express air sample)</td><td>3–7 business days (stocked)</td><td>Workshop fitment testing, 3D CMM verification, buyer QA approval</td></tr>
               <tr><td><strong>Stocked Wholesale Order</strong></td><td><strong>1 full carton</strong> per SKU</td><td>7–15 days</td><td>Mixed LCL/FCL container consolidation, fast replenishment, trial orders</td></tr>
-              <tr><td><strong>Scheduled Production / ODM</strong></td><td><strong>200 pcs</strong> per SKU</td><td>30–45 days</td><td>High-volume private-label programs, custom bushing durometers, special kits</td></tr>
+              <tr><td><strong>Scheduled Production / ODM</strong></td><td><strong>100 pcs</strong> (control arms) / <strong>200 pcs</strong> (links, ball joints, tie rods, bushings)</td><td>30–45 days</td><td>Private-label programs, custom bushing durometers, non-stocked SKUs</td></tr>
               <tr><td><strong>New Mold / Custom Tooling</strong></td><td>Project-based (sample + production)</td><td><strong>20–35 days</strong> first-article sample</td><td>New EV models (BYD, Xpeng, Zeekr, Tesla updates) &amp; exclusive distributor SKUs</td></tr>
             </tbody>
           </table>

@@ -153,7 +153,7 @@ ES_BRAND_PAGES = [
         "en_slug": "tesla-suspension-parts",
         "brand_es": "Tesla",
         "title": "Brazos de Control y Suspensión Tesla Model 3, Y, S y X | Zhejiang MingTu",
-        "description": "Fabricante IATF 16949 de brazos de control de aluminio forjado 6061-T6 / 6082-T6 para Tesla Model 3, Model Y, Model S y Model X. 31 SKUs en línea, MOQ 1 caja.",
+        "description": "Fábrica IATF 16949 de brazos de control forjados 6061-T6 / 6082-T6 para Tesla Model 3, Y, S y X. 31 SKUs, MOQ 1 caja stock / 100 pzas ODM.",
         "h1": "Brazos de Control y Piezas de Suspensión para Tesla (Model 3 / Y / S / X)",
         "lead": "Brazos de control de aluminio forjado de alta resistencia diseñados para soportar el peso de baterías EV y el par instantáneo de Tesla, con mecanizado CNC ±0.02 mm y garantía de 24 meses / 100,000 km.",
         "models_es": "Tesla Model 3 (5YJ3), Model Y (5YJY), Model S (5YJS) y Model X (5YJX)",
@@ -173,7 +173,7 @@ ES_BRAND_PAGES = [
         "en_slug": "audi-suspension-parts",
         "brand_es": "Audi, VW y Porsche",
         "title": "Brazos de Control de Aluminio Forjado para Audi, VW y Porsche | MingTu",
-        "description": "Fábrica IATF 16949 de brazos de control forjados 6082-T6 y bujes para Audi A4, A5, A6, A7, A8, Q5, Q7, VW Passat/Touareg y Porsche Macan/Cayenne. 231 SKUs en línea.",
+        "description": "Fábrica IATF 16949 de brazos de control forjados y bujes para Audi A4/A6/Q5/Q7, VW Passat/Touareg y Porsche. 231 SKUs en línea, MOQ 1 caja.",
         "h1": "Brazos de Control y Suspensión Multibrazo para Audi, VW y Porsche",
         "lead": "231 SKUs verificados en línea (77 con fotografía real de fábrica) en aleación forjada 6082-T6 / 6061-T6 para plataformas MLB, MQB y SUVs premium del Grupo VAG.",
         "models_es": "Audi A4/A5/A6/A7/A8, Q5/Q7/Q8, VW Passat/Tiguan/Touareg, Porsche Macan/Cayenne/Panamera",
@@ -212,7 +212,7 @@ ES_BRAND_PAGES = [
         "en_slug": "mercedes-suspension-parts",
         "brand_es": "Mercedes-Benz",
         "title": "Brazos de Control Forjados para Mercedes-Benz Clase C, E, S, GLC y GLE | MingTu",
-        "description": "Fábrica IATF 16949 de brazos de control y suspensión para Mercedes-Benz W204/W205, W212/W213, W221/W222, GLC, GLE y GLS. 272 SKUs en línea, 74 con fotos reales.",
+        "description": "Fábrica IATF 16949 de brazos de control para Mercedes-Benz W204/W205, W212/W213, W222, GLC, GLE y GLS. 384 SKUs en línea, 74 fotos reales.",
         "h1": "Brazos de Control de Aluminio Forjado para Mercedes-Benz",
         "lead": "272 SKUs verificados en línea (74 con fotografías reales de fábrica) para Mercedes-Benz Clase C, E, S, GLC, GLE, GLS y Sprinter bajo estándar IATF 16949:2016.",
         "models_es": "Mercedes-Benz Clase C (W204/W205), E (W211/W212/W213), S (W221/W222), GLC, GLE (W166/W167) y GLS",
@@ -251,7 +251,7 @@ ES_PRODUCT_TYPES = [
           <li><strong>Tratamiento Térmico T6 Propio:</strong> Control térmico automatizado y prueba de dureza Brinell en planta.</li>
           <li><strong>Mecanizado CNC de 4 y 5 Ejes (40+ Centros):</strong> Tolerancia de ±0.02 mm en alojamientos de bujes y conos de rótula.</li>
           <li><strong>Tratamiento Superficial de 3 Pasos:</strong> Granallado Sa 2.5, acabado vibratorio y pasivado ácido con resistencia de 720–1,000+ horas en prueba salina ASTM B117.</li>
-          <li><strong>Condiciones Comerciales B2B:</strong> MOQ 1 caja completa en stock / 200 pzas ODM, garantía de 24 meses / 100,000 km y envíos FOB, CIF, EXW o DDP.</li>
+          <li><strong>Condiciones Comerciales B2B:</strong> MOQ 1 caja completa en stock / 100 pzas ODM (brazos de control), garantía de 24 meses / 100,000 km y envíos FOB, CIF, EXW o DDP.</li>
         </ul>
         """,
     },
@@ -322,7 +322,7 @@ ES_PRODUCT_TYPES = [
         "hero_img": "qual-4",
         "short_name": "Bujes de Suspensión",
         "title": "Bujes de Brazo de Control y Bujes Hidráulicos (IATF 16949) | MingTu",
-        "description": "Fabricante IATF 16949 de bujes de caucho natural virgen y bujes hidráulicos para brazos de control forjados. 171+ SKUs en línea para Audi, BMW, Mercedes y más.",
+        "description": "Fábrica IATF 16949 de bujes de caucho natural e hidráulicos para brazos forjados. 171+ SKUs para Audi, BMW y Mercedes. MOQ 1 caja / 200 pzas ODM.",
         "h1": "Bujes de Brazo de Control y Bujes Hidráulicos de Alta Durabilidad",
         "lead": "171+ SKUs en línea de bujes vulcanizados de caucho natural virgen e hidráulicos con casquillos CNC de ±0.02 mm para aislamiento NVH silencioso.",
         "body_html": """
@@ -341,7 +341,7 @@ ES_CHINESE_EV = {
     "es_slug": "vehiculos-electricos-chinos",
     "en_slug": "chinese-ev-suspension-parts",
     "title": "Suspensión y Brazos de Control para Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng) | MingTu",
-    "description": "Fabricante IATF 16949 de brazos de control de aluminio forjado para BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi H5/H9/HS5 y Xpeng. 30+ moldes nuevos 2026.",
+    "description": "Fábrica IATF 16949 de brazos de control forjados para BYD, Zeekr 007, NIO, Li Auto L6, Hongqi y Xpeng. 30+ moldes nuevos 2026, MOQ 100 pzas ODM.",
     "h1": "Brazos de Control y Suspensión para Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi y Xpeng)",
     "lead": "Brazos de control de aluminio forjado 6061-T6 y 6082-T6 diseñados para las flotas en rápida expansión de autos eléctricos chinos en México, Latinoamérica, España, Europa y Medio Oriente.",
 }
