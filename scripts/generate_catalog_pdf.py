@@ -117,7 +117,7 @@ html = f"""<!DOCTYPE html>
     <div class="box">
       <h3>B2B Commercial Terms &amp; Export Contact</h3>
       <ul>
-        <li><strong>MOQ:</strong> 1 full carton (stocked SKUs) / 200 pcs (ODM)</li>
+        <li><strong>MOQ:</strong> 1 carton (stocked) / ODM: 100 pcs (control arms), 200 pcs (tie rods, links, bushings, ball joints)</li>
         <li><strong>Lead Time:</strong> 7&ndash;15 days (stocked) / 30&ndash;45 days (production)</li>
         <li><strong>Custom Tooling:</strong> 20&ndash;35 days first-article sample</li>
         <li><strong>Shipping:</strong> FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW (35+ countries across Europe, North &amp; South America, Middle East, Asia &amp; Africa)</li>

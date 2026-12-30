@@ -2489,9 +2489,10 @@ tbody tr:hover { background: #FAFBFD; }
   .mobile-menu-btn { padding: 6px 7px; }
 }
 
-/* Defer layout/paint of below-the-fold Phase 5 sections for ≥90 Mobile Lighthouse Performance */
+/* Defer layout/paint of below-the-fold sections for ≥90 Mobile Lighthouse Performance */
 #why-mingtu,
 #testimonials,
+#parts-by-type,
 #download-catalog,
 #es-home-download-catalog,
 #products-download-catalog,
@@ -2499,5 +2500,91 @@ tbody tr:hover { background: #FAFBFD; }
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Brand Page -> Part Pages Grouped by Component Type (Crawlable Internal Links) */
+.brand-type-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.brand-type-group {
+  background: var(--surface-0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.brand-type-group summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-900);
+}
+.brand-type-group summary::-webkit-details-marker { display: none; }
+.brand-type-group[open] summary {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+}
+.brand-type-summary-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.brand-type-guide-link {
+  color: var(--brand-text);
+  text-decoration: underline;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.part-index-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  padding: 14px 18px 18px;
+}
+.part-index-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-0);
+  color: var(--ink-900);
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+.part-index-chip:hover {
+  border-color: var(--brand);
+  background: #FFF7F3;
+}
+.part-index-chip-mt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-text);
+  word-break: break-word;
+}
+.part-index-chip-oe {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-600);
+  word-break: break-word;
+}
+.part-related-card .sku-badge {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+}
+
 
 

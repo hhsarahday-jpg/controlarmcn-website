@@ -10,9 +10,9 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.parse
-from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from phase4_content import (
@@ -40,7 +40,35 @@ from phase5_content import (
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.controlarmcn.com"
-TODAY = date.today().isoformat()
+
+_GIT_DATE_CACHE = {}
+
+def git_file_date(*rel_paths, fallback="2026-12-30"):
+    """Return the latest real git commit YYYY-MM-DD date among the given source paths (deterministic across rebuilds)."""
+    dates = []
+    for rp in rel_paths:
+        if not rp:
+            continue
+        rp = rp.lstrip("/")
+        if rp not in _GIT_DATE_CACHE:
+            try:
+                out = subprocess.run(
+                    ["git", "-C", ROOT, "log", "-1", "--format=%cs", "--", rp],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                ).stdout.strip()
+            except Exception:
+                out = ""
+            _GIT_DATE_CACHE[rp] = out or fallback
+        if _GIT_DATE_CACHE[rp]:
+            dates.append(_GIT_DATE_CACHE[rp])
+    return max(dates) if dates else fallback
+
+DATE_BUILD = git_file_date("scripts/build.py")
+DATE_PHASE4 = git_file_date("scripts/phase4_content.py")
+DATE_PHASE5 = git_file_date("scripts/phase5_content.py")
+DATE_ARTICLES = git_file_date("data/articles.json")
 
 with open(os.path.join(ROOT, "data", "images.json")) as f:
     IMG = json.load(f)
@@ -1402,8 +1430,6 @@ def build_home(canonical_path="/"):
 
     {render_why_mingtu_table("en")}
 
-    {render_testimonials_and_cases("en")}
-
     {render_gated_catalog_section("en", "download-catalog")}
 
     <section class="section section-alt">
@@ -1447,9 +1473,20 @@ def build_home(canonical_path="/"):
       </div>
     </section>
     """
+    is_about = (canonical_path == "/about-us/")
+    home_title = (
+        "About Zhejiang MingTu Auto Parts (MT) | Forged Control Arm Factory"
+        if is_about
+        else "Forged Aluminum Control Arms Manufacturer China | Zhejiang MingTu (MT)"
+    )
+    home_desc = (
+        "About Zhejiang MingTu (founded 2015, Ruian, China): IATF 16949 forged control arm factory serving China's domestic market & 35+ export countries."
+        if is_about
+        else "IATF 16949 forged aluminum control arm factory in China (7,000+ SKUs). Stocked MOQ 1 carton, ODM 100 pcs arms / 200 pcs other parts, 24-mo warranty."
+    )
     return render_layout(
-        title="Forged Aluminum Control Arms Manufacturer China | Zhejiang MingTu Auto Parts (MT)",
-        description="IATF 16949 control arm manufacturer in China. 7,000+ SKUs of control arms, stabilizer links, ball joints, tie rod ends & bushings. Factory-direct pricing.",
+        title=home_title,
+        description=home_desc,
         canonical_path=canonical_path,
         active_nav="home",
         body_html=body,
@@ -1554,9 +1591,14 @@ def build_manufacturing_page(canonical_path, page_title, crumb_label):
       </div>
     </section>
     """
+    mfg_desc = (
+        "Tour Zhejiang MingTu's 30,000 m² IATF 16949 control arm plant in Ruian, China: 650T–3,000T forging presses, 40+ 4/5-axis CNC & in-house T6 lab."
+        if canonical_path == "/visit-mt-factory/"
+        else "Zhejiang MingTu's 6-stage forged control arm process: billet spectroscopy, FEA tooling, 650T–3,000T forging, T6 heat treatment, CNC & coating."
+    )
     return render_layout(
         title=f"{page_title} | Zhejiang MingTu Auto Parts",
-        description="Explore Zhejiang MingTu's 6-stage forged aluminum control arm manufacturing process: spectroscopy, FEA tooling, 650T–3000T forging, T6 heat treatment, 5-axis CNC & surface coating.",
+        description=mfg_desc,
         canonical_path=canonical_path,
         active_nav="factory",
         body_html=body,
@@ -2001,13 +2043,79 @@ def build_brand_page(b):
             </div>
             <div class="geo-fact-item">
               <dt>MOQ, Warranty &amp; Branding</dt>
-              <dd>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM) &bull; 24-month / 100,000 km warranty &bull; Laser private label</dd>
+              <dd>MOQ 1 carton (stocked) &bull; ODM 100 pcs control arms / 200 pcs other parts &bull; 24-month / 100,000 km warranty</dd>
             </div>
             <div class="geo-fact-item">
               <dt>Global Export &amp; Sample OE Ref</dt>
-              <dd>DDP, FOB, CIF &amp; EXW shipping to USA, Germany, Mexico, UAE &amp; worldwide{f' &bull; Sample OE: {esc(top_oe_samples)}' if top_oe_samples else ''}</dd>
+              <dd>DDP, FOB, CIF &amp; EXW shipping to 35+ countries worldwide{f' &bull; Sample OE: {esc(top_oe_samples)}' if top_oe_samples else ''}</dd>
             </div>
           </dl>
+        </div>
+      </div>
+    </section>
+    """
+
+    # Crawlable Brand -> Part Pages Internal Links grouped by component type (ready for future vehicle-model pages)
+    ptype_url_map = {
+        "Control Arm": ("Control Arms", "/products/control-arms/"),
+        "Stabilizer Link": ("Stabilizer Links", "/products/stabilizer-links/"),
+        "Ball Joint": ("Ball Joints", "/products/ball-joints/"),
+        "Tie Rod End": ("Tie Rod Ends", "/products/tie-rod-ends/"),
+        "Rack End": ("Rack Ends (Inner Tie Rods)", "/products/tie-rod-ends/"),
+        "Tie Rod Assy": ("Tie Rod Assemblies", "/products/tie-rod-ends/"),
+        "Bushing": ("Control Arm Bushings", "/products/bushings/"),
+        "Bushing Kit": ("Bushing Kits", "/products/bushings/"),
+    }
+    type_order = ["Control Arm", "Stabilizer Link", "Ball Joint", "Tie Rod End", "Rack End", "Tie Rod Assy", "Bushing", "Bushing Kit"]
+    grouped_rows = {}
+    for r in brand_rows:
+        it_key = str(r.get("item") or "Other").strip()
+        grouped_rows.setdefault(it_key, []).append(r)
+    ordered_types = [t for t in type_order if t in grouped_rows] + [t for t in grouped_rows if t not in type_order]
+    type_groups_html = []
+    for gidx, it_key in enumerate(ordered_types):
+        grows = grouped_rows[it_key]
+        plabel, plink = ptype_url_map.get(it_key, (it_key, "/products/"))
+        chips = []
+        for r in grows:
+            pu = r.get("part_url")
+            if not pu:
+                continue
+            oe1 = re.split(r"[/,\s]+", str(r.get("oe") or "").strip())[0]
+            mt_lbl = str(r.get("mt") or "").strip()
+            mt_short = mt_lbl.split("/")[0].strip() if mt_lbl else "On Request"
+            chips.append(
+                f'<a class="part-index-chip" href="{esc(pu)}" title="{esc(r.get("desc") or it_key)} — {esc(r.get("app") or brand)}">'
+                f'<span class="part-index-chip-mt">MT {esc(mt_short)}</span>'
+                f'<span class="part-index-chip-oe">OE {esc(oe1)}</span>'
+                f'</a>'
+            )
+        open_attr = " open" if gidx == 0 else ""
+        type_groups_html.append(f"""
+        <details class="brand-type-group"{open_attr}>
+          <summary>
+            <span>{esc(brand)} {esc(plabel)}</span>
+            <span class="brand-type-summary-meta">
+              <span class="sku-badge">{len(grows)} SKUs</span>
+              <a class="brand-type-guide-link" href="{esc(plink)}">{esc(plabel)} Guide &rarr;</a>
+            </span>
+          </summary>
+          <div class="part-index-chips">{''.join(chips)}</div>
+        </details>
+        """)
+    parts_by_type_section = f"""
+    <section class="section" id="parts-by-type">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:20px;">
+          <div>
+            <span class="section-eyebrow">Direct SKU Directory by Component Type</span>
+            <h2>Browse All {count} {esc(brand)} Part Pages</h2>
+            <p style="margin:0;">Every {esc(brand)} SKU grouped by part type with direct links to full technical specifications and OE cross-references.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="/oe-index/">A&ndash;Z OE Index &rarr;</a>
+        </div>
+        <div class="brand-type-groups">
+          {''.join(type_groups_html)}
         </div>
       </div>
     </section>
@@ -2022,7 +2130,7 @@ def build_brand_page(b):
         ),
         (
             f"What is the MOQ and warranty for wholesale {brand} forged control arms?",
-            f"For stocked {brand} SKUs, Minimum Order Quantity (MOQ) is just 1 full carton so importers and distributors can run low-risk trial orders. For custom ODM or new production runs, MOQ is 200 pieces per model. Every part carries a 24-month or 100,000 km warranty against manufacturing defects.",
+            f"For stocked {brand} SKUs, Minimum Order Quantity (MOQ) is just 1 carton so importers and distributors can run low-risk trial orders. For custom ODM production runs, MOQ is 100 pcs for control arms and 200 pcs for tie rod ends, stabilizer links, bushings, and ball joints. Every part carries a 24-month or 100,000 km warranty against manufacturing defects.",
         ),
         (
             f"Are MingTu {brand} control arms compatible with OEM bushings and ball joints?",
@@ -2030,7 +2138,7 @@ def build_brand_page(b):
         ),
         (
             f"Do you offer DDP shipping and private labeling for {brand} suspension parts?",
-            "Yes. Zhejiang MingTu supports DDP (door-to-door), FOB, CIF, and EXW shipping terms with full export and Certificate of Origin documentation to the USA, Germany, Europe, Mexico, UAE, and global markets. Private-label laser etching, custom retail boxes, and barcode labels are available.",
+            "Yes. Zhejiang MingTu supports DDP (door-to-door), FOB, CIF, and EXW shipping terms with full export and Certificate of Origin documentation to 35+ countries worldwide. Private-label laser etching, custom retail boxes, and barcode labels are available.",
         ),
     ]
     faq_items_html = "\n".join(
@@ -2147,6 +2255,8 @@ def build_brand_page(b):
 
     {seo_gallery_section}
 
+    {parts_by_type_section}
+
     {geo_facts_section}
 
     {article_section}
@@ -2168,9 +2278,12 @@ def build_brand_page(b):
       </div>
     </section>
     """
+    b_desc = f"{title}: {count} OE-matched SKUs{f' ({len(photo_rows)} photos)' if photo_rows else ''}. IATF 16949 factory, ODM MOQ 100 pcs arms / 200 pcs other parts, 24-mo warranty."
+    if len(b_desc) > 155:
+        b_desc = f"{title}: {count} OE SKUs. IATF 16949 factory, ODM MOQ 100 pcs control arms / 200 pcs other parts, 24-mo warranty."
     return render_layout(
-        title=f"{title} ({count} SKUs) | Zhejiang MingTu Auto Parts",
-        description=f"{title}: {count} OE-matched SKUs{f' ({len(photo_rows)} with real factory WebP photos)' if photo_rows else ''} from our 7,000+ IATF 16949 range of forged aluminum control arms, links, ball joints & bushings. MOQ 1 carton, 24-mo warranty, DDP/FOB.",
+        title=f"{title} ({count} SKUs) | MingTu",
+        description=b_desc[:155],
         canonical_path=f"/products/{slug}/",
         active_nav="products",
         body_html=body,
@@ -2207,7 +2320,7 @@ def build_faqs():
         ]),
         ("Ordering & Business Terms", [
             ("What is your Minimum Order Quantity (MOQ)?",
-             "We maintain warehouse stock across our 7,000+ SKUs covering control arms, stabilizer links, ball joints, tie rod ends, and bushings. For stocked models, MOQ is just 1 full carton. For new production runs or custom-developed models, MOQ is 200 pieces per model."),
+             "We maintain warehouse stock across our 7,000+ SKUs covering control arms, stabilizer links, ball joints, tie rod ends, and bushings. For stocked models, MOQ is just 1 full carton. For custom ODM production runs, MOQ is 100 pcs for control arms and 200 pcs for tie rod ends, stabilizer links, bushings, and ball joints."),
             ("Do you provide samples for quality testing?",
              "Yes, we encourage physical and laboratory sample testing prior to bulk orders. Sample fees can be credited back against your mass-production order."),
             ("What is the standard lead time for a bulk order?",
@@ -2380,7 +2493,7 @@ def build_industry_news():
     """
     return render_layout(
         title="Industry News, Automechanika Events & Engineering Videos | Zhejiang MingTu",
-        description="Read Zhejiang MingTu's Automechanika Frankfurt & Shanghai recaps, 2026 EV control arm launches for Tesla, Hongqi, Zeekr, NIO & Li Auto, and chassis engineering guides.",
+        description="Automechanika recaps, 2026 EV control arm launches (Tesla, BYD, Zeekr, NIO, Li Auto, Hongqi) & chassis engineering guides by Zhejiang MingTu.",
         canonical_path="/industry-news/",
         active_nav="news",
         body_html=body,
@@ -2487,7 +2600,7 @@ def build_blog():
         "headline": "The Hidden DNA of Quality: Why Mould Maintenance Is the Secret to Precision Suspension Parts",
         "description": "Why mould maintenance prevents dimensional drift and guarantees consistent 1,000,000-cycle forged control arm quality at Zhejiang MingTu Auto Parts.",
         "datePublished": "2026-01-23",
-        "dateModified": TODAY,
+        "dateModified": DATE_ARTICLES,
         "mainEntityOfPage": f"{SITE_URL}/industry-news/blog/",
         "image": f"{SITE_URL}{img_og_src('blog-1')}",
         "author": {"@type": "Person", "name": "Sarah Song", "jobTitle": "Export Manager"},
@@ -2683,7 +2796,7 @@ def build_contact():
     """
     return render_layout(
         title="Contact Us & Request a Quote | Zhejiang MingTu Auto Parts",
-        description="Contact Zhejiang MingTu Auto Parts Co., Ltd. in Ruian, Zhejiang, China for forged aluminum control arm quotes. Email sarah@controlarmcn.com / sarah@zjmingtu.com or WhatsApp +86-13587992001.",
+        description="Request factory quotes for forged control arms in Ruian, China. Email sarah@controlarmcn.com / sarah@zjmingtu.com or WhatsApp +86-13587992001.",
         canonical_path="/contact-us-now/",
         active_nav="contact",
         body_html=body,
@@ -2819,14 +2932,119 @@ def pick_related_parts(row, brand_rows, limit=6):
     scored.sort(key=lambda x: (x[0], x[1]))
     return [c for _, _, c in scored[:limit]]
 
-def build_part_page(row, brand_info, related_rows):
+SEO_MAKE_PATTERNS = [
+    (r"\bLAND\s*ROVER\b|\bRANGE\s*ROVER\b|\bDISCOVERY\b|\bDEFENDER\b|\bEVOQUE\b|\bFREELANDER\b", "Land Rover"),
+    (r"\bJAGUAR\b", "Jaguar"),
+    (r"\bMERCEDES\b|\bBENZ\b|\bMAYBACH\b", "Mercedes"),
+    (r"\bPORSCHE\b|\bCAYENNE\b|\bPANAMERA\b|\bMACAN\b", "Porsche"),
+    (r"\bBENTLEY\b", "Bentley"),
+    (r"\bAUDI\b", "Audi"),
+    (r"\bVOLKSWAGEN\b|\bVW\b|\bTOUAREG\b|\bPASSAT\b|\bGOLF\b|\bTIGUAN\b|\bPHAETON\b", "VW"),
+    (r"\bSKODA\b", "Skoda"),
+    (r"\bSEAT\b", "SEAT"),
+    (r"\bMINI\b", "MINI"),
+    (r"\bROLLS\b", "Rolls-Royce"),
+    (r"\bBMW\b", "BMW"),
+    (r"\bTESLA\b", "Tesla"),
+    (r"\bVOLVO\b", "Volvo"),
+    (r"\bTOYOTA\b|\bCAMRY\b|\bCOROLLA\b|\bRAV4\b|\bHIGHLANDER\b|\bPRADO\b|\bLAND\s*CRUISER\b|\bSIENNA\b|\bTACOMA\b|\bTUNDRA\b", "Toyota"),
+    (r"\bLEXUS\b", "Lexus"),
+    (r"\bHONDA\b|\bACCORD\b|\bCIVIC\b|\bCR-?V\b|\bODYSSEY\b", "Honda"),
+    (r"\bACURA\b", "Acura"),
+    (r"\bNISSAN\b|\bALTIMA\b|\bROGUE\b|\bSENTRA\b|\bX-?TRAIL\b|\bMURANO\b|\bPATHFINDER\b|\bQASHQAI\b", "Nissan"),
+    (r"\bINFINITI\b", "Infiniti"),
+    (r"\bSUBARU\b", "Subaru"),
+    (r"\bMITSUBISHI\b", "Mitsubishi"),
+    (r"\bMAZDA\b", "Mazda"),
+    (r"\bSUZUKI\b", "Suzuki"),
+    (r"\bCHEVROLET\b|\bCHEVY\b|\bMALIBU\b|\bCRUZE\b|\bEQUINOX\b|\bCAMARO\b|\bTAHOE\b|\bSILVERADO\b|\bIMPALA\b", "Chevrolet"),
+    (r"\bCADILLAC\b", "Cadillac"),
+    (r"\bBUICK\b", "Buick"),
+    (r"\bGMC\b", "GMC"),
+    (r"\bCHRYSLER\b", "Chrysler"),
+    (r"\bDODGE\b|\bCHALLENGER\b|\bCHARGER\b|\bDURANGO\b|\bJOURNEY\b", "Dodge"),
+    (r"\bJEEP\b|\bCHEROKEE\b|\bWRANGLER\b|\bCOMPASS\b", "Jeep"),
+    (r"\bRAM\b", "RAM"),
+    (r"\bFORD\b|\bMUSTANG\b|\bEXPLORER\b|\bESCAPE\b|\bFOCUS\b|\bFUSION\b|\bF-?150\b|\bMONDEO\b|\bEDGE\b", "Ford"),
+    (r"\bLINCOLN\b", "Lincoln"),
+    (r"\bHYUNDAI\b|\bSONATA\b|\bELANTRA\b|\bTUCSON\b|\bSANTA\s*FE\b", "Hyundai"),
+    (r"\bKIA\b|\bSORENTO\b|\bSPORTAGE\b|\bOPTIMA\b", "Kia"),
+    (r"\bGENESIS\b", "Genesis"),
+]
+
+SEO_SLUG_DEFAULT_BRAND = {
+    "tesla-suspension-parts": "Tesla",
+    "audi-suspension-parts": "Audi",
+    "bmw-suspension-parts": "BMW",
+    "mercedes-suspension-parts": "Mercedes",
+    "land-rover-jaguar-suspension-parts": "Land Rover",
+    "volvo-suspension-parts": "Volvo",
+    "ford-lincoln-suspension-parts": "Ford",
+    "chevrolet-suspension-parts": "Chevrolet",
+    "chrysler-dodge-jeep": "Chrysler",
+    "japanese-car-suspension-parts": "Toyota",
+    "hyundai-and-kia-suspension-parts": "Hyundai",
+}
+
+PART_DESC_SUFFIX = "IATF 16949 factory, ODM MOQ 100 pcs control arms / 200 pcs other parts, 24-month warranty."
+
+def short_brand_for_seo(slug, app_raw):
+    up = str(app_raw or "").upper()
+    best_pos = 10**9
+    best_name = None
+    for pat, name in SEO_MAKE_PATTERNS:
+        m = re.search(pat, up)
+        if m and m.start() < best_pos:
+            best_pos = m.start()
+            best_name = name
+    return best_name or SEO_SLUG_DEFAULT_BRAND.get(slug, "OEM")
+
+def short_side_pos(desc_raw):
+    d = str(desc_raw or "").lower()
+    parts = []
+    if "front" in d:
+        parts.append("Front")
+    elif "rear" in d:
+        parts.append("Rear")
+    if "upper" in d:
+        parts.append("Upper")
+    elif "lower" in d:
+        parts.append("Lower")
+    if "left" in d and "right" not in d:
+        parts.append("LH")
+    elif "right" in d and "left" not in d:
+        parts.append("RH")
+    return " ".join(parts)
+
+def _clean_veh_trunc(v, max_len):
+    if len(v) > max_len:
+        v = v[:max_len].rsplit(" ", 1)[0]
+    if "(" in v and v.count("(") > v.count(")"):
+        v = v[:v.rfind("(")]
+    return v.rstrip(",;/-(& ")
+
+def short_vehicle_phrase(app_raw, sb):
+    s = re.sub(r"\s+", " ", str(app_raw or "").strip())
+    if not s:
+        return sb
+    s = re.sub(r"(?i)^mercedes[- ]?benz[\s,]+", "Mercedes ", s)
+    s = re.sub(r"(?i)^volkswagen[\s,]+", "VW ", s)
+    if re.match(rf"(?i)^{re.escape(sb)}[\s,]+", s):
+        s = sb + " " + re.sub(rf"(?i)^{re.escape(sb)}[\s,]+", "", s)
+    elif not s.lower().startswith(sb.lower()):
+        s = f"{sb} {s}"
+    s = re.sub(r"\bMODEL\b", "Model", s)
+    return s
+
+def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_titles=None, seen_descs=None):
     slug = brand_info["slug"]
     brand = brand_info["brand"]
     meta = BRAND_CARDS_META[slug]
     part_url = row["part_url"]
     mt = str(row.get("mt") or "").strip()
+    mt1 = re.split(r"[/,\s]+", mt)[0] if mt else ""
     oes = split_oes(row.get("oe", ""))
-    primary_oe = oes[0] if oes else (mt or "Custom OE")
+    primary_oe = oes[0] if oes else (mt1 or "Custom OE")
     item_name = str(row.get("item") or "Control Arm").strip()
     desc_raw = str(row.get("desc") or "").strip()
     app_raw = str(row.get("app") or brand).strip()
@@ -2834,19 +3052,99 @@ def build_part_page(row, brand_info, related_rows):
 
     mt_display = mt if mt else "On Request"
     h1_text = f"{brand} {desc_raw} {item_name} – OE {primary_oe} | MT {mt_display}" if desc_raw else f"{brand} {item_name} – OE {primary_oe} | MT {mt_display}"
-    page_title = f"{brand} {item_name} OE {primary_oe} (MT {mt_display}) | Zhejiang MingTu"
-    app_short = app_raw if len(app_raw) <= 44 else (app_raw[:44].rsplit(" ", 1)[0].rstrip(",;/- ") + "...")
-    mt_part = f" / MT {mt}" if mt else ""
-    raw_meta = (
-        f"Factory-direct {brand} {item_name} ({desc_raw or 'OEM Fit'}) — OE {primary_oe}{mt_part} "
-        f"for {app_short}. IATF 16949 forged aluminum, MOQ 1 carton, 24-month warranty."
-    )
-    if len(raw_meta) <= 160:
-        meta_desc = raw_meta
+
+    # SEO <title> <= 60 chars: "<Brand> <Part type> <first OE> – OEM Factory China | MingTu" (no extra MT codes in title)
+    sb = short_brand_for_seo(slug, app_raw)
+    sp = short_side_pos(desc_raw)
+    base_core = f"{sb} {item_name} {primary_oe}"
+    if dup_title_keys and (sb, item_name, primary_oe) in dup_title_keys and sp:
+        title_core = f"{base_core} {sp.split()[-1]}"
     else:
-        meta_desc = raw_meta[:159].rsplit(" ", 1)[0].rstrip(".,;:-— ") + "."
+        title_core = base_core
+
+    def _pick_part_title(core_str):
+        for sfx in (" – OEM Factory China | MingTu", " – OEM Factory | MingTu", " – Factory | MingTu", " | MingTu"):
+            cand = core_str + sfx
+            if len(cand) <= 60:
+                return cand
+        for sfx in (" – OEM Factory China | MingTu", " – OEM Factory | MingTu", " – Factory | MingTu", " | MingTu"):
+            cand = core_str + sfx
+            if len(cand) <= 65:
+                return cand
+        return core_str[:51].rstrip() + " | MingTu"
+
+    page_title = _pick_part_title(title_core)
+    if seen_titles is not None:
+        if page_title in seen_titles:
+            for extra in (sp, pos_text.split(",")[0].strip() if pos_text else "", side_text.split()[0] if side_text else ""):
+                if extra and extra.lower() not in title_core.lower():
+                    cand_t = _pick_part_title(f"{base_core} {extra}")
+                    if cand_t not in seen_titles:
+                        page_title = cand_t
+                        break
+        if page_title in seen_titles:
+            idx_t = 2
+            while True:
+                cand_t = _pick_part_title(f"{base_core} #{idx_t}")
+                if cand_t not in seen_titles:
+                    page_title = cand_t
+                    break
+                idx_t += 1
+        seen_titles.add(page_title)
+
+    # Unique meta description <= 155 chars with part type + vehicle/brand + OE + exact ODM MOQ & warranty phrase
+    desc_budget = 155 - len(PART_DESC_SUFFIX) - 1
+    veh_phrase = short_vehicle_phrase(app_raw, sb)
+
+    def _fit_desc_prefix(veh_s, extra_s=""):
+        tail = f" {item_name} OE {primary_oe}{extra_s}."
+        rem = desc_budget - len(tail)
+        if rem >= len(sb):
+            v = _clean_veh_trunc(veh_s, rem)
+            if not v or len(v) < len(sb):
+                v = sb
+            p = f"{v}{tail}"
+            if len(p) <= desc_budget:
+                return p
+        for cand in (
+            f"{sb} {item_name} OE {primary_oe}{extra_s}.",
+            f"{sb} {item_name} {primary_oe}{extra_s}.",
+            f"{sb} {item_name} OE {primary_oe}.",
+            f"{sb} {item_name} {primary_oe}.",
+        ):
+            if len(cand) <= desc_budget:
+                return cand
+        return f"{sb} {item_name} {primary_oe}"[: desc_budget - 1].rstrip(" .,;-") + "."
+
+    desc_prefix = _fit_desc_prefix(veh_phrase, f" ({sp})" if sp else "")
+    meta_desc = f"{desc_prefix} {PART_DESC_SUFFIX}"
+    if seen_descs is not None:
+        if meta_desc in seen_descs:
+            for ex in (
+                f" ({sp}, {mt1})" if (sp and mt1) else "",
+                f" ({mt1})" if mt1 else "",
+                f" {mt1}" if mt1 else "",
+            ):
+                if not ex:
+                    continue
+                p2 = _fit_desc_prefix(sb, ex)
+                d2 = f"{p2} {PART_DESC_SUFFIX}"
+                if len(d2) <= 155 and d2 not in seen_descs:
+                    meta_desc = d2
+                    break
+        if meta_desc in seen_descs:
+            idx_d = 2
+            while True:
+                p2 = _fit_desc_prefix(sb, f" #{idx_d}")
+                d2 = f"{p2} {PART_DESC_SUFFIX}"
+                if len(d2) <= 155 and d2 not in seen_descs:
+                    meta_desc = d2
+                    break
+                idx_d += 1
+        seen_descs.add(meta_desc)
 
     is_control_arm = "control arm" in item_name.lower() or "wishbone" in item_name.lower()
+    odm_moq_pcs = "100 pcs" if is_control_arm else "200 pcs"
     material_text = (
         "Forged 6061-T6 / 6082-T6 Aluminum Alloy (In-House T6 Heat Treated)"
         if is_control_arm
@@ -2967,7 +3265,7 @@ def build_part_page(row, brand_info, related_rows):
         {"@type": "PropertyValue", "name": "Quality Standard", "value": "IATF 16949:2016 (NQA #0559540)"},
         {"@type": "PropertyValue", "name": "CNC Machining Tolerance", "value": "±0.02mm"},
         {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 100,000 km"},
-        {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": "1 Full Carton (Stocked) / 200 pcs (ODM)"},
+        {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": f"1 Full Carton (Stocked) / {odm_moq_pcs} (ODM)"},
     ]
     product_ld = {
         "@context": "https://schema.org",
@@ -3041,7 +3339,7 @@ def build_part_page(row, brand_info, related_rows):
 
             <div class="part-guarantees">
               <div><strong>Warranty:</strong> 24 Months / 100,000 km</div>
-              <div><strong>MOQ:</strong> 1 Carton (Stocked) / 200 pcs ODM</div>
+              <div><strong>MOQ:</strong> 1 Carton (Stocked) / {odm_moq_pcs} ODM</div>
               <div><strong>Lead Time:</strong> 7&ndash;45 Days (FOB / CIF / DDP / EXW)</div>
               <div><strong>Precision:</strong> &plusmn;0.02mm 5-Axis CNC &amp; 3D CMM</div>
             </div>
@@ -3069,7 +3367,7 @@ def build_part_page(row, brand_info, related_rows):
               <tr><th scope="row">Vehicle Fitment (Models &amp; Years)</th><td>{esc(app_raw)}</td></tr>
               <tr><th scope="row">Quality Certification</th><td>IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001 &amp; ISO 45001:2018</td></tr>
               <tr><th scope="row">Product Warranty</th><td>24 Months or 100,000 km against manufacturing defects</td></tr>
-              <tr><th scope="row">MOQ, Lead Time &amp; Incoterms</th><td>MOQ 1 full carton (stocked SKUs) / 200 pcs (ODM production) &bull; 7&ndash;45 days lead time &bull; FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW</td></tr>
+              <tr><th scope="row">MOQ, Lead Time &amp; Incoterms</th><td>MOQ 1 full carton (stocked SKUs) / {odm_moq_pcs} ODM (100 pcs control arms; 200 pcs tie rod ends, stabilizer links, bushings &amp; ball joints) &bull; 7&ndash;45 days lead time &bull; FOB Ningbo/Shanghai/Guangzhou, CIF, DDP, EXW</td></tr>
               <tr><th scope="row">Factory Direct Contact</th><td>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com">sarah@controlarmcn.com</a> / <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com">sarah@zjmingtu.com</a> &bull; WhatsApp <a href="https://wa.me/8613587992001" target="_blank" rel="noopener">+86-13587992001</a> &bull; Tel <a href="tel:+8657766751198">+86-577-66751198 / 66751197</a></td></tr>
             </tbody>
           </table>
@@ -3609,7 +3907,7 @@ def build_news_article_page(art):
         "headline": art["title"],
         "description": art["meta_desc"],
         "datePublished": art["date_iso"],
-        "dateModified": TODAY,
+        "dateModified": max(art["date_iso"], DATE_PHASE4),
         "mainEntityOfPage": f"{SITE_URL}{canonical}",
         "image": f"{SITE_URL}{img_og_src(art['photo'])}",
         "author": {
@@ -3738,7 +4036,7 @@ def build_guides_hub():
     """
     return render_layout(
         title="Control Arm Engineering & B2B Sourcing Guides | Zhejiang MingTu",
-        description="In-depth technical guides from Zhejiang MingTu: 12-point supplier audit checklist, forged vs cast vs stamped control arms, 6061-T6 vs 6082-T6 vs 7075 & MOQ/DDP shipping.",
+        description="B2B suspension guides: 12-point supplier audit, forged vs cast arms, 6061-T6 vs 6082-T6 vs 7075 aluminum & MingTu MOQ/FOB/DDP shipping.",
         canonical_path="/guides/",
         active_nav="news",
         body_html=body,
@@ -3775,7 +4073,7 @@ def build_geo_guide_page(g):
         "headline": g["h1"],
         "description": g["description"],
         "datePublished": g["date_iso"],
-        "dateModified": TODAY,
+        "dateModified": max(g["date_iso"], DATE_PHASE4),
         "mainEntityOfPage": f"{SITE_URL}{canonical}",
         "image": f"{SITE_URL}{img_og_src(g['photo'])}",
         "author": {
@@ -3812,7 +4110,7 @@ def build_geo_guide_page(g):
         <h1>{esc(g['h1'])}</h1>
         <p>{esc(g['lead'])}</p>
         <div class="article-meta-bar">
-          <span>Updated: {esc(TODAY)}</span>
+          <span>Updated: {esc(max(g['date_iso'], DATE_PHASE4))}</span>
           <span>&bull;</span>
           <span>Author: {esc(AUTHOR_SARAH['name'])}, Export Manager</span>
           <span>&bull;</span>
@@ -4058,8 +4356,6 @@ def build_es_home():
 
     {render_why_mingtu_table("es")}
 
-    {render_testimonials_and_cases("es")}
-
     {render_gated_catalog_section("es", "es-home-download-catalog")}
 
     <section class="section section-alt">
@@ -4079,7 +4375,7 @@ def build_es_home():
     """
     return render_layout(
         title="Fabricante de Brazos de Control de Aluminio Forjado (IATF 16949) | Zhejiang MingTu",
-        description=f"Fábrica directa IATF 16949 en China de brazos de control de aluminio forjado 6061-T6 / 6082-T6, bieletas, rótulas, terminales y bujes. 7,000+ SKUs ({TOTAL_SKUS:,} en línea), MOQ 1 caja.",
+        description="Fábrica IATF 16949 en China de brazos de control forjados y suspensión (7,000+ SKUs). MOQ 1 caja stock, ODM 100 pzas brazos / 200 otras piezas.",
         canonical_path="/es/",
         active_nav="home",
         body_html=body,
@@ -4334,7 +4630,7 @@ def build_es_contact():
     """
     return render_layout(
         title="Contacto y Cotización Directa de Fábrica (RFQ) | Zhejiang MingTu",
-        description="Contacte a Zhejiang MingTu Auto Parts en Ruian, Zhejiang, China para cotizaciones de brazos de control forjados. Correo sarah@controlarmcn.com / sarah@zjmingtu.com o WhatsApp +86-13587992001.",
+        description="Cotice brazos de control forjados directo de fábrica en Ruian, China. Correo sarah@controlarmcn.com / sarah@zjmingtu.com o WhatsApp +86-13587992001.",
         canonical_path="/es/contacto/",
         active_nav="contact",
         body_html=body,
@@ -4396,7 +4692,7 @@ def build_es_brand_page(eb):
     es_faqs = [
         (
             f"¿Cuál es el pedido mínimo (MOQ) y la garantía para brazos de control {brand_es}?",
-            f"Para referencias {brand_es} en inventario, el pedido mínimo (MOQ) es de solo 1 caja completa para facilitar pruebas de mercado. Para desarrollos ODM o lotes dedicados, el MOQ es de 200 piezas por modelo. Todos nuestros productos cuentan con garantía de fábrica de 24 meses o 100,000 km.",
+            f"Para referencias {brand_es} en inventario, el pedido mínimo (MOQ) es de solo 1 caja completa para facilitar pruebas de mercado. Para desarrollos ODM o lotes dedicados, el MOQ es de 100 piezas para brazos de control y 200 piezas para terminales de dirección, bieletas, bujes y rótulas. Todos nuestros productos cuentan con garantía de fábrica de 24 meses o 100,000 km.",
         ),
         (
             f"¿Qué aleación y proceso utilizan en los brazos de suspensión {brand_es}?",
@@ -4570,7 +4866,11 @@ def build_es_product_type_page(pt):
         ),
         (
             f"¿Cuál es el pedido mínimo (MOQ) y la garantía en {pt['short_name'].lower()}?",
-            "Ofrecemos MOQ desde 1 caja completa en referencias en stock (200 piezas por modelo para producción dedicada/ODM) y garantía de fábrica de 24 meses o 100,000 km.",
+            (
+                "Ofrecemos MOQ desde 1 caja completa en referencias en stock. Para producción dedicada/ODM, el MOQ es de 100 piezas por modelo en brazos de control (200 piezas en terminales de dirección, bieletas, bujes y rótulas), con garantía de fábrica de 24 meses o 100,000 km."
+                if es_slug == "brazos-de-control"
+                else "Ofrecemos MOQ desde 1 caja completa en referencias en stock. Para producción dedicada/ODM, el MOQ es de 200 piezas por modelo en terminales de dirección, bieletas, bujes y rótulas (100 piezas en brazos de control), con garantía de fábrica de 24 meses o 100,000 km."
+            ),
         ),
     ]
     faq_html = "\n".join(
@@ -4776,11 +5076,12 @@ def build_es_chinese_ev():
 # GENERATE ALL FILES
 # ==========================================================================
 def write_sitemaps(urls_for_sitemap, chunk_size=5000):
-    """Write sitemap.xml directly, or auto-split into a sitemap index + chunk files if > 5,000 URLs."""
+    """Write sitemap.xml directly, or auto-split into a sitemap index + chunk files if > 5,000 URLs.
+    Each item in urls_for_sitemap is a (url, lastmod_iso) tuple derived from real git/data dates."""
     if len(urls_for_sitemap) <= chunk_size:
         url_entries = "\n".join(
-            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
-            for u in urls_for_sitemap
+            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{esc(lm)}</lastmod>\n  </url>"
+            for u, lm in urls_for_sitemap
         )
         sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -4796,8 +5097,8 @@ def write_sitemaps(urls_for_sitemap, chunk_size=5000):
         chunk = urls_for_sitemap[idx * chunk_size : (idx + 1) * chunk_size]
         fname = f"sitemap-{idx + 1}.xml"
         url_entries = "\n".join(
-            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>"
-            for u in chunk
+            f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{esc(lm)}</lastmod>\n  </url>"
+            for u, lm in chunk
         )
         chunk_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -4805,8 +5106,9 @@ def write_sitemaps(urls_for_sitemap, chunk_size=5000):
 </urlset>
 """
         write_page(fname, chunk_xml)
+        chunk_lastmod = max(lm for _, lm in chunk) if chunk else DATE_BUILD
         index_entries.append(
-            f"  <sitemap>\n    <loc>{SITE_URL}/{fname}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </sitemap>"
+            f"  <sitemap>\n    <loc>{SITE_URL}/{fname}</loc>\n    <lastmod>{esc(chunk_lastmod)}</lastmod>\n  </sitemap>"
         )
     index_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -4821,71 +5123,92 @@ def main():
     urls_for_sitemap = []
     top_canonical_paths = []
 
-    def emit(file_rel, canonical, content, add_redirect=True):
+    def emit(file_rel, canonical, content, add_redirect=True, lastmod=None):
         write_page(file_rel, content)
-        urls_for_sitemap.append(f"{SITE_URL}{canonical}")
+        urls_for_sitemap.append((f"{SITE_URL}{canonical}", lastmod or DATE_BUILD))
         if add_redirect:
             top_canonical_paths.append(canonical)
 
-    emit("index.html", "/", build_home("/"))
-    emit("about-us/index.html", "/about-us/", build_home("/about-us/"))
+    date_home = git_file_date("scripts/build.py", "scripts/phase5_content.py")
+    date_all_parts = git_file_date("data/catalog/all-parts.json")
+
+    emit("index.html", "/", build_home("/"), lastmod=date_home)
+    emit("about-us/index.html", "/about-us/", build_home("/about-us/"), lastmod=date_home)
     emit(
         "visit-mt-factory/index.html",
         "/visit-mt-factory/",
         build_manufacturing_page("/visit-mt-factory/", "Visit MT Factory", "Visit MT Factory"),
+        lastmod=DATE_BUILD,
     )
     emit(
         "visit-mt-factory/manufacturing-process/index.html",
         "/visit-mt-factory/manufacturing-process/",
         build_manufacturing_page("/visit-mt-factory/manufacturing-process/", "Manufacturing Process", "Manufacturing Process"),
+        lastmod=DATE_BUILD,
     )
-    emit("visit-mt-factory/quality-gate/index.html", "/visit-mt-factory/quality-gate/", build_quality_gate())
-    emit("products/index.html", "/products/", build_products_index())
+    emit("visit-mt-factory/quality-gate/index.html", "/visit-mt-factory/quality-gate/", build_quality_gate(), lastmod=DATE_BUILD)
+    emit("products/index.html", "/products/", build_products_index(), lastmod=max(DATE_BUILD, date_all_parts))
 
     # 5 Product-Type Landing Pages + Chinese EV Suspension Page
     for pt in PRODUCT_TYPES:
-        emit(f"products/{pt['slug']}/index.html", f"/products/{pt['slug']}/", build_product_type_page(pt))
+        emit(
+            f"products/{pt['slug']}/index.html",
+            f"/products/{pt['slug']}/",
+            build_product_type_page(pt),
+            lastmod=DATE_PHASE4,
+        )
     emit(
         f"products/{CHINESE_EV_PAGE['slug']}/index.html",
         f"/products/{CHINESE_EV_PAGE['slug']}/",
         build_chinese_ev_page(),
+        lastmod=DATE_PHASE4,
     )
 
     for b in CATALOG_SUMMARY:
-        emit(f"products/{b['slug']}/index.html", f"/products/{b['slug']}/", build_brand_page(b))
+        b_lastmod = git_file_date(f"data/catalog/{b['slug']}.json", "data/articles.json")
+        emit(f"products/{b['slug']}/index.html", f"/products/{b['slug']}/", build_brand_page(b), lastmod=b_lastmod)
 
-    emit("faqs/index.html", "/faqs/", build_faqs())
-    emit("industry-news/index.html", "/industry-news/", build_industry_news())
-    emit("industry-news/mt-events/index.html", "/industry-news/mt-events/", build_mt_events())
-    emit("industry-news/blog/index.html", "/industry-news/blog/", build_blog())
+    emit("faqs/index.html", "/faqs/", build_faqs(), lastmod=DATE_BUILD)
+    emit("industry-news/index.html", "/industry-news/", build_industry_news(), lastmod=DATE_PHASE4)
+    emit("industry-news/mt-events/index.html", "/industry-news/mt-events/", build_mt_events(), lastmod=DATE_PHASE4)
+    emit("industry-news/blog/index.html", "/industry-news/blog/", build_blog(), lastmod=DATE_ARTICLES)
 
     # 8 Individual News Article Pages (/industry-news/{slug}/)
     for art in NEWS_ARTICLES:
-        emit(f"industry-news/{art['slug']}/index.html", f"/industry-news/{art['slug']}/", build_news_article_page(art))
+        art_lm = max(art["date_iso"], DATE_PHASE4)
+        emit(
+            f"industry-news/{art['slug']}/index.html",
+            f"/industry-news/{art['slug']}/",
+            build_news_article_page(art),
+            lastmod=art_lm,
+        )
 
     # Guides Hub + 4 GEO Engineering Guides (/guides/{slug}/)
-    emit("guides/index.html", "/guides/", build_guides_hub())
+    emit("guides/index.html", "/guides/", build_guides_hub(), lastmod=DATE_PHASE4)
     for g in GEO_GUIDES:
-        emit(f"guides/{g['slug']}/index.html", f"/guides/{g['slug']}/", build_geo_guide_page(g))
+        g_lm = max(g["date_iso"], DATE_PHASE4)
+        emit(f"guides/{g['slug']}/index.html", f"/guides/{g['slug']}/", build_geo_guide_page(g), lastmod=g_lm)
 
-    emit("contact-us-now/index.html", "/contact-us-now/", build_contact())
+    emit("contact-us-now/index.html", "/contact-us-now/", build_contact(), lastmod=DATE_BUILD)
     write_page("thank-you/index.html", build_thank_you())
     write_page("404.html", build_404())
 
     # Phase 5: 13 Spanish (/es/) Pages with bidirectional hreflang
     es_pages_built = 0
-    emit("es/index.html", "/es/", build_es_home(), add_redirect=True)
+    emit("es/index.html", "/es/", build_es_home(), add_redirect=True, lastmod=DATE_PHASE5)
     es_pages_built += 1
-    emit("es/productos/index.html", "/es/productos/", build_es_products(), add_redirect=True)
+    emit("es/productos/index.html", "/es/productos/", build_es_products(), add_redirect=True, lastmod=DATE_PHASE5)
     es_pages_built += 1
-    emit("es/contacto/index.html", "/es/contacto/", build_es_contact(), add_redirect=True)
+    emit("es/contacto/index.html", "/es/contacto/", build_es_contact(), add_redirect=True, lastmod=DATE_PHASE5)
     es_pages_built += 1
     for eb in ES_BRAND_PAGES:
+        eb_lm = git_file_date("scripts/phase5_content.py", f"data/catalog/{eb['en_slug']}.json")
         emit(
             f"es/productos/{eb['es_slug']}/index.html",
             f"/es/productos/{eb['es_slug']}/",
             build_es_brand_page(eb),
             add_redirect=True,
+            lastmod=eb_lm,
         )
         es_pages_built += 1
     for pt in ES_PRODUCT_TYPES:
@@ -4894,6 +5217,7 @@ def main():
             f"/es/productos/{pt['es_slug']}/",
             build_es_product_type_page(pt),
             add_redirect=True,
+            lastmod=DATE_PHASE5,
         )
         es_pages_built += 1
     emit(
@@ -4901,6 +5225,7 @@ def main():
         f"/es/productos/{ES_CHINESE_EV['es_slug']}/",
         build_es_chinese_ev(),
         add_redirect=True,
+        lastmod=DATE_PHASE5,
     )
     es_pages_built += 1
 
@@ -4922,25 +5247,59 @@ def main():
                 f"{SITE_URL}{r.get('part_url') or '/products/'}",
             ])
 
-    # Generate static SKU part pages (/parts/{brand}/{slug}/)
+    # Pre-scan part title keys so duplicate (brand, part_type, primary_oe) pairs disambiguate cleanly
+    from collections import Counter
+    part_title_counts = Counter()
+    for b in CATALOG_SUMMARY:
+        cslug = b["slug"]
+        for row in BRAND_CATALOGS[cslug]:
+            sb = short_brand_for_seo(cslug, row.get("app", ""))
+            item_n = str(row.get("item") or "Control Arm").strip()
+            oes_r = split_oes(row.get("oe", ""))
+            mt_first = re.split(r"[/,\s]+", str(row.get("mt") or "").strip())[0] if str(row.get("mt") or "").strip() else ""
+            oe1 = oes_r[0] if oes_r else (mt_first or "Custom OE")
+            part_title_counts[(sb, item_n, oe1)] += 1
+    dup_title_keys = {k for k, v in part_title_counts.items() if v > 1}
+    seen_part_titles = set()
+    seen_part_descs = set()
+
+    # Generate static SKU part pages (/parts/{brand}/{slug}/) with real per-brand/photo git lastmod
     parts_built = 0
     pilot_brands_photo = {"audi-suspension-parts", "bmw-suspension-parts", "mercedes-suspension-parts"}
     for b in CATALOG_SUMMARY:
         cslug = b["slug"]
         brand_rows = BRAND_CATALOGS[cslug]
+        brand_json_rel = f"data/catalog/{cslug}.json"
+        brand_json_date = git_file_date(brand_json_rel)
         for row in brand_rows:
             if pilot_only:
                 if cslug != "tesla-suspension-parts" and not (cslug in pilot_brands_photo and row.get("img")):
                     continue
             related = pick_related_parts(row, brand_rows, limit=6)
             rel_file = row["part_url"].lstrip("/") + "index.html"
-            emit(rel_file, row["part_url"], build_part_page(row, b, related), add_redirect=False)
+            row_lm = brand_json_date
+            if row.get("img"):
+                row_lm = max(row_lm, git_file_date(row["img"]))
+            emit(
+                rel_file,
+                row["part_url"],
+                build_part_page(
+                    row,
+                    b,
+                    related,
+                    dup_title_keys=dup_title_keys,
+                    seen_titles=seen_part_titles,
+                    seen_descs=seen_part_descs,
+                ),
+                add_redirect=False,
+                lastmod=row_lm,
+            )
             parts_built += 1
 
     # Generate No-JS A–Z / 0–9 OE Cross-Reference Index pages
     oe_pages, total_oe_entries = build_oe_index_pages(ALL_CATALOG_ROWS)
     for rel_file, canonical, content in oe_pages:
-        emit(rel_file, canonical, content, add_redirect=True)
+        emit(rel_file, canonical, content, add_redirect=True, lastmod=date_all_parts)
 
     # Cloudflare Workers Static Assets _redirects (keep well below 2,000 static rule limit):
     # Explicit 301 permanent redirects for legacy Google Sites URLs, split news paths, top pages & OE index
@@ -4948,8 +5307,12 @@ def main():
         "# Preserve legacy Google Sites URLs, split news paths & enforce trailing-slash canonicals with 301",
         "/home / 301",
         "/home/ / 301",
+        "/contact-us /contact-us-now/ 301",
+        "/contact-us/ /contact-us-now/ 301",
         "/products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301",
         "/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301",
+        "/products/chrysler-dodge-jeep-suspension-parts /products/chrysler-dodge-jeep/ 301",
+        "/products/chrysler-dodge-jeep-suspension-parts/ /products/chrysler-dodge-jeep/ 301",
     ]
     for art in NEWS_ARTICLES:
         anc = art["legacy_anchor"]
@@ -5042,10 +5405,10 @@ Sitemap: {SITE_URL}/sitemap.xml
 
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
-> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, 24-month / 100,000 km warranty, and global DDP / FOB / CIF / EXW export.
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, ODM MOQ 100 pcs (control arms) / 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 24-month / 100,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
 ## Company Fact Sheet
-Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated Chinese automotive chassis manufacturer whose business has grown from a substantial domestic business across China (with agents established in major cities nationwide). Operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / 200 pcs (ODM), 20–35 day first-article mold development, a 24-month / 100,000 km warranty, and FOB / CIF / EXW / DDP shipping exported to 35+ countries across Europe (Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia), North America (United States, Canada, Mexico), South America (Brazil, Argentina, Chile, Colombia, Peru), Middle East (United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), Asia (India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines), and Africa (South Africa, Egypt, Morocco). Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
+Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated Chinese automotive chassis manufacturer whose business has grown from a substantial domestic business across China (with agents established in major cities nationwide). Operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / ODM 100 pcs (control arms) and 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 20–35 day first-article mold development, a 24-month / 100,000 km warranty, and FOB / CIF / EXW / DDP shipping exported to 35+ countries across Europe (Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia), North America (United States, Canada, Mexico), South America (Brazil, Argentina, Chile, Colombia, Peru), Middle East (United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), Asia (India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines), and Africa (South Africa, Egypt, Morocco). Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
 
 ## Product-Type Landing Pages & Chinese EV Program
 {chr(10).join(ptype_lines)}

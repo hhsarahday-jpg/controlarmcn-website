@@ -67,7 +67,7 @@ Key `scripts/build.py` entry points: `render_layout` (header, topbar, language s
 - **Materials:** Certified **6061-T6**, **6082-T6**, and **7075** forged aluminum
 - **Catalog:** **7,000+ SKUs** total · **1,837 SKUs** online across 11 major automotive platforms + Chinese EV / NEV program
 - **Certifications:** **IATF 16949:2016** (NQA Cert `#0559540`, valid to **Dec 19, 2027**), **ISO 14001:2015**, **ISO 45001:2018**
-- **Commercial Terms:** **24 months / 100,000 km** factory warranty · MOQ **1 full carton** (stocked SKUs) / **200 pcs** (ODM) · 20–35 day first-article mold development · **FOB Ningbo / Shanghai / Guangzhou, CIF, DDP, EXW**
+- **Commercial Terms:** **24 months / 100,000 km** factory warranty · MOQ **1 carton** (stocked SKUs) / ODM **100 pcs** (control arms), **200 pcs** (tie rod ends, stabilizer links, bushings, ball joints) · 20–35 day first-article mold development · **FOB Ningbo / Shanghai / Guangzhou, CIF, DDP, EXW**
 - **Global Export Footprint:** Exported to **35+ countries** (38 verified countries across Europe, North America, South America, Middle East, Asia, and Africa)
 - **Domestic Heritage:** Substantial established business across China with agents in major cities nationwide (see About Us copy on `/` and `/about-us/`)
 - **Contacts:**

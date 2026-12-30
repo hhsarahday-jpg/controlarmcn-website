@@ -1,8 +1,12 @@
 # Preserve legacy Google Sites URLs, split news paths & enforce trailing-slash canonicals with 301
 /home / 301
 /home/ / 301
+/contact-us /contact-us-now/ 301
+/contact-us/ /contact-us-now/ 301
 /products/japaness-car-suspension-parts /products/japanese-car-suspension-parts/ 301
 /products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301
+/products/chrysler-dodge-jeep-suspension-parts /products/chrysler-dodge-jeep/ 301
+/products/chrysler-dodge-jeep-suspension-parts/ /products/chrysler-dodge-jeep/ 301
 /industry-news/mt-events/automechanika-shanghai-2026 /industry-news/automechanika-shanghai-2026/ 301
 /industry-news/mt-events/automechanika-frankfurt-2026 /industry-news/automechanika-frankfurt-2026/ 301
 /industry-news/mt-events/decade-of-excellence /industry-news/inside-zhejiang-mingtu-decade-of-excellence/ 301
