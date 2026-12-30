@@ -173,13 +173,13 @@ ES_BRAND_PAGES = [
         "en_slug": "audi-suspension-parts",
         "brand_es": "Audi, VW y Porsche",
         "title": "Brazos de Control de Aluminio Forjado para Audi, VW y Porsche | MingTu",
-        "description": "Fábrica IATF 16949 de brazos de control forjados 6082-T6 para Audi A4, A5, A6, A7, A8, Q5, Q7, VW Passat/Touareg y Porsche Macan/Cayenne. 351 SKUs en línea.",
+        "description": "Fábrica IATF 16949 de brazos de control forjados 6082-T6 y bujes para Audi A4, A5, A6, A7, A8, Q5, Q7, VW Passat/Touareg y Porsche Macan/Cayenne. 231 SKUs en línea.",
         "h1": "Brazos de Control y Suspensión Multibrazo para Audi, VW y Porsche",
-        "lead": "351 SKUs verificados en línea (60 con fotografía real de fábrica) en aleación forjada 6082-T6 / 6061-T6 para plataformas MLB, MQB y SUVs premium del Grupo VAG.",
+        "lead": "231 SKUs verificados en línea (77 con fotografía real de fábrica) en aleación forjada 6082-T6 / 6061-T6 para plataformas MLB, MQB y SUVs premium del Grupo VAG.",
         "models_es": "Audi A4/A5/A6/A7/A8, Q5/Q7/Q8, VW Passat/Tiguan/Touareg, Porsche Macan/Cayenne/Panamera",
         "prose_html": """
         <h2>Especialistas en Suspensión Multibrazo de Aluminio para Plataformas Audi y VAG</h2>
-        <p>El eje delantero multibrazo de cuatro enlaces de Audi (A4 B5–B9, A5, A6 C5–C8, Q5, Q7 y Porsche Macan) depende de geometría exacta en cada rótula y buje para mantener una dirección firme sin vibraciones al frenar. Como fabricante directo con <strong>351 SKUs Audi/VW/Porsche publicados en línea</strong> dentro de nuestro archivo de más de 7,000 SKUs, Zhejiang MingTu ofrece tanto brazos individuales como kits completos delanteros de 8, 10 y 12 piezas con tornillería.</p>
+        <p>El eje delantero multibrazo de cuatro enlaces de Audi (A4 B5–B9, A5, A6 C5–C8, Q5, Q7 y Porsche Macan) depende de geometría exacta en cada rótula y buje para mantener una dirección firme sin vibraciones al frenar. Como fabricante directo con <strong>231 SKUs Audi/VW/Porsche publicados en línea</strong> dentro de nuestro archivo de más de 7,000 SKUs, Zhejiang MingTu ofrece tanto brazos individuales y bujes como kits completos delanteros de 8, 10 y 12 piezas con tornillería.</p>
         <p>Cada brazo se forja en caliente en nuestras líneas de <strong>650T–3,000T</strong>, pasa por tratamiento térmico T6 en planta y recibe nuestro <strong>tratamiento superficial de 3 pasos</strong> (granallado Sa 2.5, acabado vibratorio y pasivado ácido probado por 720–1,000+ horas en cámara de niebla salina ASTM B117).</p>
         <ul>
           <li><strong>Compatibilidad OE 1:1:</strong> Verificación tridimensional en máquina CMM 3D y precisión CNC ±0.02 mm.</li>

@@ -105,7 +105,11 @@
     "app": "AUDI A4 (8D, B5), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1202-12-mtk1203-12/"
+    "part_url": "/parts/audi/mtk1202-12-mtk1203-12/",
+    "img": "/assets/images/skus/audi/audi-a4-a6-a8-vw-bushing-4d0407181f-mtk1202-12.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A4 (8D, B5), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2) — OE 4D0407181F | MTK1202-12 / MTK1203-12 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1203",
@@ -154,7 +158,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-a4-a8-bushing-8e0407181b-mtk1010-12.webp",
-    "alt": "Forged Bushing (Front Axle, Lower) for AUDI A4 (8E,B6)(8E,B7), A8 (4D) — OE 8E0407181B | MTK1010-12 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A4 (8E, B6) (8E, B7), A8 (4D) — OE 8E0407181B | MTK1010-12 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1010-12/"
@@ -168,7 +172,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-a4-a6-a8-bushing-4d0407182e-mtk1010-14-mtk1202-14.webp",
-    "alt": "Forged Bushing (Front Axle, Lower) for AUDI A4 (8D,B5)(8E,B6)(8E,B7), A6 (4B,C5), A8 (4D), VW PASSAT B5 (3B2) — OE 4D0407182E | MTK1010-14 / MTK1202-14 / MTK1203-14 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2) — OE 4D0407182E | MTK1010-14 / MTK1202-14 / MTK1203-14 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1010-14-mtk1202-14-mtk1203-14/"
@@ -221,7 +225,11 @@
     "app": "AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1204-10/"
+    "part_url": "/parts/audi/mtk1204-10/",
+    "img": "/assets/images/skus/audi/audi-a4-a6-a8-vw-bushing-4d0407183n-mtk1204-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A4 (8D, B5) (8E, B6) (8E, B7), A6 (4B, C5), A8 (4D), VW PASSAT B5 (3B2) — OE 4D0407183N | MTK1204-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTP1200L",
@@ -339,7 +347,11 @@
     "app": "AUDI A4 (8K, B8), Q5 (8R), A6 (4F, C6), A8 (4E)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1000-10-mtk1001-10-mtk1020-10-mtk1021-10-mtk1040-10-mtk1041-10-mtk1200-10-mtk1201-10/"
+    "part_url": "/parts/audi/mtk1000-10-mtk1001-10-mtk1020-10-mtk1021-10-mtk1040-10-mtk1041-10-mtk1200-10-mtk1201-10/",
+    "img": "/assets/images/skus/audi/audi-a4-a6-a8-bushing-8k0407515-mtk1000-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for AUDI A4 (8K, B8), Q5 (8R), A6 (4F, C6), A8 (4E) — OE 8K0407515 | MTK1000-10 / MTK1001-10 / MTK1020-10 / MTK1021-10 / MTK1040-10 / MTK1041-10 / MTK1200-10 / MTK1201-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1002L",
@@ -840,7 +852,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-a4-bushing-8w0407515-mtk1050-1-10.webp",
-    "alt": "Forged Bushing (Front Axle,Upper) for AUDI A4 (8W,B9) — OE 8W0407515 | MTK1050-10 / MTK1051-10 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for AUDI A4 (8W, B9) — OE 8W0407515 | MTK1050-10 / MTK1051-10 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1050-10-mtk1051-10/"
@@ -1051,7 +1063,11 @@
     "app": "AUDI A6 (4F, C6)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1024-10/"
+    "part_url": "/parts/audi/mtk1024-10/",
+    "img": "/assets/images/skus/audi/audi-a6-bushing-4f0407183a-mtk1024-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A6 (4F, C6) — OE 4F0407183A | MTK1024-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1030",
@@ -1268,7 +1284,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-a8-bushing-4h0407182b-mtk1042-14.webp",
-    "alt": "Forged Bushing (Front Axle, Lower) for AUDI A8 (4H) — OE 4H0407182B | MTK1042-14 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI A8 (4H) — OE 4H0407182B | MTK1042-14 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1042-14/"
@@ -1403,7 +1419,11 @@
     "app": "AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1065-10-mtk1066-10/"
+    "part_url": "/parts/audi/mtk1065-10-mtk1066-10/",
+    "img": "/assets/images/skus/audi/audi-porsche-cayenne-bushing-4m0407515-mtk1065-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for AUDI Q5 (FY), Q7 (4M), PORSCHE CAYENNE (9YA) — OE 4M0407515 | MTK1065-10 / MTK1066-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1067L",
@@ -1442,7 +1462,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407181-mtk1067-12.webp",
-    "alt": "Forged Bushing (Front Axle, Lower forward,Inner) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407181 | MTK1067-12 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower forward, Inner) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407181 | MTK1067-12 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1067-12/"
@@ -1456,7 +1476,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407182-mtk1067-14.webp",
-    "alt": "Forged Bushing (Front Axle, Lower forward,Rear) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407182 | MTK1067-14 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower forward, Rear) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407182 | MTK1067-14 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1067-14/"
@@ -1508,7 +1528,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-q7-a8-quattro-bushing-4m0407183a-mtk1068-10.webp",
-    "alt": "Forged Bushing (Front Axle, Lower rearward) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407183A | MTK1068-10 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower rearward) for AUDI Q7 (4M), A8 Quattro, PORSCHE CAYENNE (9YA) — OE 4M0407183A | MTK1068-10 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1068-10/"
@@ -1542,7 +1562,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-q5-bushing-4m0407182-mtk1055-14.webp",
-    "alt": "Forged Bushing (Front Axle, Lower forward,Rear) for AUDI Q5 (FY) — OE 4M0407182 | MTK1055-14 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower forward, Rear) for AUDI Q5 (FY) — OE 4M0407182 | MTK1055-14 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1055-14/"
@@ -1584,7 +1604,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/audi-q5-bushing-80a407183-mtk1056-10.webp",
-    "alt": "Forged Bushing (Front Axle, Lower) for AUDI Q5 (FY) — OE 80A407183 | MTK1056-10 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for AUDI Q5 (FY) — OE 80A407183 | MTK1056-10 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1056-10/"
@@ -1661,7 +1681,11 @@
     "app": "AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955), PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1062-10-mtk1064-10-mtk1802-10/"
+    "part_url": "/parts/audi/mtk1062-10-mtk1064-10-mtk1802-10/",
+    "img": "/assets/images/skus/audi/audi-vw-touareg-porsche-panamera-cayenne-bushing-7l0407077-mtk1062-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for AUDI Q7（4L）, VW TOUAREG (7L), PORSCHE CAYENNE (955), PANAMERA(970) — OE 7L0407077 | MTK1062-10 / MTK1064-10 / MTK1802-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1061L",
@@ -1714,7 +1738,7 @@
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
     "img": "/assets/images/skus/audi/vw-touareg-porsche-cayenne-bushing-7p0407077-mtk1063-10.webp",
-    "alt": "Forged Bushing (Front Axle,Upper) for VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7P0407077 | MTK1063-10 | Zhejiang MingTu",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for VW TOUAREG (7P), PORSCHE CAYENNE (958) — OE 7P0407077 | MTK1063-10 | Zhejiang MingTu",
     "w": 900,
     "h": 675,
     "part_url": "/parts/audi/mtk1063-10/"
@@ -1789,7 +1813,11 @@
     "app": "AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1060-14-mtk1061-14/"
+    "part_url": "/parts/audi/mtk1060-14-mtk1061-14/",
+    "img": "/assets/images/skus/audi/audi-vw-touareg-porsche-cayenne-bushing-7l0407182f-mtk1060-14.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower Rear) for AUDI Q7（4L）, VW TOUAREG (7P), PORSCHE CAYENNE — OE 7L0407182F | MTK1060-14 / MTK1061-14 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTP1060",
@@ -1939,7 +1967,11 @@
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1800-12/"
+    "part_url": "/parts/audi/mtk1800-12/",
+    "img": "/assets/images/skus/audi/porsche-panamera-bushing-97034125101-mtk1800-12.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for PORSCHE PANAMERA(970) — OE 97034125101 | MTK1800-12 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1800-13 / MTK1801-13",
@@ -1949,7 +1981,11 @@
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1800-13-mtk1801-13/"
+    "part_url": "/parts/audi/mtk1800-13-mtk1801-13/",
+    "img": "/assets/images/skus/audi/porsche-panamera-bushing-97034124301-mtk1800-13.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for PORSCHE PANAMERA(970) — OE 97034124301 | MTK1800-13 / MTK1801-13 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1800-14",
@@ -1959,7 +1995,11 @@
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1800-14/"
+    "part_url": "/parts/audi/mtk1800-14/",
+    "img": "/assets/images/skus/audi/porsche-panamera-bushing-97034124510-mtk1800-14.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for PORSCHE PANAMERA(970) — OE 97034124510 | MTK1800-14 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1803",
@@ -2019,7 +2059,11 @@
     "app": "PORSCHE PANAMERA(970)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1801-14/"
+    "part_url": "/parts/audi/mtk1801-14/",
+    "img": "/assets/images/skus/audi/porsche-panamera-bushing-97034124521-mtk1801-14.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for PORSCHE PANAMERA(970) — OE 97034124521 | MTK1801-14 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1811",
@@ -2039,7 +2083,11 @@
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1811-10/"
+    "part_url": "/parts/audi/mtk1811-10/",
+    "img": "/assets/images/skus/audi/audi-porsche-panamera-taycan-bushing-971407087c-mtk1811-10.webp",
+    "alt": "Control Arm Bushing (Front Axle, Upper) for AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16- — OE 971407087C | MTK1811-10 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1810L",
@@ -2089,7 +2137,11 @@
     "app": "AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16-",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1810-14l/"
+    "part_url": "/parts/audi/mtk1810-14l/",
+    "img": "/assets/images/skus/audi/audi-porsche-panamera-taycan-bushing-971407183b-mtk1810-14l.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower LH) for AUDI, E-TRON GT(F83) 20-, PORSCHE, TAYCAN (Y1_) 19-, PANAMERA (971) 16- — OE 971407183B | MTK1810-14L | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1810-14R",
@@ -2179,7 +2231,11 @@
     "app": "VW CADDY III, GOLF V, JETTA III, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1210-12-mtk1227-12-mtk1213-12/"
+    "part_url": "/parts/audi/mtk1210-12-mtk1227-12-mtk1213-12/",
+    "img": "/assets/images/skus/audi/vw-golf-tiguan-jetta-bushing-1k0407182-mtk1210-12.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for VW CADDY III, GOLF V, JETTA III, TIGUAN (5N) — OE 1K0407182 | MTK1210-12 / MTK1227-12 / MTK1213-12 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1214-14L",
@@ -2189,7 +2245,11 @@
     "app": "VW CADDY III, GOLF V, VI, JETTA III",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1214-14l/"
+    "part_url": "/parts/audi/mtk1214-14l/",
+    "img": "/assets/images/skus/audi/vw-golf-jetta-bushing-1k0199231g-mtk1214-14l.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower LH) for VW CADDY III, GOLF V, VI, JETTA III — OE 1K0199231G | MTK1214-14L | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTK1214-14R",
@@ -2199,7 +2259,11 @@
     "app": "VW CADDY III, GOLF V, VI, JETTA III",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1214-14r/"
+    "part_url": "/parts/audi/mtk1214-14r/",
+    "img": "/assets/images/skus/audi/vw-golf-jetta-bushing-1k0199232g-mtk1214-14r.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower RH) for VW CADDY III, GOLF V, VI, JETTA III — OE 1K0199232G | MTK1214-14R | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTQ1213L",
@@ -2319,7 +2383,11 @@
     "app": "VW PASSAT B6, B7, TIGUAN (5N)",
     "brand": "Audi, VW & Porsche",
     "slug": "audi-suspension-parts",
-    "part_url": "/parts/audi/mtk1210-14/"
+    "part_url": "/parts/audi/mtk1210-14/",
+    "img": "/assets/images/skus/audi/vw-passat-tiguan-bushing-3c0199231a-mtk1210-14.webp",
+    "alt": "Control Arm Bushing (Front Axle, Lower) for VW PASSAT B6, B7, TIGUAN (5N) — OE 3C0199231A | MTK1210-14 | Zhejiang MingTu",
+    "w": 900,
+    "h": 675
   },
   {
     "mt": "MTQ1210L",
