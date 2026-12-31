@@ -178,6 +178,9 @@ BRAND_CARDS_META = {
     "chevrolet-suspension-parts": {
         "models": "Cruze, Malibu, Impala, Camaro, Silverado 1500/2500, Tahoe, Traverse, Buick & GMC",
         "photo": "home-cap-2",
+        "catalog_icon": "/assets/images/catalog-icons/chevrolet-gm-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/chevrolet-gm-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Chevrolet, Buick, Cadillac & GMC (GM) Forged Aluminum Lower Control Arm Series — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "tesla-suspension-parts": {
         "models": "Tesla Model 3 (5YJ3), Model Y, Model S, Model X — Heavy-Duty EV Forged Arms",
@@ -193,6 +196,9 @@ BRAND_CARDS_META = {
     "ford-lincoln-suspension-parts": {
         "models": "Ford F-150, Fusion, Mondeo, Focus, Explorer, Mustang, Edge, Lincoln MKZ & Navigator",
         "photo": "home-cap-4",
+        "catalog_icon": "/assets/images/catalog-icons/ford-lincoln-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/ford-lincoln-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Ford, Lincoln & Mazda Heavy-Duty Forged Suspension Control Arm Series (Explorer, Focus, Mondeo, F-150, Lincoln MKZ) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "mercedes-suspension-parts": {
         "models": "Mercedes-Benz C-Class, E-Class, S-Class (W220–W223), GLS, G63 AMG, Vito W447",
@@ -204,18 +210,30 @@ BRAND_CARDS_META = {
     "japanese-car-suspension-parts": {
         "models": "Toyota, Honda, Nissan, Lexus, Infiniti, Subaru — Precision OEM-Fit Arms & Links",
         "photo": "products-3",
+        "catalog_icon": "/assets/images/catalog-icons/japanese-car-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/japanese-car-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Japanese Car Forged Aluminum Lower Control Arm Series (Toyota, Honda, Nissan, Lexus, Infiniti, Subaru) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "hyundai-and-kia-suspension-parts": {
         "models": "Hyundai Sonata, Santa Fe, Tucson, Kia Sorento, Sportage, Genesis GV80/G80",
         "photo": "home-supplier-1",
+        "catalog_icon": "/assets/images/catalog-icons/hyundai-kia-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/hyundai-kia-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Hyundai, Kia & Genesis Forged Aluminum Multi-Link Suspension Control Arm Kit (Sonata, Santa Fe, Sorento, Genesis G80/GV80) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "land-rover-jaguar-suspension-parts": {
         "models": "Range Rover, Range Rover Sport, Evoque, Velar, Discovery, Defender, Jaguar XE, XF, XJ, F-Pace, E-Pace",
         "photo": "products-1",
+        "catalog_icon": "/assets/images/catalog-icons/land-rover-jaguar-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/land-rover-jaguar-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Land Rover & Jaguar Forged Aluminum Multi-Link Suspension Control Arm Kit (Range Rover, Discovery, Defender, Jaguar XF/XE/F-Pace) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
     "volvo-suspension-parts": {
         "models": "Volvo S60, S80, S90/V90, V40, V70, XC40, XC60, XC70, XC90",
         "photo": "products-2",
+        "catalog_icon": "/assets/images/catalog-icons/volvo-control-arm-catalog.webp",
+        "catalog_icon_og": "/assets/images/catalog-icons/volvo-control-arm-catalog.jpg",
+        "catalog_icon_alt": "Volvo Forged Aluminum 8-Piece Suspension Control Arm Series (S60, S80, S90, XC40, XC60, XC90) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
 }
 
