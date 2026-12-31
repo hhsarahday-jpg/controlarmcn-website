@@ -75,5 +75,12 @@
     "brand": "Volvo",
     "title": "Volvo Suspension Parts",
     "count": 61
+  },
+  {
+    "key": "chinese_ev",
+    "slug": "chinese-ev-suspension-parts",
+    "brand": "Chinese Cars & EVs (BYD, Chery, NIO, Xpeng, Geely)",
+    "title": "Chinese Car & EV Suspension Parts",
+    "count": 726
   }
 ]

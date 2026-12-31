@@ -65,7 +65,7 @@ Key `scripts/build.py` entry points: `render_layout` (header, topbar, language s
 - **Address:** No.655, Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China · Map coordinates `27.683518, 120.681785`
 - **Facility & Equipment:** **30,000 m²** integrated plant · **650T–3,000T** closed-die hot forging presses · **40+ sets** of 4-axis and 5-axis CNC machining centers (**±0.02 mm** tolerance) · in-house T6 heat treatment · 3-step Sa 2.5 sand-blasting & acid passivation (**720–1,000h+** ASTM B117 salt spray) · in-house 3D CMM & metallurgical/fatigue lab
 - **Materials:** Certified **6061-T6**, **6082-T6**, and **7075** forged aluminum
-- **Catalog:** **7,000+ SKUs** total · **1,837 SKUs** online across 11 major automotive platforms + Chinese EV / NEV program
+- **Catalog:** **7,000+ SKUs** total · **2,563 SKUs** online across 12 automotive catalogs (including 726 SKUs for 10 Chinese car & EV brands: BYD, Chery, NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC, Wuling)
 - **Certifications:** **IATF 16949:2016** (NQA Cert `#0559540`, valid to **Dec 19, 2027**), **ISO 14001:2015**, **ISO 45001:2018**
 - **Commercial Terms:** **24 months / 100,000 km** factory warranty · MOQ **1 carton** (stocked SKUs) / ODM **100 pcs** (control arms), **200 pcs** (tie rod ends, stabilizer links, bushings, ball joints) · 20–35 day first-article mold development · **FOB Ningbo / Shanghai / Guangzhou, CIF, DDP, EXW**
 - **Global Export Footprint:** Exported to **35+ countries** (38 verified countries across Europe, North America, South America, Middle East, Asia, and Africa)

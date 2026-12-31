@@ -340,8 +340,8 @@ ES_PRODUCT_TYPES = [
 ES_CHINESE_EV = {
     "es_slug": "vehiculos-electricos-chinos",
     "en_slug": "chinese-ev-suspension-parts",
-    "title": "Suspensión y Brazos de Control para Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng) | MingTu",
-    "description": "Fábrica IATF 16949 de brazos de control forjados para BYD, Zeekr 007, NIO, Li Auto L6, Hongqi y Xpeng. 30+ moldes nuevos 2026, MOQ 100 pzas ODM.",
-    "h1": "Brazos de Control y Suspensión para Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi y Xpeng)",
-    "lead": "Brazos de control de aluminio forjado 6061-T6 y 6082-T6 diseñados para las flotas en rápida expansión de autos eléctricos chinos en México, Latinoamérica, España, Europa y Medio Oriente.",
+    "title": "Suspensión y Brazos de Control para Autos y EV Chinos (BYD, Chery, NIO, Geely, Xpeng) | MingTu",
+    "description": "Fábrica IATF 16949 de suspensión para autos y EV chinos: 726 SKUs en línea para BYD, Chery, NIO, Xpeng, Geely, Changan, JAC, BAIC, Aeolus y Wuling.",
+    "h1": "Suspensión y Brazos de Control para Autos y Vehículos Eléctricos Chinos (726 SKUs)",
+    "lead": "Catálogo directo de fábrica con 726 SKUs en línea para BYD, Chery (Tiggo/Jetour/Arrizo), NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC y Wuling, además de moldes 2026 para Zeekr, Li Auto y Hongqi.",
 }

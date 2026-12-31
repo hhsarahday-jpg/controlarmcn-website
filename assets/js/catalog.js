@@ -180,9 +180,21 @@
       return String(str || '').toLowerCase().replace(/[\s\-_/.,]+/g, '');
     }
 
-    function isInQuote(mt, oe) {
+    function isInQuote(rowOrMt, oeArg) {
       const list = window.MTQuote ? window.MTQuote.get() : [];
-      return list.some((x) => x.mt === mt && x.oe === oe);
+      if (rowOrMt && typeof rowOrMt === 'object') {
+        const r = rowOrMt;
+        return list.some(
+          (x) =>
+            (x.mt || '') === (r.mt || '') &&
+            (x.oe || '') === (r.oe || '') &&
+            (Boolean(r.mt || r.oe) ||
+              ((x.item || '') === (r.item || '') &&
+                (x.desc || '') === (r.desc || '') &&
+                (x.app || '') === (r.app || '')))
+        );
+      }
+      return list.some((x) => (x.mt || '') === (rowOrMt || '') && (x.oe || '') === (oeArg || ''));
     }
 
     function populateFilters() {
@@ -279,7 +291,7 @@
 
       tbody.innerHTML = slice
         .map((row, idx) => {
-          const added = isInQuote(row.mt, row.oe);
+          const added = isInQuote(row);
           const absIdx = start + idx;
           const imgCount = Array.isArray(row.imgs) ? row.imgs.length : row.img ? 1 : 0;
           const photoHtml = row.img
@@ -289,13 +301,15 @@
                </button>`
             : `<span class="sku-thumb-empty">Factory<br/>on file</span>`;
           const hasMt = Boolean(String(row.mt || '').trim());
+          const hasOe = Boolean(String(row.oe || '').trim());
+          const oeLabel = hasOe ? row.oe : 'On request';
           const partUrl = row.part_url || '';
           const mtCellHtml = hasMt
             ? `<td class="code-cell">${partUrl ? `<a class="sku-part-link" href="${esc(partUrl)}">${esc(row.mt)}</a>` : esc(row.mt)}</td>`
-            : `<td class="code-cell"><button type="button" class="mt-on-request-btn" data-add-idx="${absIdx}" title="Add OE ${esc(row.oe)} to your RFQ quote list">On request &ndash; send RFQ</button></td>`;
+            : `<td class="code-cell"><button type="button" class="mt-on-request-btn" data-add-idx="${absIdx}" title="Add ${esc(hasOe ? 'OE ' + row.oe : row.app + ' ' + row.item)} to your RFQ quote list">On request &ndash; send RFQ</button></td>`;
           const oeCellHtml = partUrl
-            ? `<td class="oe-cell"><a class="sku-oe-link" href="${esc(partUrl)}">${esc(row.oe)}</a></td>`
-            : `<td class="oe-cell">${esc(row.oe)}</td>`;
+            ? `<td class="oe-cell"><a class="sku-oe-link" href="${esc(partUrl)}">${esc(oeLabel)}</a></td>`
+            : `<td class="oe-cell">${esc(oeLabel)}</td>`;
           const quoteLabel = added ? 'In Quote ✓' : hasMt ? '+ Quote' : '+ Add to RFQ';
           return `
             <tr>
@@ -424,7 +438,28 @@
         });
     }
 
-    if (isGlobal && !params.get('q') && 'IntersectionObserver' in window) {
+    document.addEventListener('click', (e) => {
+      const brandBtn = e.target.closest('[data-filter-brand]');
+      if (!brandBtn || !brandSelect) return;
+      const targetBrand = brandBtn.dataset.filterBrand || '';
+      if (!catalogLoaded) {
+        loadCatalog();
+      }
+      const applyTarget = () => {
+        brandSelect.value = targetBrand;
+        if (searchInput) searchInput.value = '';
+        applyFilters();
+        mount.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      if (allItems.length) {
+        applyTarget();
+      } else {
+        setTimeout(applyTarget, 250);
+      }
+    });
+
+    const isEager = mount.dataset.eager === 'true';
+    if (isGlobal && !isEager && !params.get('q') && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
