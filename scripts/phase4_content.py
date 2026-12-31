@@ -309,44 +309,45 @@ PRODUCT_TYPES = [
 # ==========================================================================
 CHINESE_EV_PAGE = {
     "slug": "chinese-ev-suspension-parts",
-    "title": "Chinese EV Suspension Parts Manufacturer — BYD, Zeekr, NIO, Li Auto, Hongqi & Xpeng | MingTu",
-    "description": "IATF 16949 forged aluminum control arms for Chinese EVs: BYD, Zeekr 007, NIO, Li Auto L6, Hongqi & Xpeng. 30+ new 2026 molds, ODM MOQ 100 pcs.",
-    "h1": "Chinese EV & NEV Suspension Parts — BYD, Zeekr, NIO, Li Auto, Hongqi & Xpeng",
+    "title": "Chinese Car & EV Suspension Parts — BYD, Chery, NIO, Xpeng, Geely | MingTu",
+    "description": "IATF 16949 factory for Chinese car & EV suspension parts: 726 online SKUs for BYD, Chery, NIO, Xpeng, Geely, Changan, JAC, BAIC, Aeolus & Wuling.",
+    "h1": "Chinese Car & EV Suspension Parts — BYD, Chery, NIO, Xpeng, Geely & More",
     "lead": (
-        "Factory-direct forged 6061-T6 & 6082-T6 aluminum control arms and multi-link chassis components "
-        "engineered for rapidly exporting Chinese New Energy Vehicles (NEVs)—30+ new molds launched for 2026."
+        "Factory-direct control arms, tie rod ends, rack ends, stabilizer links, and ball joints for "
+        "10 major Chinese vehicle & NEV brands (726 online SKUs covering BYD, Chery, NIO, Xpeng, Geely, "
+        "Dongfeng Aeolus, JAC, Changan, BAIC & Wuling — plus 2026 new molds for Zeekr, Li Auto & Hongqi)."
     ),
     "brands_grid": [
-        ("BYD", "Atto 3 (Yuan Plus), Seal, Han, Tang, Dolphin, Sealion 7, Song Plus / Seal U",
-         "Front lower forged aluminum control arms, rear multi-link camber & toe arms, heavy-duty stabilizer links and compliance bushings built for high-mileage EV taxi and retail fleets."),
-        ("Zeekr", "Zeekr 001, Zeekr 007, Zeekr X, Zeekr 009",
-         "SEA-architecture forged aluminum double-wishbone front upper/lower arms and multi-link rear arms—including 2026 new releases MTK8515 and MTK8516 for Zeekr 007."),
-        ("NIO", "NIO ET5, ET5T, ET7, ES6 / EL6, ES8 / EL8, EC6",
-         "High-strength forged aluminum front five-link and rear multi-link suspension arms—including MTK8800 and MTK8803 for NIO ET5 and ES6 platforms exported across Europe and the Middle East."),
-        ("Li Auto", "Li Auto L6, L7, L8, L9 & Mega",
-         "Heavy-duty air-suspension compatible forged aluminum double-wishbone front arms and 5-link rear arms (including MTK8405 and MTK8406 for Li Auto L6) rated for heavy EREV SUV axle loads."),
-        ("Hongqi", "Hongqi H5, H9, HS3, HS5, HS7, E-HS9 & E-QM5",
-         "Luxury sedan and electric SUV forged aluminum control arms with verified OE coverage including 2904025-HT01, 2904030-HT01, and 2904125-DA01 for fast-growing Middle East, CIS, and European export markets."),
-        ("Xpeng", "Xpeng G6, G9, P7, P7i, G3i & X9",
-         "Precision 5-axis CNC forged aluminum double-wishbone and multi-link suspension components designed for Xpeng's SEPA 2.0 EV chassis architecture, plus custom rapid tooling for new models."),
+        ("BYD", "Atto 3 (Yuan Plus EV), Dolphin, Seagull, Song Plus EV/DM-i, Qin Plus, Han DM-i, F3/G3/L3, S6, F6",
+         "119 online SKUs covering front lower control arms, ball joints, tie rod ends, rack ends, and stabilizer links for high-mileage BYD EV and DM-i fleets worldwide."),
+        ("Chery / Jetour / Exeed", "Tiggo 3/3x/5/5x/7/8/8 Pro/9, Arrizo 5/7/8, Jetour X70/Dashing/T2, Exeed LX/RX, eQ1, Qoros, Karry",
+         "215 online SKUs spanning Chery's globally exported SUV, sedan, and EV lineup across Latin America, Middle East, CIS, and Africa."),
+        ("NIO", "NIO ES8, ES6 (incl. 2023–), EC6, ET5, ET7, ES7, EC7",
+         "41 online SKUs of forged aluminum multi-link front upper/lower straight & curved control arms and stabilizer links for NIO's premium electric lineup."),
+        ("Xpeng", "Xpeng P7, G3, G3i, P5 & MONA M03",
+         "19 online SKUs of OEM-spec control arms, tie rod ends, rack ends, ball joints, and stabilizer links for Xpeng's rapidly expanding export fleet."),
+        ("Geely", "Emgrand EC7/EC8, Boyue (Atlas), Vision (FC/X1/X3), Gleagle GX7, MK, CK & Panda",
+         "63 online SKUs covering heavy-duty lower control arm assemblies, steering tie rod ends, rack ends, ball joints, and sway bar links."),
+        ("Dongfeng Aeolus, JAC, Changan, BAIC & Wuling", "Aeolus Yixuan/AX7/E70/Haohan, JAC Refine S3/S5/J7, Changan CS35/CS75/Eado/Alsvin, BAIC EU5/Senova, Wuling Hongguang/Bingo/Mini EV",
+         "269 combined online SKUs covering high-volume Chinese passenger, commercial, and compact EV platforms exported globally — plus Zeekr 007, Li Auto L6 & Hongqi 2026 molds."),
     ],
     "new_launch_rows": [
         ("Hongqi", "H5 / H9 / HS3 / HS5 / HS7 / E-QM5", "2904025-HT01 / 2904030-HT01 / 2904125-DA01", "Forged Aluminum Control Arms (Front & Rear)", "2026 Launch — RFQ for Full List"),
         ("Zeekr", "Zeekr 007 (SEA Platform)", "MTK8515 / MTK8516", "Forged Aluminum Control Arm Pair (LH/RH)", "2026 New Mold Ready"),
-        ("NIO", "NIO ET5 / ES6 (EL6)", "MTK8800 / MTK8803", "Forged Aluminum Front Multi-Link Control Arms", "2026 New Mold Ready"),
+        ("NIO", "NIO ET5 / ES6 / ES8 / ET7 (41 SKUs Online)", "P0002302AB / P0246535AA / MTK8800 / MTK8803", "Forged Aluminum Front Multi-Link Control Arms & Links", "41 SKUs Listed Online"),
         ("Li Auto", "Li Auto L6 (EREV SUV)", "MTK8405 / MTK8406", "Forged Aluminum Double-Wishbone Control Arms", "2026 New Mold Ready"),
-        ("Leapmotor & GAC", "Leapmotor C11 / C12 & GAC Trumpchi GS5", "Full Rear Multi-Link & Front Sets", "Forged Aluminum Control Arms & Links", "2026 New Mold Ready"),
-        ("BYD & Xpeng", "BYD Seal / Han / Atto 3 / Tang & Xpeng G6 / G9 / P7", "OE Matched on Request", "Forged Aluminum Control Arms, Links & Bushings", "Active Tooling & ODM Program"),
+        ("BYD & Xpeng", "BYD Atto 3 / Dolphin / Seagull / Song Plus / Qin Plus & Xpeng P7 / G3i / MONA M03", "48069-02300 / 3310100DC1-ZC (138 SKUs Online)", "Control Arms, Tie Rod Ends, Rack Ends, Ball Joints & Links", "138 SKUs Listed Online"),
+        ("Chery, Geely, Changan, JAC, Aeolus, BAIC & Wuling", "Tiggo 7/8/9, Jetour T2, Emgrand, CS75, Refine S3, Yixuan, EU5, Hongguang & Bingo", "T11-2909010 / 2904100S08 / 23989919 (547 SKUs Online)", "Full Chassis Line: Control Arms, Tie Rods, Ball Joints & Links", "547 SKUs Listed Online"),
     ],
     "faqs": [
-        ("Why do Chinese EVs like BYD, Zeekr, NIO, Li Auto, Hongqi, and Xpeng need forged aluminum control arms?",
-         "Modern Chinese EVs and EREVs combine 2,000–2,600 kg battery-heavy curb weights with instant electric motor torque and sophisticated double-wishbone / 5-link aluminum chassis architectures. Hot-forged 6061-T6 and 6082-T6 aluminum arms deliver the fatigue strength, impact toughness, and low unsprung weight required to prevent premature cracking or alignment drift."),
-        ("Which Chinese EV control arms are already launched and ready to quote?",
-         "As announced in our 2026 New Launch program, Zhejiang MingTu has released 30+ newly developed molds covering Hongqi H5/H9/HS3/HS5/HS7/E-QM5 (including OE 2904025-HT01, 2904030-HT01, 2904125-DA01), Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6, Leapmotor C11/C12, plus active programs for BYD and Xpeng."),
-        ("I distribute Chinese EV parts in Europe, UAE, Mexico, or CIS—can you develop additional BYD or Xpeng SKUs from samples?",
-         "Yes. Send us the OE part numbers, VIN fitment list, or physical samples. Our 30+ R&D engineers perform 3D optical scanning, FEA load simulation, and in-house forging die manufacturing with first-article samples ready in 20–35 days."),
-        ("What is the MOQ and shipping option for Chinese EV suspension parts?",
-         "Stocked EV SKUs can be ordered from MOQ 1 full carton and consolidated alongside Tesla, BMW, Audi, or Mercedes control arms. We support FOB Ningbo/Shanghai/Guangzhou, CIF, EXW, and door-to-door DDP delivery with full Certificate of Origin documentation."),
+        ("Which Chinese vehicle brands and models are included in MingTu's online catalog?",
+         "Our online Chinese Vehicle & EV catalog publishes 726 verified SKUs across 10 major brands: Chery (215 SKUs incl. Tiggo 3/5/7/8/9, Arrizo, Jetour & Exeed), BYD (119 SKUs incl. Atto 3/Yuan Plus, Dolphin, Seagull, Song Plus, Qin Plus, Han & F3), Dongfeng Aeolus (72 SKUs), Geely (63 SKUs), JAC (63 SKUs), Changan (62 SKUs), NIO (41 SKUs), BAIC (37 SKUs), Wuling/Baojun (35 SKUs), and Xpeng (19 SKUs) — alongside our 2026 new-mold launches for Zeekr 007, Li Auto L6, Hongqi, and Leapmotor."),
+        ("Why do some Chinese car SKUs currently show 'On request' for the MT factory number or photos?",
+         "We published our Chinese vehicle OE cross-reference catalog early so overseas distributors can immediately search OE numbers, verify model coverage, and request factory pricing. Internal MT factory codes and studio photos for this series are being finalized and will be updated progressively—just click '+ Add to RFQ' on any row with the OE number or vehicle model for a 24-hour factory quote."),
+        ("Why do Chinese EVs like BYD, NIO, Xpeng, Zeekr, and Li Auto need forged aluminum control arms?",
+         "Modern Chinese EVs and EREVs combine 2,000–2,600 kg battery-heavy curb weights with instant electric motor torque and multi-link aluminum chassis architectures. Hot-forged 6061-T6 and 6082-T6 aluminum arms deliver the fatigue strength, impact toughness, and low unsprung weight required to prevent premature cracking or alignment drift."),
+        ("What is the MOQ and shipping option for Chinese car & EV suspension parts?",
+         "Stocked SKUs start from MOQ 1 full carton and can be consolidated alongside Tesla, BMW, Audi, or Mercedes control arms in one shipment. Custom ODM runs are 100 pcs for control arms and 200 pcs for tie rod ends, rack ends, stabilizer links, bushings, and ball joints, backed by our 24-month / 100,000 km warranty and FOB, CIF, EXW, or DDP shipping."),
     ],
 }
 
@@ -454,7 +455,7 @@ NEWS_ARTICLES = [
         <p>Before export dispatch, finished assemblies are packed in protective poly-bags, individual branded or neutral inner cartons, double-wall export master boxes, and ISPM-15 export pallets ready for Ningbo, Shanghai, or Guangzhou departure under FOB, CIF, EXW, or door-to-door DDP terms. Stocked SKUs ship from just <strong>MOQ 1 full carton</strong> with our standard <strong>24-month / 100,000 km warranty</strong> so importers can verify our craftsmanship on a trial order before scaling up.</p>
 
         <h2>7,000+ SKUs Backed by Direct Factory Accountability</h2>
-        <p>Over ten years of continuous die development have built a tooling archive of <strong>7,000+ suspension and steering SKUs</strong>—with <strong>1,837 verified SKUs published online</strong> as individual specification pages across <a href="/products/control-arms/">control arms</a>, <a href="/products/stabilizer-links/">stabilizer links</a>, <a href="/products/ball-joints/">ball joints</a>, <a href="/products/tie-rod-ends/">tie rod ends</a>, and <a href="/products/bushings/">bushings</a>. Whether you plan to audit our factory in person in Ruian or via live video walkthrough, explore our <a href="/visit-mt-factory/">Visit MT Factory</a> and <a href="/visit-mt-factory/quality-gate/">Quality Gate</a> pages or contact Sarah Song directly at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or WhatsApp <strong>+86-13587992001</strong> to schedule your inspection.</p>
+        <p>Over ten years of continuous die development have built a tooling archive of <strong>7,000+ suspension and steering SKUs</strong>—with <strong>2,563 verified SKUs published online</strong> as individual specification pages across <a href="/products/control-arms/">control arms</a>, <a href="/products/stabilizer-links/">stabilizer links</a>, <a href="/products/ball-joints/">ball joints</a>, <a href="/products/tie-rod-ends/">tie rod ends</a>, and <a href="/products/bushings/">bushings</a>. Whether you plan to audit our factory in person in Ruian or via live video walkthrough, explore our <a href="/visit-mt-factory/">Visit MT Factory</a> and <a href="/visit-mt-factory/quality-gate/">Quality Gate</a> pages or contact Sarah Song directly at <strong>sarah@controlarmcn.com</strong> (CC <strong>sarah@zjmingtu.com</strong>) or WhatsApp <strong>+86-13587992001</strong> to schedule your inspection.</p>
         """,
     },
     {
@@ -728,7 +729,7 @@ GEO_GUIDES = [
         <div class="geo-answer-box">
           <strong>Direct Answer:</strong> Start with a 1-carton-per-SKU mixed trial order across 10–25 high-velocity OE numbers, request pre-shipment 3D CMM and pull-out reports, and run physical workshop fitment checks before scaling to full 20ft/40ft container commitments.
         </div>
-        <p>A confident manufacturer welcomes small structured verification orders. At Zhejiang MingTu, stocked SKUs across our <a href="/products/">1,837 online catalog parts</a> (7,000+ total) ship from <strong>MOQ 1 full carton</strong>, and we welcome both in-person Ruian factory audits and live video walkthroughs—book yours via our <a href="/visit-mt-factory/">Visit MT Factory page</a> or <a href="/contact-us-now/">Request a Quote</a>.</p>
+        <p>A confident manufacturer welcomes small structured verification orders. At Zhejiang MingTu, stocked SKUs across our <a href="/products/">2,563 online catalog parts</a> (7,000+ total) ship from <strong>MOQ 1 full carton</strong>, and we welcome both in-person Ruian factory audits and live video walkthroughs—book yours via our <a href="/visit-mt-factory/">Visit MT Factory page</a> or <a href="/contact-us-now/">Request a Quote</a>.</p>
 
         <div class="sources-box">
           <h3>Technical Standards &amp; Audit References</h3>
@@ -1023,7 +1024,7 @@ GEO_GUIDES = [
             ("Which Chinese seaports are closest to Zhejiang MingTu's factory?",
              "Our factory in Ruian, Zhejiang is located close to Ningbo Port (our primary deep-water export hub) and Shanghai Port, with seamless consolidation also supported via Guangzhou and Yiwu."),
             ("Can I order a mixed container combining Audi, BMW, Mercedes, and Tesla parts?",
-             "Yes. Stocked SKUs carry an MOQ of just 1 full carton per part number, so you can combine dozens or hundreds of different SKUs across all 11 vehicle brands into a single 20ft or 40ft container or LCL/DDP shipment."),
+             "Yes. Stocked SKUs carry an MOQ of just 1 full carton per part number, so you can combine dozens or hundreds of different SKUs across all 12 vehicle platform catalogs (including Chinese brands) into a single 20ft or 40ft container or LCL/DDP shipment."),
             ("Do you provide Certificate of Origin and custom private-label boxes?",
              "Yes. We provide complete export documentation including Commercial Invoice, Packing List, Bill of Lading, and Certificate of Origin, as well as laser-etched part branding, custom full-color retail boxes, and barcode labels."),
             ("How fast will I receive a quotation after sending my OE list?",

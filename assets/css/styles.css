@@ -330,6 +330,11 @@ p { margin: 0 0 1rem; color: var(--ink-700); }
   cursor: pointer;
   transition: all var(--transition);
   white-space: nowrap;
+  max-width: 100%;
+}
+.section-header-row .btn {
+  white-space: normal;
+  text-align: center;
 }
 .btn-primary {
   background: var(--brand-text);

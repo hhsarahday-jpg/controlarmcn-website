@@ -95,12 +95,20 @@
 
   function addToQuote(item) {
     const list = getQuoteList();
-    const exists = list.find((x) => x.mt === item.mt && x.oe === item.oe);
+    const sameId = (x) =>
+      (x.mt || '') === (item.mt || '') &&
+      (x.oe || '') === (item.oe || '') &&
+      (Boolean(item.mt || item.oe) ||
+        ((x.item || '') === (item.item || '') &&
+          (x.desc || '') === (item.desc || '') &&
+          (x.app || '') === (item.app || '')));
+    const exists = list.find(sameId);
     if (!exists) {
       list.push({
         mt: item.mt || '',
         oe: item.oe || '',
         item: item.item || 'Suspension Part',
+        desc: item.desc || '',
         app: item.app || '',
         brand: item.brand || '',
         qty: 50,
@@ -108,7 +116,7 @@
       saveQuoteList(list);
       trackEvent('add_to_rfq', {
         mt_no: item.mt || 'on_request',
-        oe_no: String(item.oe || '').slice(0, 64),
+        oe_no: String(item.oe || 'on_request').slice(0, 64),
         brand: item.brand || '',
         part_type: item.item || 'Suspension Part',
       });
@@ -772,7 +780,8 @@
     document.addEventListener('click', (e) => {
       const fullCsv = e.target.closest('[data-full-csv-download]');
       if (fullCsv) {
-        trackEvent('csv_download', { source: 'full_catalog_csv', rows: 1837 });
+        const cnt = parseInt(fullCsv.dataset.skuCount || '2563', 10) || 2563;
+        trackEvent('csv_download', { source: 'full_catalog_csv', rows: cnt });
       }
     });
 

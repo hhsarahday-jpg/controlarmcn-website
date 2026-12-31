@@ -127,7 +127,7 @@ html = f"""<!DOCTYPE html>
     </div>
   </div>
 
-  <h2>11 Major Vehicle Platforms + Chinese EV / NEV Program</h2>
+  <h2>12 Vehicle Platform Catalogs (Including 10 Chinese Car &amp; EV Brands)</h2>
   <table>
     <thead>
       <tr><th>Vehicle Platform</th><th style="text-align:center;">Online SKUs</th><th>Sample OE Cross-References</th><th>Online Catalog URL</th></tr>

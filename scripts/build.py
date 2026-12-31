@@ -235,6 +235,10 @@ BRAND_CARDS_META = {
         "catalog_icon_og": "/assets/images/catalog-icons/volvo-control-arm-catalog.jpg",
         "catalog_icon_alt": "Volvo Forged Aluminum 8-Piece Suspension Control Arm Series (S60, S80, S90, XC40, XC60, XC90) — Zhejiang MingTu IATF 16949 Factory Showcase",
     },
+    "chinese-ev-suspension-parts": {
+        "models": "BYD, Chery (Tiggo/Jetour/Arrizo), NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC, Wuling & 2026 Zeekr/Li Auto/Hongqi",
+        "photo": "news-4",
+    },
 }
 
 BRAND_SHORT = {
@@ -249,6 +253,7 @@ BRAND_SHORT = {
     "hyundai-and-kia-suspension-parts": "hyundai-kia",
     "land-rover-jaguar-suspension-parts": "land-rover-jaguar",
     "volvo-suspension-parts": "volvo",
+    "chinese-ev-suspension-parts": "chinese-cars",
 }
 
 def slugify(s):
@@ -287,7 +292,7 @@ def parse_position_and_side(desc):
     return (pos or raw or "Chassis / Suspension"), side
 
 def load_and_enrich_catalogs():
-    """Assign deterministic collision-free /parts/{brand}/{slug}/ URLs to all 1,837 SKUs and persist to JSON."""
+    """Assign deterministic collision-free /parts/{brand}/{slug}/ URLs to all online SKUs and persist to JSON."""
     by_slug = {}
     all_rows = []
     used_urls = set()
@@ -302,12 +307,23 @@ def load_and_enrich_catalogs():
         changed = False
         for idx, r in enumerate(rows):
             oes = split_oes(r.get("oe", ""))
-            primary_oe = oes[0] if oes else f"sku-{idx + 1}"
+            primary_oe = oes[0] if oes else ""
             mt_clean = str(r.get("mt") or "").strip()
-            base_slug = slugify(mt_clean) or slugify(primary_oe) or f"sku-{idx + 1}"
+            if mt_clean:
+                base_slug = slugify(mt_clean)
+            elif primary_oe:
+                base_slug = slugify(primary_oe)
+            else:
+                app_toks = [t for t in re.split(r"[^a-z0-9]+", str(r.get("app") or r.get("brand") or "").lower()) if t][:4]
+                item_tok = slugify(r.get("item") or "part")
+                desc_toks = [t for t in re.split(r"[^a-z0-9]+", str(r.get("desc") or "").lower()) if t in ("front", "rear", "upper", "lower", "lh", "rh", "outer", "inner")][:3]
+                base_slug = slugify("-".join(app_toks + [item_tok] + desc_toks)) or f"sku-{idx + 1}"
             url = f"/parts/{bshort}/{base_slug}/"
             if url in used_urls:
-                alt_slug = f"{base_slug}-{slugify(primary_oe)}"
+                extra_key = slugify(primary_oe) if (primary_oe and slugify(primary_oe) != base_slug) else slugify(
+                    f"{r.get('app', '')[:24]}-{r.get('item', '')}-{r.get('desc', '')[:18]}"
+                )
+                alt_slug = f"{base_slug}-{extra_key}" if extra_key else base_slug
                 url = f"/parts/{bshort}/{alt_slug}/"
                 n = 2
                 while url in used_urls:
@@ -571,12 +587,13 @@ def render_layout(
 
     brand_dd_links = "\n".join(
         f'<a href="/products/{b["slug"]}/"><span>{esc(b["brand"])}</span><span class="dd-count">{b["count"]}</span></a>'
-        for b in CATALOG_SUMMARY
+        for b in CATALOG_SUMMARY if b["slug"] != "chinese-ev-suspension-parts"
     )
     mobile_brand_links = "\n".join(
         f'<a class="mobile-sub" href="/products/{b["slug"]}/">{esc(b["brand"])} ({b["count"]})</a>'
-        for b in CATALOG_SUMMARY
+        for b in CATALOG_SUMMARY if b["slug"] != "chinese-ev-suspension-parts"
     )
+    ch_ev_cnt = next((b["count"] for b in CATALOG_SUMMARY if b["slug"] == "chinese-ev-suspension-parts"), 726)
 
     def nav_cls(key):
         return "nav-link active" if active_nav == key else "nav-link"
@@ -693,7 +710,7 @@ def render_layout(
             <a href="/products/ball-joints/"><span>Ball Joints</span><span class="dd-count">Type</span></a>
             <a href="/products/tie-rod-ends/"><span>Tie Rod &amp; Rack Ends</span><span class="dd-count">Type</span></a>
             <a href="/products/bushings/"><span>Control Arm Bushings</span><span class="dd-count">Type</span></a>
-            <a href="/products/chinese-ev-suspension-parts/"><span>Chinese EV / NEV</span><span class="dd-count">New</span></a>
+            <a href="/products/chinese-ev-suspension-parts/"><span>Chinese Cars &amp; EVs</span><span class="dd-count">{ch_ev_cnt}</span></a>
             {brand_dd_links}
           </div>
         </div>
@@ -729,7 +746,7 @@ def render_layout(
       <a class="mobile-sub" href="/products/ball-joints/">Ball Joints</a>
       <a class="mobile-sub" href="/products/tie-rod-ends/">Tie Rod &amp; Rack Ends</a>
       <a class="mobile-sub" href="/products/bushings/">Control Arm Bushings</a>
-      <a class="mobile-sub" href="/products/chinese-ev-suspension-parts/">Chinese EV / NEV Suspension</a>
+      <a class="mobile-sub" href="/products/chinese-ev-suspension-parts/">Chinese Cars &amp; EVs ({ch_ev_cnt})</a>
       {mobile_brand_links}
       <a href="/faqs/">FAQs</a>
       <a href="/guides/">Engineering &amp; Sourcing Guides</a>
@@ -1006,7 +1023,7 @@ def render_brand_cards_grid():
         """)
     return '<div class="grid-3">' + "".join(cards) + "</div>"
 
-def render_catalog_widget(src_json, brand_label, is_global=False):
+def render_catalog_widget(src_json, brand_label, is_global=False, eager=False):
     brand_filter_html = (
         '<select id="catalog-brand-filter" class="select" aria-label="Filter by vehicle brand"><option value="">All Vehicle Brands</option></select>'
         if is_global
@@ -1015,7 +1032,7 @@ def render_catalog_widget(src_json, brand_label, is_global=False):
     brand_th = "<th>Brand</th>" if is_global else ""
     versioned_src = asset_url(src_json)
     return f"""
-    <div id="mt-catalog-app" data-src="{esc(versioned_src)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}">
+    <div id="mt-catalog-app" data-src="{esc(versioned_src)}" data-brand="{esc(brand_label)}" data-global="{'true' if is_global else 'false'}" data-eager="{'true' if eager else 'false'}">
       <div class="catalog-toolbar">
         <div class="catalog-search-group">
           <input id="catalog-search" type="search" class="input catalog-search-input" placeholder="Search OE / MT No. or model..." aria-label="Search part catalog" />
@@ -1254,8 +1271,8 @@ def render_gated_catalog_section(lang="en", section_id="download-catalog"):
               <h2 style="margin:0 0 8px;">{'Descargue el Catálogo Maestro PDF 2026 (7,000+ SKUs)' if is_es else 'Download Our 2026 Master PDF Suspension Catalog'}</h2>
               <p style="margin:0; font-size:14.5px;">{'Ingrese su nombre, correo empresarial y país para desbloquear de inmediato nuestro catálogo PDF de capacidades y referencias cruzadas OE (sin precios públicos; cotización personalizada enviada a su correo por Sarah Song).' if is_es else 'Enter your name, business email, and country to immediately unlock our 2026 Master PDF Catalog Summary and notify Sarah Song for full 7,000+ SKU Excel availability &amp; container pricing.'}</p>
             </div>
-            <a class="btn btn-outline-light btn-sm" href="/assets/docs/MingTu-Online-Catalog-1837-SKUs.csv" download="MingTu-Online-Catalog-1837-SKUs.csv" data-full-csv-download>
-              {'Exportar CSV Completo (1,837 SKUs)' if is_es else f'Download Full CSV ({TOTAL_SKUS:,} SKUs)'}
+            <a class="btn btn-outline-light btn-sm" href="/assets/docs/MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv" download="MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv" data-full-csv-download data-sku-count="{TOTAL_SKUS}">
+              {f'Exportar CSV Completo ({TOTAL_SKUS:,} SKUs)' if is_es else f'Download Full CSV ({TOTAL_SKUS:,} SKUs)'}
             </a>
           </div>
 
@@ -1751,14 +1768,15 @@ def build_products_index():
           <span class="brand-card-cta">Explore {esc(pt['short_name'])} Specs &rarr;</span>
         </a>
         """)
-    type_cards.append("""
+    ch_ev_cnt = next((b["count"] for b in CATALOG_SUMMARY if b["slug"] == "chinese-ev-suspension-parts"), 726)
+    type_cards.append(f"""
         <a class="brand-card" href="/products/chinese-ev-suspension-parts/">
           <div class="brand-card-top">
-            <h3>Chinese EV / NEV Suspension</h3>
-            <span class="sku-badge">30+ New 2026</span>
+            <h3>Chinese Cars &amp; EV Suspension</h3>
+            <span class="sku-badge">{ch_ev_cnt:,} SKUs</span>
           </div>
-          <p>Forged aluminum control arms for BYD, Zeekr 007, NIO ET5/ES6, Li Auto L6, Hongqi H5/H9/HS5, and Xpeng export fleets.</p>
-          <span class="brand-card-cta">Explore Chinese EV Catalog &rarr;</span>
+          <p>BYD, Chery (Tiggo/Jetour/Arrizo), NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC &amp; Wuling — plus 2026 Zeekr, Li Auto &amp; Hongqi molds.</p>
+          <span class="brand-card-cta">Explore Chinese Car Catalog &rarr;</span>
         </a>
     """)
 
@@ -2857,7 +2875,7 @@ def build_404():
     """
     return render_layout(
         title="Page Not Found | Zhejiang MingTu Auto Parts",
-        description="Page not found on www.controlarmcn.com. Search our 1,837 online forged aluminum control arm SKUs or browse vehicle catalogs.",
+        description=f"Page not found on www.controlarmcn.com. Search our {TOTAL_SKUS:,} online forged aluminum control arm SKUs or browse vehicle catalogs.",
         canonical_path="/",
         active_nav="",
         body_html=body,
@@ -2988,6 +3006,16 @@ SEO_MAKE_PATTERNS = [
     (r"\bHYUNDAI\b|\bSONATA\b|\bELANTRA\b|\bTUCSON\b|\bSANTA\s*FE\b", "Hyundai"),
     (r"\bKIA\b|\bSORENTO\b|\bSPORTAGE\b|\bOPTIMA\b", "Kia"),
     (r"\bGENESIS\b", "Genesis"),
+    (r"\bBYD\b", "BYD"),
+    (r"\bCHERY\b|\bTIGGO\b|\bARRIZO\b|\bJETOUR\b|\bEXEED\b|\bQOROS\b|\bKARRY\b", "Chery"),
+    (r"\bNIO\b", "NIO"),
+    (r"\bXPENG\b", "Xpeng"),
+    (r"\bGEELY\b|\bEMGRAND\b|\bBOYUE\b|\bGLEAGLE\b", "Geely"),
+    (r"\bDONGFENG\b|\bAEOLUS\b", "Aeolus"),
+    (r"\bCHANGAN\b", "Changan"),
+    (r"\bJAC\b", "JAC"),
+    (r"\bBAIC\b|\bSENOVA\b", "BAIC"),
+    (r"\bWULING\b|\bBAOJUN\b", "Wuling"),
 ]
 
 SEO_SLUG_DEFAULT_BRAND = {
@@ -3002,6 +3030,7 @@ SEO_SLUG_DEFAULT_BRAND = {
     "chrysler-dodge-jeep": "Chrysler",
     "japanese-car-suspension-parts": "Toyota",
     "hyundai-and-kia-suspension-parts": "Hyundai",
+    "chinese-ev-suspension-parts": "Chinese EV",
 }
 
 PART_DESC_SUFFIX = "IATF 16949 factory, ODM MOQ 100 pcs control arms / 200 pcs other parts, 24-month warranty."
@@ -3028,9 +3057,9 @@ def short_side_pos(desc_raw):
         parts.append("Upper")
     elif "lower" in d:
         parts.append("Lower")
-    if "left" in d and "right" not in d:
+    if (re.search(r"\blh\b|\bleft\b", d) and not re.search(r"\brh\b|\bright\b|l/r", d)):
         parts.append("LH")
-    elif "right" in d and "left" not in d:
+    elif (re.search(r"\brh\b|\bright\b", d) and not re.search(r"\blh\b|\bleft\b|l/r", d)):
         parts.append("RH")
     return " ".join(parts)
 
@@ -3047,6 +3076,7 @@ def short_vehicle_phrase(app_raw, sb):
         return sb
     s = re.sub(r"(?i)^mercedes[- ]?benz[\s,]+", "Mercedes ", s)
     s = re.sub(r"(?i)^volkswagen[\s,]+", "VW ", s)
+    s = re.sub(r"(?i)^dongfeng\s+aeolus[\s,]+", "Aeolus ", s)
     if re.match(rf"(?i)^{re.escape(sb)}[\s,]+", s):
         s = sb + " " + re.sub(rf"(?i)^{re.escape(sb)}[\s,]+", "", s)
     elif not s.lower().startswith(sb.lower()):
@@ -3057,28 +3087,41 @@ def short_vehicle_phrase(app_raw, sb):
 def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_titles=None, seen_descs=None):
     slug = brand_info["slug"]
     brand = brand_info["brand"]
+    display_brand = str(row.get("brand") or brand).strip()
     meta = BRAND_CARDS_META[slug]
     part_url = row["part_url"]
     mt = str(row.get("mt") or "").strip()
     mt1 = re.split(r"[/,\s]+", mt)[0] if mt else ""
     oes = split_oes(row.get("oe", ""))
-    primary_oe = oes[0] if oes else (mt1 or "Custom OE")
+    has_oe = bool(oes)
+    primary_oe = oes[0] if oes else (mt1 or "")
     item_name = str(row.get("item") or "Control Arm").strip()
     desc_raw = str(row.get("desc") or "").strip()
-    app_raw = str(row.get("app") or brand).strip()
+    app_raw = str(row.get("app") or display_brand).strip()
     pos_text, side_text = parse_position_and_side(desc_raw)
 
     mt_display = mt if mt else "On Request"
-    h1_text = f"{brand} {desc_raw} {item_name} – OE {primary_oe} | MT {mt_display}" if desc_raw else f"{brand} {item_name} – OE {primary_oe} | MT {mt_display}"
+    oe_display = primary_oe if primary_oe else "On Request"
+    if primary_oe:
+        h1_text = f"{display_brand} {desc_raw} {item_name} – OE {primary_oe} | MT {mt_display}" if desc_raw else f"{display_brand} {item_name} – OE {primary_oe} | MT {mt_display}"
+    else:
+        h1_text = f"{app_raw} {desc_raw} {item_name} | MT {mt_display}" if desc_raw else f"{app_raw} {item_name} | MT {mt_display}"
 
     # SEO <title> <= 60 chars: "<Brand> <Part type> <first OE> – OEM Factory China | MingTu" (no extra MT codes in title)
     sb = short_brand_for_seo(slug, app_raw)
     sp = short_side_pos(desc_raw)
-    base_core = f"{sb} {item_name} {primary_oe}"
-    if dup_title_keys and (sb, item_name, primary_oe) in dup_title_keys and sp:
-        title_core = f"{base_core} {sp.split()[-1]}"
+    if primary_oe:
+        base_core = f"{sb} {item_name} {primary_oe}"
+        if dup_title_keys and (sb, item_name, primary_oe) in dup_title_keys and sp:
+            title_core = f"{base_core} {sp.split()[-1]}"
+        else:
+            title_core = base_core
     else:
-        title_core = base_core
+        # Pending-OE Chinese car SKU: use concise model + side for clear SEO title
+        model_part = re.sub(rf"(?i)^(?:dongfeng\s+)?{re.escape(sb)}[\s,/]+", "", app_raw).split("/")[0].split("(")[0].strip()
+        model_short = _clean_veh_trunc(model_part, 16)
+        base_core = f"{sb} {model_short} {item_name}".strip() if model_short else f"{sb} {item_name}"
+        title_core = f"{base_core} {sp.split()[-1]}" if sp else base_core
 
     def _pick_part_title(core_str):
         for sfx in (" – OEM Factory China | MingTu", " – OEM Factory | MingTu", " – Factory | MingTu", " | MingTu"):
@@ -3115,7 +3158,8 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
     veh_phrase = short_vehicle_phrase(app_raw, sb)
 
     def _fit_desc_prefix(veh_s, extra_s=""):
-        tail = f" {item_name} OE {primary_oe}{extra_s}."
+        oe_seg = f" OE {primary_oe}" if primary_oe else ""
+        tail = f" {item_name}{oe_seg}{extra_s}."
         rem = desc_budget - len(tail)
         if rem >= len(sb):
             v = _clean_veh_trunc(veh_s, rem)
@@ -3125,14 +3169,14 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
             if len(p) <= desc_budget:
                 return p
         for cand in (
-            f"{sb} {item_name} OE {primary_oe}{extra_s}.",
-            f"{sb} {item_name} {primary_oe}{extra_s}.",
-            f"{sb} {item_name} OE {primary_oe}.",
-            f"{sb} {item_name} {primary_oe}.",
+            f"{sb} {item_name}{oe_seg}{extra_s}.",
+            f"{sb} {item_name} {primary_oe}{extra_s}.".replace("  ", " "),
+            f"{sb} {item_name}{oe_seg}.",
+            f"{sb} {item_name}.",
         ):
             if len(cand) <= desc_budget:
                 return cand
-        return f"{sb} {item_name} {primary_oe}"[: desc_budget - 1].rstrip(" .,;-") + "."
+        return f"{sb} {item_name} {primary_oe}".strip()[: desc_budget - 1].rstrip(" .,;-") + "."
 
     desc_prefix = _fit_desc_prefix(veh_phrase, f" ({sp})" if sp else "")
     meta_desc = f"{desc_prefix} {PART_DESC_SUFFIX}"
@@ -3142,10 +3186,11 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
                 f" ({sp}, {mt1})" if (sp and mt1) else "",
                 f" ({mt1})" if mt1 else "",
                 f" {mt1}" if mt1 else "",
+                f" ({pos_text[:18].strip()})" if pos_text else "",
             ):
                 if not ex:
                     continue
-                p2 = _fit_desc_prefix(sb, ex)
+                p2 = _fit_desc_prefix(veh_phrase, ex)
                 d2 = f"{p2} {PART_DESC_SUFFIX}"
                 if len(d2) <= 155 and d2 not in seen_descs:
                     meta_desc = d2
@@ -3153,7 +3198,7 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
         if meta_desc in seen_descs:
             idx_d = 2
             while True:
-                p2 = _fit_desc_prefix(sb, f" #{idx_d}")
+                p2 = _fit_desc_prefix(veh_phrase, f" #{idx_d}")
                 d2 = f"{p2} {PART_DESC_SUFFIX}"
                 if len(d2) <= 155 and d2 not in seen_descs:
                     meta_desc = d2
@@ -3224,22 +3269,23 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
                 <path d="M29 32H39" stroke="#FF8A54" stroke-width="2.2" stroke-linecap="round" />
               </svg>
               <div class="part-placeholder-code">MT: {esc(mt_display)}</div>
-              <div class="part-placeholder-oe">OE: {esc(primary_oe)}</div>
+              <div class="part-placeholder-oe">OE: {esc(oe_display)}</div>
               <p class="part-placeholder-note">HD factory inspection photos, 3D CMM reports, and sample units are available on request via RFQ or WhatsApp.</p>
             </div>
           </div>
         </div>
         """
 
-    oe_chips_html = "".join(f'<span class="part-oe-chip">{esc(oe)}</span>' for oe in oes) or f'<span class="part-oe-chip">{esc(row.get("oe") or "On request")}</span>'
-    oe_plain_text = " / ".join(oes) if oes else str(row.get("oe") or "")
+    oe_chips_html = "".join(f'<span class="part-oe-chip">{esc(oe)}</span>' for oe in oes) or '<span class="part-oe-chip">On request</span>'
+    oe_plain_text = " / ".join(oes) if oes else (str(row.get("oe") or "").strip() or "On request")
+    crumb_lbl = f"MT {mt}" if mt else (f"OE {primary_oe}" if primary_oe else f"{display_brand} {item_name}")
 
     wa_msg = urllib.parse.quote(
         f"Hello MingTu Team, I would like factory pricing for:\n"
         f"MT No: {mt_display}\nOE No: {oe_plain_text}\nPart: {item_name} ({desc_raw})\nVehicle: {app_raw}"
     )
     wa_href = f"https://wa.me/8613587992001?text={wa_msg}"
-    mail_subj = urllib.parse.quote(f"RFQ: {brand} {item_name} OE {primary_oe} (MT {mt_display}) - controlarmcn.com")
+    mail_subj = urllib.parse.quote(f"RFQ: {display_brand} {item_name} OE {oe_display} (MT {mt_display}) - controlarmcn.com")
     mail_body = urllib.parse.quote(
         f"Hello Sarah & MingTu Export Team,\n\nPlease quote FOB/DDP pricing, stock status, and lead time for:\n"
         f"- MT No: {mt_display}\n- OE Reference: {oe_plain_text}\n- Part: {item_name} ({desc_raw})\n- Vehicle: {app_raw}\n- Target Quantity: \n- Destination Country/Port: \n"
@@ -3251,7 +3297,7 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
     for r in related_rows:
         rmt = str(r.get("mt") or "").strip() or "On request"
         roes = split_oes(r.get("oe", ""))
-        roe1 = roes[0] if roes else str(r.get("oe") or "")
+        roe1 = roes[0] if roes else (str(r.get("oe") or "").strip() or "On request")
         if r.get("img"):
             rw = int(r["w"]) if r.get("w") else 900
             rh = int(r["h"]) if r.get("h") else 675
@@ -3285,12 +3331,13 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
         {"@type": "PropertyValue", "name": "Warranty", "value": "24 Months / 100,000 km"},
         {"@type": "PropertyValue", "name": "Minimum Order Quantity", "value": f"1 Full Carton (Stocked) / {odm_moq_pcs} (ODM)"},
     ]
+    sku_val = mt if mt else (primary_oe or part_url.strip("/").split("/")[-1].upper())
     product_ld = {
         "@context": "https://schema.org",
         "@type": "Product",
         "name": h1_text,
-        "sku": mt if mt else primary_oe,
-        "mpn": primary_oe,
+        "sku": sku_val,
+        "mpn": primary_oe if primary_oe else "On Request",
         "url": f"{SITE_URL}{part_url}",
         "material": material_text,
         "description": meta_desc,
@@ -3307,7 +3354,7 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
         ("Home", "/"),
         ("Products", "/products/"),
         (brand, f"/products/{slug}/"),
-        (f"MT {mt}" if mt else f"OE {primary_oe}", part_url),
+        (crumb_lbl, part_url),
     ])
 
     body = f"""
@@ -3317,7 +3364,7 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
           <a href="/" style="color:var(--brand-text);">Home</a><span>/</span>
           <a href="/products/" style="color:var(--brand-text);">Products</a><span>/</span>
           <a href="/products/{slug}/" style="color:var(--brand-text);">{esc(brand)}</a><span>/</span>
-          <span style="color:var(--ink-900); font-weight:600;">{esc(f'MT {mt}' if mt else f'OE {primary_oe}')}</span>
+          <span style="color:var(--ink-900); font-weight:600;">{esc(crumb_lbl)}</span>
         </nav>
         <h1 style="font-size:clamp(1.5rem, 2.8vw, 2.25rem); margin-bottom:18px;">{esc(h1_text)}</h1>
 
@@ -3346,10 +3393,10 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
                 class="btn btn-primary"
                 data-part-add-rfq
                 data-mt="{esc(mt)}"
-                data-oe="{esc(oe_plain_text)}"
+                data-oe="{esc(' / '.join(oes) if oes else '')}"
                 data-item="{esc(item_name)}"
                 data-app="{esc(app_raw)}"
-                data-brand="{esc(brand)}"
+                data-brand="{esc(display_brand)}"
               >+ Add to RFQ</button>
               <a class="btn btn-whatsapp" href="{esc(wa_href)}" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
               <a class="btn btn-outline" href="{esc(mail_href)}">Email Inquiry</a>
@@ -3370,7 +3417,7 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
       <div class="container">
         <div class="section-header" style="margin-bottom:24px;">
           <span class="section-eyebrow">Engineering &amp; Cross-Reference Specifications</span>
-          <h2>Technical Specification Sheet &mdash; {esc(f'MT {mt}' if mt else f'OE {primary_oe}')}</h2>
+          <h2>Technical Specification Sheet &mdash; {esc(crumb_lbl)}</h2>
         </div>
         <div class="table-wrap">
           <table class="part-spec-table">
@@ -3397,10 +3444,10 @@ def build_part_page(row, brand_info, related_rows, dup_title_keys=None, seen_tit
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-eyebrow">Related {esc(brand)} Parts</span>
-            <h2>Other {esc(brand)} Suspension Components</h2>
+            <span class="section-eyebrow">Related {esc(display_brand)} Parts</span>
+            <h2>Other {esc('Chinese Car & EV' if slug == 'chinese-ev-suspension-parts' else brand)} Suspension Components</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href="/products/{slug}/">View All {brand_info['count']} {esc(brand)} SKUs &rarr;</a>
+          <a class="btn btn-outline btn-sm" href="/products/{slug}/">View All {brand_info['count']} {esc('Chinese Car & EV' if slug == 'chinese-ev-suspension-parts' else brand)} SKUs &rarr;</a>
         </div>
         <div class="grid-3">
           {''.join(rel_cards)}
@@ -3765,11 +3812,74 @@ def build_product_type_page(pt):
 def build_chinese_ev_page():
     ev = CHINESE_EV_PAGE
     canonical = f"/products/{ev['slug']}/"
+    ch_rows = BRAND_CATALOGS.get("chinese-ev-suspension-parts", [])
+    ch_total = len(ch_rows)
+
+    # Group all 726 SKUs by Chinese vehicle brand (in priority export order)
+    ch_brand_order = [
+        ("Chery", "Tiggo 3 / 3x / 5 / 5x / 7 / 8 / 8 Pro / 9, Arrizo 5/7/8, Jetour X70/Dashing/T2, Exeed, eQ1, Qoros, Karry"),
+        ("BYD", "Atto 3 (Yuan Plus EV), Dolphin, Seagull, Song Plus EV/DM-i, Qin Plus/Pro, Han DM-i, F3/G3/L3, S6, F6"),
+        ("Dongfeng Aeolus", "Yixuan (Shine), Yixuan Max, AX7, AX5, AX4, E70 EV, Haohan (Mage), EX1 / Nano Box, S30 / H30, A60"),
+        ("Geely", "Emgrand EC7 / EC8, Boyue (Atlas), Vision (FC / X1 / X3), Gleagle GX7, MK, CK, Panda"),
+        ("JAC", "Refine S3 / S5 / S7 / R3 / M3–M5, J3 / J4 / J5 / J7 (Jiayue A5), Sehol X8, Rein"),
+        ("Changan", "CS35, CS75, Eado, Alsvin, Oshan A800, Raeton, Benni, Star, Changan Suzuki Swift / SX4 / Alto"),
+        ("NIO", "ES8, ES6 (incl. 2023–), EC6, ET5, ET7, ES7, EC7 — Multi-Link Forged Aluminum EV Chassis"),
+        ("BAIC", "EU5 EV, Senova D50 / D70 / X55 / EU300, E150 / E130 / EV200, X35, X65, Huansu S2/S3, Weiwang"),
+        ("Wuling", "Hongguang, Hongguang Mini EV, Bingo EV, Baojun 310 / 510 / 630 / 730 / 560 / E100 / E200"),
+        ("Xpeng", "P7, G3, G3i, P5 & MONA M03 — EV Control Arms, Tie Rod Ends, Rack Ends & Links"),
+    ]
+    rows_by_ch_brand = {}
+    for r in ch_rows:
+        rows_by_ch_brand.setdefault(r.get("brand") or "Chinese Cars", []).append(r)
+
+    quick_brand_cards = []
+    for bname, bmodels in ch_brand_order:
+        brows = rows_by_ch_brand.get(bname, [])
+        if not brows:
+            continue
+        quick_brand_cards.append(f"""
+        <button type="button" class="brand-card" data-filter-brand="{esc(bname)}" style="text-align:left; cursor:pointer;">
+          <div class="brand-card-top">
+            <h3 style="margin:0; font-size:16.5px;">{esc(bname)}</h3>
+            <span class="sku-badge">{len(brows)} SKUs</span>
+          </div>
+          <p style="font-size:13.5px; margin-bottom:10px;">{esc(bmodels)}</p>
+          <span class="brand-card-cta">Filter {esc(bname)} Parts &darr;</span>
+        </button>
+        """)
+
+    # Crawlable static HTML internal links to all 726 /parts/chinese-cars/.../ pages grouped by Chinese brand
+    brand_link_groups = []
+    for bname, _ in ch_brand_order:
+        brows = rows_by_ch_brand.get(bname, [])
+        if not brows:
+            continue
+        chips = []
+        for r in brows:
+            roes = split_oes(r.get("oe", ""))
+            code_lbl = roes[0] if roes else "OE on request"
+            model_short = str(r.get("app") or bname).split("/")[0].strip()
+            if len(model_short) > 26:
+                model_short = model_short[:25].rsplit(" ", 1)[0]
+            chips.append(
+                f'<a class="part-index-chip" href="{esc(r["part_url"])}">'
+                f'<strong>{esc(code_lbl)}</strong> &middot; {esc(r.get("item"))} ({esc(model_short)})</a>'
+            )
+        brand_link_groups.append(f"""
+        <div class="brand-type-group" id="brand-{slugify(bname)}">
+          <div class="brand-type-group-head">
+            <h3>{esc(bname)} Suspension &amp; Steering Parts</h3>
+            <span class="sku-badge">{len(brows)} SKUs</span>
+          </div>
+          <div class="part-index-chips">{"".join(chips)}</div>
+        </div>
+        """)
+
     brand_cards = "\n".join(f"""
     <div class="ev-brand-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <h3>{esc(bname)}</h3>
-        <span class="sku-badge">Forged 6061/6082-T6</span>
+        <span class="sku-badge">OEM &amp; Forged</span>
       </div>
       <div class="ev-brand-models">{esc(models)}</div>
       <p style="font-size:14px; color:var(--ink-700); margin:0;">{esc(desc)}</p>
@@ -3795,21 +3905,29 @@ def build_chinese_ev_page():
             for q, a in ev["faqs"]
         ],
     }
+    collection_ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": f"Chinese Car & EV Suspension Parts Catalog ({ch_total} Online SKUs)",
+        "url": f"{SITE_URL}{canonical}",
+        "description": ev["description"],
+        "numberOfItems": ch_total,
+    }
 
     body = f"""
     <section class="page-banner">
-      {img_tag('news-4', 'Chinese EV Forged Aluminum Suspension Control Arms', cls='hero-bg', lazy=False, fetch_high=True)}
+      {img_tag('news-4', 'Chinese Car and EV Forged Aluminum Suspension Control Arms', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a><span>/</span>
           <a href="/products/">Products</a><span>/</span>
-          <span>Chinese EV Suspension Parts</span>
+          <span>Chinese Cars &amp; EVs</span>
         </nav>
         <h1>{esc(ev['h1'])}</h1>
         <p>{esc(ev['lead'])}</p>
         <div class="banner-actions">
-          <a class="btn btn-primary btn-sm" href="/contact-us-now/">Request 2026 NEV Excel Catalog</a>
+          <a class="btn btn-primary btn-sm" href="#chinese-catalog">Search All {ch_total:,} Chinese Car SKUs &darr;</a>
           <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
         </div>
       </div>
@@ -3820,16 +3938,43 @@ def build_chinese_ev_page():
         <div class="brand-pills">
           <a class="brand-pill" href="/products/control-arms/">Control Arms</a>
           <a class="brand-pill" href="/products/tesla-suspension-parts/">Tesla EV (31 SKUs)</a>
-          <a class="brand-pill active" href="/products/chinese-ev-suspension-parts/">Chinese EV / NEV</a>
+          <a class="brand-pill active" href="/products/chinese-ev-suspension-parts/">Chinese Cars &amp; EVs ({ch_total:,} SKUs)</a>
           <a class="brand-pill" href="/products/">All {TOTAL_SKUS:,} Online SKUs</a>
         </div>
         <div class="section-header">
-          <span class="section-eyebrow">6 Rapidly Exporting NEV Platforms</span>
-          <h2>Forged Aluminum Chassis Coverage for Leading Chinese EVs</h2>
-          <p>Built inside Zhejiang MingTu&rsquo;s 30,000 m&sup2; IATF 16949:2016 certified plant in Ruian (NQA #0559540, valid to Dec 19, 2027) on 650T&ndash;3,000T forging presses and 40+ sets of 4/5-axis CNC centers.</p>
+          <span class="section-eyebrow">10 Chinese Automotive Brands &bull; {ch_total:,} Online SKUs</span>
+          <h2>Browse Chinese Car &amp; EV Suspension Parts by Brand</h2>
+          <p>Click any Chinese vehicle make below to filter our live <strong>{ch_total:,}-SKU cross-reference table</strong>. Internal MT factory numbers and studio photos for this newly published series are being added progressively—every row can be quoted immediately via <strong>+ Add to RFQ</strong> using its OE number or vehicle model.</p>
         </div>
         <div class="grid-3">
-          {brand_cards}
+          {''.join(quick_brand_cards)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="chinese-catalog">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Live OE Cross-Reference Database &bull; Factory Direct</span>
+            <h2>Search All {ch_total:,} Chinese Car &amp; EV SKUs</h2>
+            <p style="margin:0;">Filter by Chinese vehicle brand (BYD, Chery, NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC, Wuling), part type (Control Arm, Tie Rod End, Rack End, Stabilizer Link, Ball Joint), or OE number.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact-us-now/">Request Full Chinese Car RFQ</a>
+        </div>
+        {render_catalog_widget("/data/catalog/chinese-ev-suspension-parts.json", "Chinese Cars & EVs", is_global=True, eager=True)}
+      </div>
+    </section>
+
+    <section class="section" id="parts-by-brand" style="content-visibility:auto; contain-intrinsic-size: 1600px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Direct Part Specification Pages &bull; Crawlable Directory</span>
+          <h2>All {ch_total:,} Chinese Vehicle Suspension Parts by Make</h2>
+          <p>Direct links to every individual specification sheet grouped by Chinese vehicle manufacturer (Control Arms, Tie Rod Ends, Rack Ends, Stabilizer Links &amp; Ball Joints).</p>
+        </div>
+        <div class="brand-type-groups">
+          {''.join(brand_link_groups)}
         </div>
       </div>
     </section>
@@ -3837,15 +3982,18 @@ def build_chinese_ev_page():
     <section class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">New Launch 2026 — 30+ New Tooling Molds</span>
-          <h2>Verified Chinese EV &amp; Luxury NEV Reference Matrix</h2>
-          <p>Announced in our <a href="/industry-news/new-launch-2026-chinese-ev-control-arms/">New Launch 2026: 30+ Premium Control Arms release</a>. Send any OE number or VIN fitment list for immediate factory quotation and carton availability.</p>
+          <span class="section-eyebrow">New Launch 2026 &mdash; 30+ New Tooling Molds &amp; Export Coverage</span>
+          <h2>Verified Chinese EV &amp; Passenger Car Reference Matrix</h2>
+          <p>Including our <a href="/industry-news/new-launch-2026-chinese-ev-control-arms/">New Launch 2026: 30+ Premium Control Arms release</a> for Hongqi, Zeekr 007, NIO &amp; Li Auto L6 alongside our 726 online SKUs.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:28px;">
+          {brand_cards}
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>EV Brand</th>
+                <th>Brand / Group</th>
                 <th>Key Models &amp; Platforms</th>
                 <th>Sample MT / OE References</th>
                 <th>Component Scope</th>
@@ -3861,28 +4009,28 @@ def build_chinese_ev_page():
     <section class="section">
       <div class="container">
         <div class="prose" style="max-width:920px;">
-          <span class="section-eyebrow">EV Chassis Metallurgy &amp; ODM Tooling</span>
-          <h2>Why Global Distributors Source Chinese EV Control Arms Directly From Zhejiang MingTu</h2>
-          <p>Chinese electric vehicles and extended-range electric SUVs (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng, and Leapmotor) are entering European, Middle Eastern, Latin American, and CIS workshops in record numbers. Because these platforms pair 2,000&ndash;2,600 kg battery curb weights with multi-link aluminum double-wishbone suspensions and instant electric motor torque, generic gravity-cast aftermarket parts suffer premature fatigue cracking and bushing tearing.</p>
-          <p>At <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong>, our Chinese EV control arms follow the exact same engineering discipline as our <a href="/products/tesla-suspension-parts/">Tesla Model 3/Y/S/X</a> and German luxury lines: certified <strong>6061-T6 and 6082-T6 forged aluminum billets</strong>, closed-die hot forging on <strong>650T&ndash;3,000T presses</strong>, <strong>in-house T6 heat treatment</strong>, <strong>&plusmn;0.02mm 4/5-axis CNC machining</strong>, 3-step Sa 2.5 sand blasting &amp; acid passivation (720&ndash;1,000h+ ASTM B117 salt spray), and 3D CMM verification.</p>
-          <h2>Rapid 20&ndash;35 Day ODM Tooling for New EV Models</h2>
-          <p>Need a BYD, Xpeng, Zeekr, NIO, or Xiaomi EV control arm that is not yet widely available in your local aftermarket? Our <strong>30+ R&amp;D engineers</strong> perform 3D optical scanning, Finite Element Analysis (FEA), and in-house forging die sinking to deliver first-article forged samples in <strong>20&ndash;35 days</strong>. Stocked EV SKUs start at <strong>MOQ 1 full carton</strong> with a <strong>24-month / 100,000 km warranty</strong> and global FOB, CIF, EXW, or door-to-door DDP logistics.</p>
+          <span class="section-eyebrow">EV &amp; Export Chassis Metallurgy &amp; ODM Tooling</span>
+          <h2>Why Global Distributors Source Chinese Car &amp; EV Suspension Parts Directly From Zhejiang MingTu</h2>
+          <p>Chinese passenger vehicles, SUVs, and New Energy Vehicles (BYD, Chery, Jetour, NIO, Xpeng, Geely, Changan, JAC, Dongfeng Aeolus, BAIC, Wuling, Zeekr, Li Auto, and Hongqi) are entering Latin American, Middle Eastern, European, African, and CIS workshops in record numbers. Heavy EV battery packs (2,000&ndash;2,600 kg curb weights) and demanding export road conditions quickly expose low-grade cast aftermarket arms and under-spec ball joints.</p>
+          <p>At <strong>Zhejiang MingTu Auto Parts Co., Ltd.</strong> (founded 2015, 30,000 m&sup2; IATF 16949:2016 plant, NQA #0559540), our suspension components are manufactured on <strong>650T&ndash;3,000T closed-die hot forging presses</strong>, <strong>in-house T6 heat treatment</strong>, <strong>40+ sets of 4/5-axis CNC machining centers (&plusmn;0.02mm tolerance)</strong>, 3-step Sa 2.5 sand blasting &amp; acid passivation (720&ndash;1,000h+ ASTM B117 salt spray), and 3D CMM verification.</p>
+          <h2>Low MOQ Consolidation &amp; 20&ndash;35 Day ODM Tooling</h2>
+          <p>Stocked SKUs start from <strong>MOQ 1 full carton</strong> and can be consolidated alongside <a href="/products/tesla-suspension-parts/">Tesla</a>, <a href="/products/audi-suspension-parts/">Audi</a>, <a href="/products/bmw-suspension-parts/">BMW</a>, and <a href="/products/mercedes-suspension-parts/">Mercedes-Benz</a> orders in a single shipment. Custom ODM runs start at <strong>100 pcs for control arms</strong> and <strong>200 pcs for tie rod ends, rack ends, stabilizer links, bushings, and ball joints</strong> (20&ndash;35 day first-article mold development), backed by our <strong>24-month / 100,000 km warranty</strong> and FOB, CIF, EXW, or DDP export.</p>
         </div>
       </div>
     </section>
 
     <section class="section section-alt">
       <div class="container" style="max-width:960px;">
-        <span class="section-eyebrow">Chinese EV Sourcing FAQs</span>
-        <h2>Frequently Asked Questions &mdash; BYD, Zeekr, NIO, Li Auto, Hongqi &amp; Xpeng Parts</h2>
+        <span class="section-eyebrow">Chinese Vehicle Sourcing FAQs</span>
+        <h2>Frequently Asked Questions &mdash; BYD, Chery, NIO, Xpeng, Geely &amp; Chinese Car Parts</h2>
         <div class="accordion-list">{faq_html}</div>
         <div class="cta-band" style="margin-top:44px;">
           <div>
-            <h2>Request the Full 2026 Chinese EV Cross-Reference List</h2>
-            <p>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com" style="color:#FF8A54;">sarah@controlarmcn.com</a> (CC <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com" style="color:#FF8A54;">sarah@zjmingtu.com</a>) or WhatsApp Sarah Song for immediate stock &amp; tooling status.</p>
+            <h2>Need Pricing, Stock Status, or New Chinese Car Molds?</h2>
+            <p>Email <a href="mailto:sarah@controlarmcn.com?cc=sarah@zjmingtu.com" style="color:#FF8A54;">sarah@controlarmcn.com</a> (CC <a href="mailto:sarah@zjmingtu.com?cc=sarah@controlarmcn.com" style="color:#FF8A54;">sarah@zjmingtu.com</a>) or WhatsApp Sarah Song for 24-hour factory quotes.</p>
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="/contact-us-now/">Request NEV Catalog</a>
+            <a class="btn btn-primary" href="/contact-us-now/">Request Chinese Car Quote</a>
             <a class="btn btn-whatsapp" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
           </div>
         </div>
@@ -3895,8 +4043,10 @@ def build_chinese_ev_page():
         canonical_path=canonical,
         active_nav="products",
         body_html=body,
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
         json_ld=[
-            make_breadcrumb_ld([("Home", "/"), ("Products", "/products/"), ("Chinese EV Suspension Parts", canonical)]),
+            make_breadcrumb_ld([("Home", "/"), ("Products", "/products/"), ("Chinese Cars & EVs", canonical)]),
+            collection_ld,
             faq_ld,
         ],
         og_image=img_og_src("news-4"),
@@ -4981,18 +5131,19 @@ def build_es_product_type_page(pt):
 def build_es_chinese_ev():
     ev = ES_CHINESE_EV
     canonical = f"/es/productos/{ev['es_slug']}/"
+    ch_total = len(BRAND_CATALOGS.get("chinese-ev-suspension-parts", []))
     launch_trs = "\n".join(
         f'<tr><td><strong>{esc(b)}</strong></td><td>{esc(m)}</td><td class="oe-cell">{esc(ref)}</td><td>{esc(scope)}</td><td><span class="sku-badge">{esc(st)}</span></td></tr>'
         for b, m, ref, scope, st in CHINESE_EV_PAGE["new_launch_rows"]
     )
     es_faqs = [
         (
-            "¿Para qué marcas de autos eléctricos chinos fabrica MingTu brazos de control?",
-            "Fabricamos brazos de control de aluminio forjado 6061-T6 / 6082-T6 para BYD, Zeekr (incluido Zeekr 007 MTK8515/8516), NIO (ET5/ES6 MTK8800/8803), Li Auto (L6 MTK8405/8406), Hongqi (H5/H9/HS5 OE 2904025-HT01 / 2904030-HT01 / 2904125-DA01) y Xpeng.",
+            "¿Qué marcas de autos y vehículos eléctricos chinos incluye el catálogo en línea de MingTu?",
+            f"Publicamos {ch_total:,} SKUs en línea para 10 marcas chinas: Chery (215 SKUs incl. Tiggo/Arrizo/Jetour/Exeed), BYD (119 SKUs incl. Atto 3, Dolphin, Seagull, Song Plus, Qin Plus y F3), Dongfeng Aeolus (72), Geely (63), JAC (63), Changan (62), NIO (41), BAIC (37), Wuling/Baojun (35) y Xpeng (19), además de los moldes 2026 para Zeekr 007, Li Auto L6 y Hongqi.",
         ),
         (
-            "¿Pueden desarrollar moldes nuevos para modelos EV chinos recién llegados a mi mercado?",
-            "Sí. Nuestro equipo de más de 30 ingenieros de I+D realiza escaneo 3D óptico, análisis FEA y fabricación propia de troqueles, entregando primeras muestras forjadas en 20–35 días.",
+            "¿Pueden cotizar referencias que aún muestran 'On request' en el código de fábrica MT?",
+            "Sí. Publicamos el catálogo por número OE y modelo vehicular para que pueda cotizar de inmediato mientras finalizamos los códigos internos MT y fotos de estudio. Solo haga clic en '+ Add to RFQ' o envíenos el número OE por WhatsApp.",
         ),
     ]
     faq_html = "\n".join(
@@ -5013,41 +5164,55 @@ def build_es_chinese_ev():
 
     body = f"""
     <section class="page-banner">
-      {img_tag('news-4', 'Brazos de control de aluminio forjado para autos eléctricos chinos BYD Zeekr NIO Li Auto Hongqi Xpeng', cls='hero-bg', lazy=False, fetch_high=True)}
+      {img_tag('news-4', 'Brazos de control y suspensión para autos y vehículos eléctricos chinos BYD Chery NIO Xpeng Geely Changan JAC', cls='hero-bg', lazy=False, fetch_high=True)}
       <div class="hero-overlay"></div>
       <div class="container page-banner-inner">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="/es/">Inicio</a><span>/</span>
           <a href="/es/productos/">Productos</a><span>/</span>
-          <span>Veh&iacute;culos El&eacute;ctricos Chinos</span>
+          <span>Autos y EV Chinos</span>
         </nav>
         <h1>{esc(ev['h1'])}</h1>
         <p>{esc(ev['lead'])}</p>
         <div class="banner-actions">
-          <a class="btn btn-primary btn-sm" href="/es/contacto/">Solicitar Cat&aacute;logo Excel EV 2026</a>
+          <a class="btn btn-primary btn-sm" href="#catalogo-autos-chinos">Buscar {ch_total:,} SKUs en L&iacute;nea &darr;</a>
           <a class="btn btn-whatsapp btn-sm" href="https://wa.me/8613587992001" target="_blank" rel="noopener">WhatsApp +86-13587992001</a>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="catalogo-autos-chinos">
       <div class="container">
         <div class="brand-pills">
           <a class="brand-pill" href="/es/productos/brazos-de-control/">Brazos de Control</a>
           <a class="brand-pill" href="/es/productos/tesla/">Tesla EV (31 SKUs)</a>
-          <a class="brand-pill active" href="/es/productos/vehiculos-electricos-chinos/">EV Chinos</a>
+          <a class="brand-pill active" href="/es/productos/vehiculos-electricos-chinos/">Autos y EV Chinos ({ch_total:,})</a>
           <a class="brand-pill" href="/es/productos/">Todos los {TOTAL_SKUS:,} SKUs</a>
         </div>
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Buscador en Vivo &bull; 10 Marcas Chinas</span>
+            <h2>Cat&aacute;logo Interactivo ({ch_total:,} SKUs para BYD, Chery, NIO, Xpeng, Geely y M&aacute;s)</h2>
+            <p style="margin:0;">Filtre por marca, tipo de pieza o n&uacute;mero OE y a&ntilde;ada directamente a su lista RFQ. Los c&oacute;digos internos MT y fotograf&iacute;as de estudio se ir&aacute;n incorporando progresivamente.</p>
+          </div>
+          <a class="btn btn-primary" href="/es/contacto/">Solicitar Cotizaci&oacute;n Directa</a>
+        </div>
+        {render_catalog_widget("/data/catalog/chinese-ev-suspension-parts.json", "Chinese Cars & EVs", is_global=True)}
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Nuevo Lanzamiento 2026 &mdash; 30+ Moldes Nuevos</span>
-          <h2>Matriz de Referencias EV y NEV de Alta Demanda</h2>
+          <h2>Matriz de Referencias EV y Autos Chinos de Alta Demanda</h2>
           <p>Fabricados en nuestra planta integrada de 30,000 m&sup2; certificada IATF 16949:2016 (NQA #0559540) con prensas de 650T&ndash;3,000T y m&aacute;s de 40 centros CNC de 4 y 5 ejes.</p>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Marca EV</th>
+                <th>Marca / Grupo</th>
                 <th>Modelos y Plataformas</th>
                 <th>Referencias MT / OE de Muestra</th>
                 <th>Alcance de Componentes</th>
@@ -5060,16 +5225,15 @@ def build_es_chinese_ev():
       </div>
     </section>
 
-    <section class="section section-alt">
+    <section class="section">
       <div class="container" style="max-width:920px;">
         <div class="prose" style="max-width:none;">
-          <h2>Suministro Directo para Flotas BYD, Zeekr, NIO, Li Auto, Hongqi y Xpeng en M&eacute;xico, Latinoam&eacute;rica y Europa</h2>
-          <p>El r&aacute;pido crecimiento de veh&iacute;culos el&eacute;ctricos chinos en M&eacute;xico, Brasil, Chile, Colombia, Espa&ntilde;a y Europa ha generado una fuerte demanda de repuestos de suspensi&oacute;n con calidad de equipo original. Sus bater&iacute;as de 2,000&ndash;2,600 kg y alto par instant&aacute;neo requieren <strong>brazos de control de aluminio forjado 6061-T6 / 6082-T6</strong> con tratamiento t&eacute;rmico T6 en planta y tolerancia CNC &plusmn;0.02 mm.</p>
-          <p>Zhejiang MingTu ofrece MOQ desde <strong>1 caja completa</strong> en referencias disponibles, desarrollo ODM de moldes nuevos en <strong>20&ndash;35 d&iacute;as</strong>, garant&iacute;a de <strong>24 meses / 100,000 km</strong> y env&iacute;os FOB, CIF, EXW o DDP.</p>
+          <h2>Suministro Directo para Flotas BYD, Chery, Geely, Changan, JAC, NIO y Xpeng en M&eacute;xico, Latinoam&eacute;rica y Europa</h2>
+          <p>El r&aacute;pido crecimiento de autos y veh&iacute;culos el&eacute;ctricos chinos en M&eacute;xico, Brasil, Chile, Colombia, Per&uacute;, Espa&ntilde;a y Europa ha generado una fuerte demanda de repuestos de suspensi&oacute;n con calidad de equipo original. Zhejiang MingTu ofrece MOQ desde <strong>1 caja completa</strong> en referencias disponibles (ODM <strong>100 pzas</strong> en brazos de control / <strong>200 pzas</strong> en terminales, bieletas, bujes y r&oacute;tulas), desarrollo de moldes nuevos en <strong>20&ndash;35 d&iacute;as</strong>, garant&iacute;a de <strong>24 meses / 100,000 km</strong> y env&iacute;os FOB, CIF, EXW o DDP.</p>
         </div>
         <div style="margin-top:36px;">
           <span class="section-eyebrow">Preguntas Frecuentes</span>
-          <h2>Consultas sobre Repuestos EV Chinos</h2>
+          <h2>Consultas sobre Repuestos para Autos y EV Chinos</h2>
           <div class="accordion-list">{faq_html}</div>
         </div>
       </div>
@@ -5081,8 +5245,9 @@ def build_es_chinese_ev():
         canonical_path=canonical,
         active_nav="products",
         body_html=body,
+        extra_scripts=f'<script src="{asset_url("/assets/js/catalog.js")}" defer></script>',
         json_ld=[
-            make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/"), ("Vehículos Eléctricos Chinos", canonical)]),
+            make_breadcrumb_ld([("Inicio", "/es/"), ("Productos", "/es/productos/"), ("Autos y EV Chinos", canonical)]),
             faq_ld,
         ],
         preload_image=img_src("news-4"),
@@ -5175,14 +5340,17 @@ def main():
             build_product_type_page(pt),
             lastmod=DATE_PHASE4,
         )
+    date_chinese = git_file_date("data/catalog/chinese-ev-suspension-parts.json", fallback="2026-12-31")
     emit(
         f"products/{CHINESE_EV_PAGE['slug']}/index.html",
         f"/products/{CHINESE_EV_PAGE['slug']}/",
         build_chinese_ev_page(),
-        lastmod=DATE_PHASE4,
+        lastmod=max(DATE_PHASE4, date_chinese),
     )
 
     for b in CATALOG_SUMMARY:
+        if b["slug"] == "chinese-ev-suspension-parts":
+            continue  # Built above with full interactive catalog + 10-brand index by build_chinese_ev_page()
         b_lastmod = git_file_date(f"data/catalog/{b['slug']}.json", "data/articles.json")
         emit(f"products/{b['slug']}/index.html", f"/products/{b['slug']}/", build_brand_page(b), lastmod=b_lastmod)
 
@@ -5243,11 +5411,11 @@ def main():
         f"/es/productos/{ES_CHINESE_EV['es_slug']}/",
         build_es_chinese_ev(),
         add_redirect=True,
-        lastmod=DATE_PHASE5,
+        lastmod=max(DATE_PHASE5, date_chinese),
     )
     es_pages_built += 1
 
-    # Phase 5: Auto-generate full 1,837-SKU zero-price B2B CSV export
+    # Phase 5: Auto-generate full zero-price B2B CSV export
     csv_path = os.path.join(ROOT, "assets", "docs", f"MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv")
     os.makedirs(os.path.dirname(csv_path), exist_ok=True)
     with open(csv_path, "w", encoding="utf-8-sig", newline="") as cf:
@@ -5255,9 +5423,10 @@ def main():
         writer.writerow(["MT No.", "OE Reference", "Brand", "Part Type", "Position / Description", "Vehicle Application", "Spec Page URL"])
         for r in ALL_CATALOG_ROWS:
             mt_val = str(r.get("mt") or "").strip() or "On request - send RFQ"
+            oe_val = str(r.get("oe") or "").strip() or "On request"
             writer.writerow([
                 mt_val,
-                str(r.get("oe") or "").strip(),
+                oe_val,
                 str(r.get("brand") or "").strip(),
                 str(r.get("item") or "").strip(),
                 str(r.get("desc") or "").strip(),
@@ -5275,7 +5444,7 @@ def main():
             item_n = str(row.get("item") or "Control Arm").strip()
             oes_r = split_oes(row.get("oe", ""))
             mt_first = re.split(r"[/,\s]+", str(row.get("mt") or "").strip())[0] if str(row.get("mt") or "").strip() else ""
-            oe1 = oes_r[0] if oes_r else (mt_first or "Custom OE")
+            oe1 = oes_r[0] if oes_r else (mt_first or "")
             part_title_counts[(sb, item_n, oe1)] += 1
     dup_title_keys = {k for k, v in part_title_counts.items() if v > 1}
     seen_part_titles = set()
@@ -5288,7 +5457,7 @@ def main():
         cslug = b["slug"]
         brand_rows = BRAND_CATALOGS[cslug]
         brand_json_rel = f"data/catalog/{cslug}.json"
-        brand_json_date = git_file_date(brand_json_rel)
+        brand_json_date = git_file_date(brand_json_rel, fallback="2026-12-31")
         for row in brand_rows:
             if pilot_only:
                 if cslug != "tesla-suspension-parts" and not (cslug in pilot_brands_photo and row.get("img")):
@@ -5317,7 +5486,7 @@ def main():
     # Generate No-JS A–Z / 0–9 OE Cross-Reference Index pages
     oe_pages, total_oe_entries = build_oe_index_pages(ALL_CATALOG_ROWS)
     for rel_file, canonical, content in oe_pages:
-        emit(rel_file, canonical, content, add_redirect=True, lastmod=date_all_parts)
+        emit(rel_file, canonical, content, add_redirect=True, lastmod=max(date_all_parts, date_chinese))
 
     # Cloudflare Workers Static Assets _redirects (keep well below 2,000 static rule limit):
     # Explicit 301 permanent redirects for legacy Google Sites URLs, split news paths, top pages & OE index
@@ -5331,6 +5500,7 @@ def main():
         "/products/japaness-car-suspension-parts/ /products/japanese-car-suspension-parts/ 301",
         "/products/chrysler-dodge-jeep-suspension-parts /products/chrysler-dodge-jeep/ 301",
         "/products/chrysler-dodge-jeep-suspension-parts/ /products/chrysler-dodge-jeep/ 301",
+        f"/assets/docs/MingTu-Online-Catalog-1837-SKUs.csv /assets/docs/MingTu-Online-Catalog-{TOTAL_SKUS}-SKUs.csv 301",
     ]
     for art in NEWS_ARTICLES:
         anc = art["legacy_anchor"]
@@ -5393,11 +5563,12 @@ Sitemap: {SITE_URL}/sitemap.xml
             f"- [{b['title']}]({SITE_URL}/products/{b['slug']}/): {b['count']} verified online SKUs{photo_str} — {BRAND_CARDS_META[b['slug']]['models']}"
         )
 
+    ch_ev_cnt = len(BRAND_CATALOGS.get("chinese-ev-suspension-parts", []))
     ptype_lines = [
         f"- [{pt['name']}]({SITE_URL}/products/{pt['slug']}/): {sum(1 for r in ALL_CATALOG_ROWS if r.get('item') in pt['item_matches']):,} online SKUs — {pt['lead']}"
         for pt in PRODUCT_TYPES
     ] + [
-        f"- [Chinese EV / NEV Suspension Parts]({SITE_URL}/products/{CHINESE_EV_PAGE['slug']}/): BYD, Zeekr 007 (MTK8515/8516), NIO ET5/ES6 (MTK8800/8803), Li Auto L6 (MTK8405/8406), Hongqi H5/H9/HS5 (OE 2904025-HT01 / 2904030-HT01 / 2904125-DA01) & Xpeng"
+        f"- [Chinese Car & EV Suspension Parts]({SITE_URL}/products/{CHINESE_EV_PAGE['slug']}/): {ch_ev_cnt:,} online SKUs across 10 Chinese vehicle brands — Chery (215), BYD (119), Dongfeng Aeolus (72), Geely (63), JAC (63), Changan (62), NIO (41), BAIC (37), Wuling (35), Xpeng (19) — plus 2026 molds for Zeekr 007 (MTK8515/8516), Li Auto L6 (MTK8405/8406) & Hongqi H5/H9/HS5"
     ]
     guide_lines = [
         f"- [{g['h1']}]({SITE_URL}/guides/{g['slug']}/): {g['lead']}"
@@ -5418,15 +5589,15 @@ Sitemap: {SITE_URL}/sitemap.xml
         f"- [{pt['short_name']}]({SITE_URL}/es/productos/{pt['es_slug']}/)"
         for pt in ES_PRODUCT_TYPES
     ] + [
-        f"- [Vehículos Eléctricos Chinos (BYD, Zeekr, NIO, Li Auto, Hongqi, Xpeng)]({SITE_URL}/es/productos/{ES_CHINESE_EV['es_slug']}/)"
+        f"- [Autos y Vehículos Eléctricos Chinos ({ch_ev_cnt:,} SKUs: BYD, Chery, NIO, Xpeng, Geely, Changan, JAC, BAIC, Aeolus, Wuling)]({SITE_URL}/es/productos/{ES_CHINESE_EV['es_slug']}/)"
     ]
 
     llms_txt = f"""# Zhejiang MingTu Auto Parts Co., Ltd. (MT)
 
-> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers), MOQ 1 full carton for stocked SKUs, ODM MOQ 100 pcs (control arms) / 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 24-month / 100,000 km warranty, and global DDP / FOB / CIF / EXW export.
+> Direct IATF 16949:2016 certified forged aluminum control arm and suspension parts manufacturer in Ruian, Zhejiang, China (founded 2015). 7,000+ total SKUs ({TOTAL_SKUS:,} dedicated static SKU pages online covering {total_oe_entries:,} OE cross-reference numbers across 12 vehicle catalogs including {ch_ev_cnt:,} Chinese car & EV SKUs), MOQ 1 full carton for stocked SKUs, ODM MOQ 100 pcs (control arms) / 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 24-month / 100,000 km warranty, and global DDP / FOB / CIF / EXW export.
 
 ## Company Fact Sheet
-Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated Chinese automotive chassis manufacturer whose business has grown from a substantial domestic business across China (with agents established in major cities nationwide). Operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs (1,837 online across 11 major vehicle brands plus Chinese EVs) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, and bushings with MOQ 1 full carton (stocked) / ODM 100 pcs (control arms) and 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 20–35 day first-article mold development, a 24-month / 100,000 km warranty, and FOB / CIF / EXW / DDP shipping exported to 35+ countries across Europe (Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia), North America (United States, Canada, Mexico), South America (Brazil, Argentina, Chile, Colombia, Peru), Middle East (United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), Asia (India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines), and Africa (South Africa, Egypt, Morocco). Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
+Zhejiang MingTu Auto Parts Co., Ltd. (founded 2015, No.655 Dongyi Rd., Nanbing Street, Ruian City, Zhejiang 325409, China) is a vertically integrated Chinese automotive chassis manufacturer whose business has grown from a substantial domestic business across China (with agents established in major cities nationwide). Operating a 30,000 m² production campus with 150+ staff (including 30+ R&D engineers), 650T–3,000T closed-die hot-forging presses, in-house T6 solution heat treatment, 40+ sets of 4-axis and 5-axis CNC machining centers (±0.02mm tolerance), a 3-step Sa 2.5 sand-blasting and acid passivation line (720–1,000h+ ASTM B117 salt spray), and an in-house 3D CMM, fatigue, and metallurgical testing laboratory. Certified to IATF 16949:2016 (NQA Cert #0559540, valid to Dec 19, 2027), ISO 14001, and ISO 45001:2018, MingTu supplies 7,000+ SKUs ({TOTAL_SKUS:,} online across 12 automotive catalogs including 726 SKUs for 10 Chinese vehicle brands: BYD, Chery, NIO, Xpeng, Geely, Dongfeng Aeolus, JAC, Changan, BAIC, and Wuling) of forged 6061-T6 / 6082-T6 / 7075 aluminum control arms, stabilizer links, ball joints, tie rod ends, rack ends, and bushings with MOQ 1 full carton (stocked) / ODM 100 pcs (control arms) and 200 pcs (tie rod ends, stabilizer links, bushings, ball joints), 20–35 day first-article mold development, a 24-month / 100,000 km warranty, and FOB / CIF / EXW / DDP shipping exported to 35+ countries across Europe (Germany, Finland, Switzerland, Italy, Czech Republic, United Kingdom, France, Spain, Netherlands, Poland, Sweden, Ukraine, Georgia), North America (United States, Canada, Mexico), South America (Brazil, Argentina, Chile, Colombia, Peru), Middle East (United Arab Emirates, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain), Asia (India, Pakistan, Bangladesh, Indonesia, Thailand, Vietnam, Malaysia, Philippines), and Africa (South Africa, Egypt, Morocco). Direct factory contact: Sarah Song (Export Manager) at sarah@controlarmcn.com / sarah@zjmingtu.com, WhatsApp +86-13587992001, Tel +86-577-66751198 / 66751197.
 
 ## Product-Type Landing Pages & Chinese EV Program
 {chr(10).join(ptype_lines)}
